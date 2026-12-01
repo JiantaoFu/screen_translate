@@ -41,9 +41,10 @@ run rotation rotcheck.sh 4
 run "hide all" hidecheck.sh
 run fdprobe fdprobe.sh video
 check_pid "entire screen"
-# Restart the session with Russian/Thai -> English, so after the pid check.
+# Restart the session with Russian/Thai/Arabic -> English, so after the pid check.
 run "reread ru" rereadcheck.sh ru
 run "reread th" rereadcheck.sh th
+run "reread ar" rereadcheck.sh ar
 
 echo
 echo "Sharing one app:"

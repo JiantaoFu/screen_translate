@@ -131,6 +131,31 @@ class OCRService {
     }
   }
 
+  /// Lines that [rereader] finds and reads itself (scripts no ML Kit
+  /// recognizer finds the lines of), each as (text, box); null when ML
+  /// Kit's lines are used instead. A failure reads nothing: ML Kit would
+  /// only return the same text unreadable.
+  Future<List<(String, Rect)>?> _ownLines(LumaImage? image, LineRereader? rereader) async {
+    if (rereader == null || !rereader.findsLines) return null;
+    if (image == null) return const [];
+    try {
+      final sw = Stopwatch()..start();
+      final lines = await rereader.findLines(image);
+      if (lines == null) return null;
+      final found = sw.elapsedMilliseconds;
+      final texts = await rereader.reread(image, lines);
+      _logger.info('OCR: found ${lines.length} lines in ${found}ms, '
+          're-read ${lines.length} lines in ${sw.elapsedMilliseconds - found}ms');
+      return [
+        for (var i = 0; i < lines.length; i++)
+          if (texts[i].isNotEmpty) (texts[i], lines[i]),
+      ];
+    } catch (e) {
+      _logger.warning('OCR: finding lines failed: $e');
+      return const [];
+    }
+  }
+
   /// [decoded] as one luma byte per pixel.
   static LumaImage lumaOf(img.Image decoded) {
     final out = Uint8List(decoded.width * decoded.height);
@@ -329,24 +354,22 @@ class OCRService {
         ),
       );
 
-      _logger.info('OCR: Processing image with ML Kit');
-      final textRecognizer = getTextRecognizer(script);
-
-      final RecognizedText recognizedText =
-          await textRecognizer.processImage(image);
       // NV21 starts with the full-resolution luma plane.
-      final reread = await _rereadLines(
-          recognizedText,
-          imageBytes.length >= width * height && width > 0
-              ? LumaImage(width, height, Uint8List.sublistView(imageBytes, 0, width * height))
-              : null,
-          rereader);
+      final luma = imageBytes.length >= width * height && width > 0
+          ? LumaImage(width, height, Uint8List.sublistView(imageBytes, 0, width * height))
+          : null;
+      RecognizedText? recognizedText;
+      var blocks = await _ownLines(luma, rereader);
+      if (blocks == null) {
+        _logger.info('OCR: Processing image with ML Kit');
+        recognizedText = await getTextRecognizer(script).processImage(image);
+        final reread = await _rereadLines(recognizedText, luma, rereader);
+        blocks = [for (final b in recognizedText.blocks) (_blockText(b, script, reread), b.boundingBox)];
+      }
 
       final List<OCRResult> initialResults = [];
 
-      for (final TextBlock block in recognizedText.blocks) {
-        final Rect boundingBox = block.boundingBox;
-        final blockText = _blockText(block, script, reread);
+      for (final (blockText, boundingBox) in blocks) {
 
         // Only add if text is not empty, meets minimum length, and box is valid
         if (blockText.trim().isNotEmpty &&
@@ -397,7 +420,7 @@ class OCRService {
       _logger.info('OCR: Found ${results.length} text blocks');
 
       // Optional: Draw and save bounding boxes for debugging
-      if (drawDebugBoxes) {
+      if (drawDebugBoxes && recognizedText != null) {
         final debugImagePath = await drawAndSaveBoundingBoxes(
           imageBytes,
           width,
@@ -428,14 +451,6 @@ class OCRService {
       drawDebugBoxes ??= remoteConfig.isDebugOCRBoxesEnabled();
       minTextLength ??= remoteConfig.getOCRMinTextLength();
 
-      _logger.info('OCR: Processing file with ML Kit');
-      final InputImage image = InputImage.fromFilePath(file.path);
-      final textRecognizer = getTextRecognizer(script);
-
-      final stopwatch = Stopwatch()..start();
-      final RecognizedText recognizedText = await textRecognizer.processImage(image);
-      stopwatch.stop();
-
       // Decode once for both dimensions and per-block local color sampling
       // below — a fixed black/white scheme for every block (the previous
       // approach here) gave the merge algorithm no way to tell that two
@@ -443,19 +458,26 @@ class OCRService {
       // screenshot's alternating message-bubble colors), so it happily
       // glued unrelated messages together. Falls back to a plain default
       // if decoding fails for any reason.
+      // ML Kit first, as before, unless the rereader finds its own lines
+      // (they need the decoded image): a file ML Kit rejects fails fast.
+      final mlKitText = rereader?.findsLines ?? false
+          ? null
+          : await getTextRecognizer(script).processImage(InputImage.fromFilePath(file.path));
       final fileBytes = await file.readAsBytes();
       final decodedForColor = img.decodeImage(fileBytes);
       final decodedImage = await decodeImageFromList(fileBytes);
       final double width = decodedImage.width.toDouble();
       final double height = decodedImage.height.toDouble();
-      final reread = await _rereadLines(recognizedText,
-          rereader != null && decodedForColor != null ? lumaOf(decodedForColor) : null, rereader);
+      final luma = rereader != null && decodedForColor != null ? lumaOf(decodedForColor) : null;
+      var blocks = await _ownLines(luma, rereader);
+      if (blocks == null) {
+        final reread = await _rereadLines(mlKitText!, luma, rereader);
+        blocks = [for (final b in mlKitText.blocks) (_blockText(b, script, reread), b.boundingBox)];
+      }
 
       final List<OCRResult> initialResults = [];
 
-      for (final TextBlock block in recognizedText.blocks) {
-        final Rect boundingBox = block.boundingBox;
-        final blockText = _blockText(block, script, reread);
+      for (final (blockText, boundingBox) in blocks) {
 
         if (blockText.trim().isNotEmpty &&
             blockText.trim().length >= minTextLength &&

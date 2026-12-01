@@ -27,7 +27,7 @@ import android.widget.TextView
  *
  *   adb shell am start -n com.lomoware.screen_translate/.MotionTestActivity \
  *       --es mode video|feed|game|typewriter|static [--ei page N] [--ez landscape true]
- *       [--es lang ru|th]   (Russian/Thai text, for scripts ML Kit can't read; see LineRereader)
+ *       [--es lang ru|th|ar]   (Russian/Thai/Arabic text, for scripts ML Kit can't read; see LineRereader)
  *
  * Re-sending the intent with a different `page` swaps the text, simulating
  * navigation to new content (which must still clear and re-translate).
@@ -62,6 +62,7 @@ class MotionTestActivity : Activity() {
         pages = when (intent.getStringExtra("lang")) {
             "ru" -> RU_PAGES
             "th" -> TH_PAGES
+            "ar" -> AR_PAGES
             else -> PAGES
         }
         requestedOrientation = if (intent.getBooleanExtra("landscape", false))
@@ -210,6 +211,18 @@ class MotionTestActivity : Activity() {
                 "รถไฟไปภูเขาออกจากสถานีกลางตอนเจ็ดโมงเช้า",
                 "ครูบอกเราว่าห้องสมุดจะปิดซ่อมแซมจนถึงเดือนหน้า",
                 "เธอทำอาหารเย็นอร่อยให้เพื่อนๆ และทุกคนขอสูตร"
+            ),
+        )
+        val AR_PAGES = arrayOf(
+            arrayOf(
+                "الطقس جميل اليوم، لذلك قررنا الذهاب إلى السوق القديم بجانب النهر.",
+                "اشترى أخي كاميرا جديدة الأسبوع الماضي وهو يصور كل شيء.",
+                "من فضلك لا تنس إغلاق النوافذ قبل أن تغادر المنزل هذا المساء."
+            ),
+            arrayOf(
+                "يغادر القطار إلى الجبال في الساعة السابعة صباحا من المحطة المركزية.",
+                "قال لنا المعلم إن المكتبة ستغلق للصيانة حتى الشهر القادم.",
+                "طبخت عشاء لذيذا لأصدقائها وطلب الجميع الوصفة."
             ),
         )
     }

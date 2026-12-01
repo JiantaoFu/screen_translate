@@ -12,12 +12,26 @@ void main() {
     test('East Slavic languages share one model', () {
       final ru = DownloadedLineRecognizer.forLanguage('ru')!;
       expect(ru.model.key, 'eslav');
-      expect(DownloadedLineRecognizer.forLanguage('uk'), same(ru));
-      expect(DownloadedLineRecognizer.forLanguage('be'), same(ru));
+      expect(DownloadedLineRecognizer.forLanguage('uk')!.model, same(ru.model));
+      expect(DownloadedLineRecognizer.forLanguage('be')!.model, same(ru.model));
     });
 
     test('Thai has its own model', () {
       expect(DownloadedLineRecognizer.forLanguage('th')!.model.key, 'th');
+    });
+
+    test('Arabic and Persian share the right-to-left model, which finds its own lines', () {
+      final ar = DownloadedLineRecognizer.forLanguage('ar')!;
+      final fa = DownloadedLineRecognizer.forLanguage('fa')!;
+      expect(ar.model, same(fa.model));
+      expect(ar.model.rtl, isTrue);
+      expect(ar.model.detectsLines, isTrue);
+      expect((ar.language, fa.language), ('ar', 'fa'));
+      expect(DownloadedLineRecognizer.forLanguage('th')!.model.detectsLines, isFalse);
+    });
+
+    test('Urdu is not offered: the Arabic model reads it poorly', () {
+      expect(DownloadedLineRecognizer.forLanguage('ur'), isNull);
     });
 
     test('scripts ML Kit reads need none', () {
@@ -81,10 +95,44 @@ void main() {
       expect(values.last, greaterThan(220));
     });
 
+    test('without the margin, crops exactly the box (detector boxes have their own)', () {
+      final image = LumaImage(400, 200, Uint8List(400 * 200));
+      final crop = DownloadedLineRecognizer.cropLine(image, const Rect.fromLTWH(100, 80, 200, 24), margin: false);
+      expect(crop.width, (200 * 48 / 24).round());
+    });
+
     test('a line at the image edge stays inside it', () {
       final image = LumaImage(50, 30, Uint8List(50 * 30));
       final crop = DownloadedLineRecognizer.cropLine(image, const Rect.fromLTWH(0, 0, 50, 30));
       expect(crop.height, 48);
+    });
+  });
+
+  group('DownloadedLineRecognizer.visualToLogical', () {
+    test('reverses a right-to-left line read left to right', () {
+      // "مرحبا" as read on screen, left to right.
+      expect(DownloadedLineRecognizer.visualToLogical('ابحرم'), 'مرحبا');
+    });
+
+    test('keeps numbers and Latin words in their own order', () {
+      // On screen: "45 :ةقاطلا / 120 :ةحصلا" read left to right.
+      expect(DownloadedLineRecognizer.visualToLogical('45 :ةقاطلا / 120 :ةحصلا'), 'الصحة: 120 / الطاقة: 45');
+      expect(DownloadedLineRecognizer.visualToLogical('LINE ربع'), 'عبر LINE');
+      expect(DownloadedLineRecognizer.visualToLogical('2.5 رادصإ'), 'إصدار 2.5');
+    });
+  });
+
+  group('DownloadedLineRecognizer.normalize', () {
+    test('Arabic uses kaf, not the Persian keheh', () {
+      expect(DownloadedLineRecognizer.normalize('\u06A9يف', 'ar'), '\u0643يف');
+    });
+
+    test('Persian uses keheh and Farsi yeh', () {
+      expect(DownloadedLineRecognizer.normalize('\u0643تاب خيلى', 'fa'), '\u06A9تاب خ\u06CCل\u06CC');
+    });
+
+    test('other languages are left alone', () {
+      expect(DownloadedLineRecognizer.normalize('\u0643', 'ru'), '\u0643');
     });
   });
 

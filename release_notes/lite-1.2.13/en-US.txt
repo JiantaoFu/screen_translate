@@ -1,0 +1,1 @@
+• Arabic and Persian text can now be translated: two small text recognition packs (about 13 MB) download the first time you choose one of them as the source language

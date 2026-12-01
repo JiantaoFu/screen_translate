@@ -1,23 +1,29 @@
 #!/usr/bin/env bash
-# Usage: rereadcheck.sh ru|th
+# Usage: rereadcheck.sh ru|th|ar
 # A source script ML Kit has no recognizer for: each line one of its
-# recognizers finds is read again by a downloaded line model
+# recognizers finds (for Arabic, the downloaded line detector,
+# TextLineDetector) is read again by a downloaded line model
 # (DownloadedLineRecognizer in lib/services/line_rereader.dart). Restarts the
 # session with <lang> -> English, shows the harness's two pages in that
 # language and requires English translations of both.
-# OCR_MODEL_DIR=<dir with rec.onnx, dict.txt> installs the model directly
-# instead of letting the app download it.
+# OCR_MODEL_DIR=<dir with rec.onnx, dict.txt[, det.onnx]> installs the
+# model (and the detector) directly instead of letting the app download it.
 # Screenshots: $OUT/reread_<lang>_p{0,1}.png
 source "$(dirname "$0")/common.sh"
-lang=${1:?usage: rereadcheck.sh ru|th}
+lang=${1:?usage: rereadcheck.sh ru|th|ar}
 case $lang in
   ru) model=eslav ;;
   th) model=th ;;
+  ar) model=ar ;;
   *) echo "FAIL reread: unknown language $lang"; exit 1 ;;
 esac
 if [ -n "${OCR_MODEL_DIR:-}" ]; then
   for f in rec.onnx dict.txt; do $A push "$OCR_MODEL_DIR/$f" /data/local/tmp/$f >/dev/null 2>&1; done
   $A shell run-as $PKG sh -c "'mkdir -p files/ocr_models/$model && cp /data/local/tmp/rec.onnx /data/local/tmp/dict.txt files/ocr_models/$model/'"
+  if [ -f "$OCR_MODEL_DIR/det.onnx" ]; then
+    $A push "$OCR_MODEL_DIR/det.onnx" /data/local/tmp/det.onnx >/dev/null 2>&1
+    $A shell run-as $PKG sh -c "'mkdir -p files/ocr_models/det && cp /data/local/tmp/det.onnx files/ocr_models/det/'"
+  fi
 fi
 SOURCE_LANG=$lang TARGET_LANG=en SKIP_INSTALL=1 bash "$(dirname "$0")/start.sh" | tail -1 || exit 1
 
@@ -39,10 +45,10 @@ page() { # page <n> <keywords...>: shows page n; prints "<found>/<wanted> <boxes
   # The overlay log cuts the text short; the translation log has all of it.
   text=$(echo "$L" | grep 'Translation: Translated text:' | tr 'A-Z' 'a-z')
   for k in "$@"; do echo "$text" | grep -q "$k" && found=$((found + 1)); done
-  echo "$found/$# $(echo "$L" | grep -c 'onStartCommand show: text') $(echo "$L" | grep -o 're-read [0-9]* lines in [0-9]*ms' | tail -1 | tr ' ' '_')"
+  echo "$found/$# $(echo "$L" | grep -c 'onStartCommand show: text') $(echo "$L" | grep -oE '(found [0-9]* lines in [0-9]*ms, )?re-read [0-9]* lines in [0-9]*ms' | tail -1 | tr ' ' '_')"
 }
 
-# The same two pages in each language (MotionTestActivity RU_PAGES/TH_PAGES).
+# The same two pages in each language (MotionTestActivity RU_/TH_/AR_PAGES).
 r0=$(page 0 weather market river brother camera window)
 r1=$(page 1 train station teacher library dinner recipe)
 crashes=$($A logcat -d | grep -c 'FATAL EXCEPTION')

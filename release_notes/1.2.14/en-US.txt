@@ -1,0 +1,1 @@
+• Faster fallback when downloading translation models.

@@ -16,12 +16,13 @@ class _FakeGoogle extends OnDeviceTranslatorModelManager {
   bool downloaded = false;
   bool failRecognition = false;
   int downloadCalls = 0;
+  final pendingDownload = Completer<bool>();
   _FakeGoogle({this.hang = true});
 
   @override
   Future<bool> downloadModel(String model, {bool isWifiRequired = true}) {
     downloadCalls++;
-    if (hang) return Completer<bool>().future;
+    if (hang) return pendingDownload.future;
     return Future.error(Exception('google failed'));
   }
 
@@ -37,7 +38,11 @@ class _FakeBackup extends CustomModelManager {
   int failures;
   int calls = 0;
   bool? sawAlreadyInstalled;
+  bool installed = false;
   final void Function()? onInstalled;
+  Future<void>? waitBeforeInstall;
+  final started = Completer<void>();
+  final finished = Completer<void>();
   _FakeBackup({this.failures = 0, this.onInstalled});
 
   @override
@@ -45,10 +50,19 @@ class _FakeBackup extends CustomModelManager {
       {void Function(double progress)? onProgress,
       Future<bool> Function()? isAlreadyInstalled}) async {
     calls++;
+    if (!started.isCompleted) started.complete();
     if (calls <= failures) throw Exception('backup failed');
-    sawAlreadyInstalled = await isAlreadyInstalled?.call();
-    onProgress?.call(1.0);
-    onInstalled?.call();
+    await waitBeforeInstall;
+    try {
+      sawAlreadyInstalled = await isAlreadyInstalled?.call();
+      onProgress?.call(1.0);
+      if (sawAlreadyInstalled != true) {
+        installed = true;
+        onInstalled?.call();
+      }
+    } finally {
+      if (!finished.isCompleted) finished.complete();
+    }
   }
 }
 
@@ -77,7 +91,8 @@ void main() {
     ModelDownloadService.resetQuickStateForTesting();
   });
 
-  test('Quick attempts have no total-duration cap (backup is stall-based)', () {
+  test('Quick downloads give Google a 30-second head start and leave the backup stall-based', () {
+    expect(originalGoogleTimeout, const Duration(seconds: 30));
     expect(ModelDownloadService.quickAttemptTimeout, isNull);
     expect(CustomModelManager().stallTimeout, const Duration(seconds: 30));
   });
@@ -91,11 +106,34 @@ void main() {
     expect(ModelDownloadService.quickDownloadFailed('ar'), isFalse);
   });
 
+  test('Google finishing during a stalled backup unblocks joined callers', () async {
+    final google = _FakeGoogle();
+    final releaseBackup = Completer<void>();
+    final backup = _FakeBackup()..waitBeforeInstall = releaseBackup.future;
+    final service = ModelDownloadService.withManagers(google, backup);
+    final progress = <double>[];
+    final first = service.downloadModelWithFallback('ja', onProgress: progress.add);
+    final joined = service.downloadModelWithFallback('ja');
+    await backup.started.future;
+
+    google.downloaded = true;
+    google.pendingDownload.complete(true);
+    try {
+      await Future.wait([first, joined]).timeout(const Duration(seconds: 2));
+      expect(progress.last, 1.0);
+    } finally {
+      releaseBackup.complete();
+    }
+    await backup.finished.future;
+    expect(backup.sawAlreadyInstalled, isTrue);
+    expect(backup.installed, isFalse);
+  });
+
   test('after Google fails once, retries go straight to the backup', () async {
     final google = _FakeGoogle(hang: true);
     final backup = _FakeBackup(failures: 2, onInstalled: () => google.downloaded = true);
     await ModelDownloadService.withManagers(google, backup).downloadModelWithFallback('fa');
-    expect(google.downloadCalls, 1, reason: 'Google must not eat 2 minutes per retry');
+    expect(google.downloadCalls, 1, reason: 'Retries should go directly to the backup');
     expect(backup.calls, 3);
   });
 
@@ -134,7 +172,7 @@ void main() {
   });
 
   test('a recorded failure is dropped once the pack is on disk after all', () async {
-    // Google's DownloadManager keeps going after our 2-minute timeout and
+    // Google's DownloadManager keeps going after our timeout and
     // can finish after the backup failed too.
     final google = _FakeGoogle(hang: false);
     final service = ModelDownloadService.withManagers(google, _FakeBackup(failures: 99));

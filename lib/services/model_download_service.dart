@@ -270,12 +270,10 @@ class ModelDownloadService {
     return future;
   }
 
-  /// How long ML Kit's own (Google) download may run before we treat it as
-  /// stalled and fall through to the custom-server mirror. Before this a
-  /// stalled DownloadManager entry kept the spinner running forever
-  /// (Play reviews, mostly from the Middle East).
+  /// Head start for Google's download before trying the mirror. Google's
+  /// DownloadManager can still finish while the mirror is running.
   @visibleForTesting
-  static Duration quickGoogleTimeout = const Duration(minutes: 2);
+  static Duration quickGoogleTimeout = const Duration(seconds: 30);
 
   /// Cap for one whole attempt (Google + backup server). Null since 1.2.4:
   /// the old 4-minute total left the backup server ~2 minutes after Google
@@ -297,8 +295,7 @@ class ModelDownloadService {
     required DownloadProgressCallback onFallbackProgress,
   }) async {
     // Once Google has failed or timed out, later attempts go straight to the
-    // backup server: retrying Google would spend another 2 minutes, and the
-    // backup resumes where it stopped.
+    // backup server to avoid another wait. The backup resumes where it stopped.
     var skipGoogle = false;
     try {
       await withRetries(
@@ -344,26 +341,39 @@ class ModelDownloadService {
     required void Function() onGoogleFailed,
     required DownloadProgressCallback onFallbackProgress,
   }) async {
+    Future<bool>? googleDownload;
     try {
       if (skipGoogle) throw StateError('Google already failed in this download');
       debugPrint('Attempting to download ML Kit model for "$langCode" from Google...');
-      await _googleModelManager
-          .downloadModel(langCode, isWifiRequired: false)
-          .timeout(quickGoogleTimeout);
+      googleDownload =
+          _googleModelManager.downloadModel(langCode, isWifiRequired: false);
+      if (!await googleDownload.timeout(quickGoogleTimeout)) {
+        throw StateError('Google did not install the model');
+      }
       debugPrint('ML Kit model for "$langCode" downloaded successfully from Google.');
     } catch (e) {
       onGoogleFailed();
       debugPrint('Failed to download from Google. Reason: $e');
       debugPrint('Initiating fallback to custom server...');
+      final googleReady = Completer<void>();
+      googleDownload?.then<void>((downloaded) async {
+        if (downloaded && await _isDownloadedSafe(langCode)) {
+          googleReady.complete();
+        }
+      }, onError: (Object _, StackTrace __) {});
+      var finished = false;
       try {
         // Google's download can't be cancelled and keeps running past its
         // timeout. If it finished while the backup was downloading, don't
         // unpack a second copy over the model ML Kit just installed.
-        await _customModelManager.downloadAndInstallModel(
+        final backup = _customModelManager.downloadAndInstallModel(
           langCode,
-          onProgress: onFallbackProgress,
+          onProgress: (progress) {
+            if (!finished) onFallbackProgress(progress);
+          },
           isAlreadyInstalled: () => _isDownloadedSafe(langCode),
         );
+        await Future.any([backup, googleReady.future]);
         // A completed unzip is not proof that ML Kit recognizes this archive's
         // layout/version. Do not emit ready/100% until the SDK confirms it.
         if (!await _isDownloadedSafe(langCode)) {
@@ -377,6 +387,8 @@ class ModelDownloadService {
         throw Exception(
           'Failed to download model for "$langCode" from both Google and custom server.',
         );
+      } finally {
+        finished = true;
       }
     }
   }

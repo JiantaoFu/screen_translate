@@ -167,19 +167,20 @@ class ActivationTracker {
     _translationsShown += boxes;
     if (boxes <= 0 || _firstTranslationDone) return;
     _firstTranslationDone = true;
+    final shownAt = _clock();
+    final params = <String, Object>{
+      'language_pair': _pair,
+      'mode': _mode,
+      'boxes': boxes,
+    };
     try {
       final prefs = await _prefs();
       if (prefs.getBool(prefFirstTranslationLogged) ?? false) return;
       await prefs.setBool(prefFirstTranslationLogged, true);
       final firstSeen = prefs.getInt(prefFirstSeenMs);
-      final params = <String, Object>{
-        'language_pair': _pair,
-        'mode': _mode,
-        'boxes': boxes,
-      };
       if (firstSeen != null) {
         params['secs_since_install'] =
-            _clock().difference(DateTime.fromMillisecondsSinceEpoch(firstSeen)).inSeconds;
+            shownAt.difference(DateTime.fromMillisecondsSinceEpoch(firstSeen)).inSeconds;
       }
       _emit('first_translation_shown', params);
     } catch (_) {}

@@ -912,6 +912,7 @@ class TranslationProvider with ChangeNotifier {
                       translated, id,
                       x: box.left, y: box.top, width: box.width, height: box.height,
                       overlayColor: ocrResult.overlayColor, backgroundColor: ocrResult.backgroundColor, isLight: ocrResult.isLight, imgWidth: ocrResult.imgWidth, imgHeight: ocrResult.imgHeight,
+                      reportShownForSession: tickSession,
                     );
                   }
                   pendingPlaceholders.remove(id);
@@ -953,6 +954,7 @@ class TranslationProvider with ChangeNotifier {
                       translatedText, id,
                       x: box.left, y: box.top, width: box.width, height: box.height,
                       overlayColor: ocrResult.overlayColor, backgroundColor: ocrResult.backgroundColor, isLight: ocrResult.isLight, imgWidth: ocrResult.imgWidth, imgHeight: ocrResult.imgHeight,
+                      reportShownForSession: tickSession,
                     );
                   }
                   rMs += rWatch.elapsedMilliseconds;
@@ -992,7 +994,6 @@ class TranslationProvider with ChangeNotifier {
                 // only for the session this pass began in (checked after
                 // the render awaits above).
                 _translationShown(tickSession);
-                ActivationTracker.instance.translationShown(newIndices.length);
                 notifyListeners();
               }
             } else {
@@ -1112,6 +1113,11 @@ class TranslationProvider with ChangeNotifier {
               break;
             case 'projectionStopped':
               handleProjectionStoppedBySystem();
+              break;
+            case 'translationOverlayShown':
+              if (_isTranslating && call.arguments == _liveSession) {
+                unawaited(ActivationTracker.instance.translationShown(1));
+              }
               break;
             case 'hideAll':
             case 'cancelTranslation':

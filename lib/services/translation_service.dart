@@ -101,10 +101,12 @@ class TranslationService {
       return await completer.future;
     } catch (e) {
       print('Translation Error: $e');
-      if (!completer.isCompleted) completer.complete(text);
       _translations.remove(taskKey);
       _translationCompleters.remove(taskKey);
-      return text;
+      // An unchanged string is a valid translation result in some cases.
+      // Propagate actual failures so callers don't draw the source text as
+      // a translation or count it against a Lite user's daily allowance.
+      rethrow;
     }
   }
 

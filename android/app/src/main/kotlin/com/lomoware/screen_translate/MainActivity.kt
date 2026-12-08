@@ -286,6 +286,9 @@ class MainActivity: FlutterActivity() {
                         if (imgHeight != null) {
                             intent.putExtra("imgHeight", imgHeight)
                         }
+                        call.argument<Number>("reportShownForSession")?.let {
+                            intent.putExtra("reportShownForSession", it.toLong())
+                        }
                         startService(intent)
                         result.success(true)
                     } else {

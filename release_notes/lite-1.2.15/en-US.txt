@@ -1,0 +1,1 @@
+• Fixed an issue where a failed Quick translation could display the original text and use a free translation.

@@ -76,6 +76,30 @@ void main() {
     expect(events.where((e) => e.$1 == 'first_translation_shown'), hasLength(1));
   });
 
+  test('one visible box counts even when the session ends immediately', () async {
+    await tracker.recordAppOpen();
+    tracker.startRequested(sourceLanguage: 'ja', targetLanguage: 'en', mode: 'onDevice');
+    tracker.liveStarted();
+    now = now.add(const Duration(seconds: 3));
+
+    final recorded = tracker.translationShown(1);
+    tracker.liveStopped();
+    expect(only('live_stopped')['early'], 'no');
+    expect(only('live_stopped')['boxes_shown'], 1);
+
+    tracker.startRequested(sourceLanguage: 'en', targetLanguage: 'ja', mode: 'onnx');
+    tracker.liveStarted();
+    now = now.add(const Duration(seconds: 5));
+    await recorded;
+
+    expect(only('first_translation_shown'), {
+      'language_pair': 'ja_en',
+      'mode': 'onDevice',
+      'boxes': 1,
+      'secs_since_install': 3,
+    });
+  });
+
   test('recordAppOpen keeps the first install time', () async {
     await tracker.recordAppOpen();
     now = now.add(const Duration(days: 2));

@@ -712,7 +712,7 @@ class OverlayService : Service() {
         }
     }
 
-    private fun showOverlay(id: Int, text: String, x: Float = -1f, y: Float = -1f, width: Float = -1f, height: Float = -1f, overlayColor: Int = -1, backgroundColor: Int = -1, isLight: Boolean = false, imgWidth: Float = -1f, imgHeight: Float = -1f) {
+    private fun showOverlay(id: Int, text: String, x: Float = -1f, y: Float = -1f, width: Float = -1f, height: Float = -1f, overlayColor: Int = -1, backgroundColor: Int = -1, isLight: Boolean = false, imgWidth: Float = -1f, imgHeight: Float = -1f, reportShownForSession: Long = -1L) {
         if (!hasOverlayPermission(this)) {
             print("Cannot show overlay: permission not granted")
             return
@@ -964,6 +964,11 @@ class OverlayService : Service() {
         bringControlButtonsToFront()
 
         updateOverlayVisibility(id)
+        if (reportShownForSession >= 0 && finalView.visibility == View.VISIBLE &&
+            ::methodChannel.isInitialized
+        ) {
+            methodChannel.invokeMethod("translationOverlayShown", reportShownForSession)
+        }
     }
 
     private fun updateOverlayVisibility(specificId: Int? = null) {
@@ -1151,7 +1156,8 @@ class OverlayService : Service() {
                     Log.d(TAG, "onStartCommand show: text='${text?.take(30)}', id=$id, overlayColor=${String.format("#%08X", overlayColor)}, isLight=$isLight")
 
                     if (text != null && id >= 0) {
-                        showOverlay(id, text, x, y, width, height, overlayColor, backgroundColor, isLight, imgWidth, imgHeight)
+                        val reportShownForSession = intent.getLongExtra("reportShownForSession", -1L)
+                        showOverlay(id, text, x, y, width, height, overlayColor, backgroundColor, isLight, imgWidth, imgHeight, reportShownForSession)
                     } else {
                         Log.w(TAG, "onStartCommand show: invalid params text=$text, id=$id")
                     }

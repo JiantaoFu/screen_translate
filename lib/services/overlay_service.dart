@@ -99,7 +99,7 @@ class OverlayService {
   }
 
   // Show overlay with translated text
-  Future<bool> showTranslationOverlay(String text, int id, {double? x, double? y, double? width, double? height, Color? overlayColor, Color? backgroundColor, bool? isLight, double? imgWidth, double? imgHeight}) async {
+  Future<bool> showTranslationOverlay(String text, int id, {double? x, double? y, double? width, double? height, Color? overlayColor, Color? backgroundColor, bool? isLight, double? imgWidth, double? imgHeight, int? reportShownForSession}) async {
     try {
       final colorValue = overlayColor?.value;
       final bgColorValue = backgroundColor?.value;
@@ -117,6 +117,8 @@ class OverlayService {
         'isLight': isLight,
         'imgWidth': imgWidth,
         'imgHeight': imgHeight,
+        if (reportShownForSession != null)
+          'reportShownForSession': reportShownForSession,
       };
       print('OverlayService.show: invoking method channel with args keys=${args.keys.toList()}');
       

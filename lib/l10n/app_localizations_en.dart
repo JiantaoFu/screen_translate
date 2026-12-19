@@ -303,11 +303,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'Better quality · Works offline · Download a language pack';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud AI';
+  String get mode_cloud_ai_title => 'Cloud AI (your API key)';
 
   @override
   String get mode_cloud_ai_subtitle =>
-      'Best quality · Requires internet · API key needed';
+      'Best quality · Requires internet · Your API key';
+
+  @override
+  String get mode_cloud_title => 'Cloud';
+
+  @override
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get mode_cloud_ai_short_label => 'Key';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+
+  @override
+  String get translation_mode_cloud_ai_description =>
+      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -367,7 +392,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ai_mode_data_notice =>
-      'Cloud AI sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.';
+      'Cloud AI (your API key) sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.';
 
   @override
   String get api_key_hint_short => 'Paste your API key here';
@@ -376,7 +401,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save_and_verify => 'Save & Verify';
 
   @override
-  String get cloud_ai_connected => 'Connected! Cloud AI is ready.';
+  String get cloud_ai_connected =>
+      'Connected! Cloud AI (your API key) is ready.';
 
   @override
   String get advanced_section_label => 'Advanced';
@@ -424,7 +450,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloud_ai_api_key_required_content =>
-      'Cloud AI requires an API key. Set it up in Settings.';
+      'Cloud AI (your API key) requires your own API key. Set it up in Settings, or use the built-in Cloud mode with no setup.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -470,7 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Switch to Cloud AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Send feedback by email';

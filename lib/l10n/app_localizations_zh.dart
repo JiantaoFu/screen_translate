@@ -296,10 +296,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mode_ai_enhanced_subtitle => '更高质量 · 离线可用 · 下载语言包';
 
   @override
-  String get mode_cloud_ai_title => '云端AI';
+  String get mode_cloud_ai_title => '云端AI（自带Key）';
 
   @override
-  String get mode_cloud_ai_subtitle => '最佳质量 · 需要联网 · 需要API密钥';
+  String get mode_cloud_ai_subtitle => '最佳质量 · 需要联网 · 使用你自己的API密钥';
+
+  @override
+  String get mode_cloud_title => '云端';
+
+  @override
+  String get mode_cloud_subtitle => '最佳质量 · 需要联网 · 无需设置';
+
+  @override
+  String get mode_cloud_ready => '可直接使用，无需 API 密钥';
+
+  @override
+  String get mode_cloud_data_notice =>
+      '云端模式会把识别出的文字发送到开发者服务器（translate.wtao.top）翻译，文字不会被保存。快速和 AI 增强完全在手机上运行；云端不可用时会自动降级到快速模式。';
+
+  @override
+  String get mode_cloud_ai_short_label => '自带Key';
+
+  @override
+  String get translation_mode_cloud_description =>
+      '使用开发者提供的云端翻译服务，漫画和游戏效果最佳，无需设置。需要联网；识别文字会发送到服务器且不会保存。';
+
+  @override
+  String get translation_mode_cloud_ai_description =>
+      '使用你自己的 API 密钥调用 BigModel.cn（智谱 AI）。需要联网和你自己的 API 密钥。';
 
   @override
   String language_packs_header(String size) {
@@ -358,7 +382,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ai_mode_data_notice =>
-      '云端AI 会用你自己的 Key 把识别出的文字发送给 BigModel.cn（智谱 AI）。快速和AI增强模式完全在手机上运行。';
+      '云端AI（自带Key）会用你自己的密钥把识别出的文字发送给 BigModel.cn（智谱 AI）。快速和 AI 增强模式完全在手机上运行。';
 
   @override
   String get api_key_hint_short => '在此粘贴你的API密钥';
@@ -367,7 +391,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get save_and_verify => '保存并验证';
 
   @override
-  String get cloud_ai_connected => '已连接！云端AI已就绪。';
+  String get cloud_ai_connected => '已连接！云端AI（自带Key）已就绪。';
 
   @override
   String get advanced_section_label => '高级';
@@ -413,7 +437,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get download_language_pack_content => '要使用AI增强模式，请先下载语言包。\n\n前往设置下载。';
 
   @override
-  String get cloud_ai_api_key_required_content => '云端AI需要API密钥，请在设置中配置。';
+  String get cloud_ai_api_key_required_content =>
+      '云端AI（自带Key）需要你自己的 API 密钥，请在设置中配置；也可以使用无需设置的内置云端模式。';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -458,7 +483,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => '改用云端 AI';
+  String get switch_to_cloud => '切换到 Cloud（内置）';
 
   @override
   String get send_feedback_by_email => '通过邮件发送反馈';

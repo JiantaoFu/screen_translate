@@ -737,14 +737,56 @@ abstract class AppLocalizations {
   /// No description provided for @mode_cloud_ai_title.
   ///
   /// In en, this message translates to:
-  /// **'Cloud AI'**
+  /// **'Cloud AI (your API key)'**
   String get mode_cloud_ai_title;
 
   /// No description provided for @mode_cloud_ai_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Best quality · Requires internet · API key needed'**
+  /// **'Best quality · Requires internet · Your API key'**
   String get mode_cloud_ai_subtitle;
+
+  /// No description provided for @mode_cloud_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get mode_cloud_title;
+
+  /// No description provided for @mode_cloud_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best quality · Requires internet · No setup needed'**
+  String get mode_cloud_subtitle;
+
+  /// No description provided for @mode_cloud_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use — no API key needed'**
+  String get mode_cloud_ready;
+
+  /// No description provided for @mode_cloud_data_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.'**
+  String get mode_cloud_data_notice;
+
+  /// No description provided for @mode_cloud_ai_short_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get mode_cloud_ai_short_label;
+
+  /// No description provided for @translation_mode_cloud_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.'**
+  String get translation_mode_cloud_description;
+
+  /// No description provided for @translation_mode_cloud_ai_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.'**
+  String get translation_mode_cloud_ai_description;
 
   /// No description provided for @language_packs_header.
   ///
@@ -839,7 +881,7 @@ abstract class AppLocalizations {
   /// Privacy disclosure shown in the Cloud AI setup card, before the user saves their BigModel API key
   ///
   /// In en, this message translates to:
-  /// **'Cloud AI sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.'**
+  /// **'Cloud AI (your API key) sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.'**
   String get ai_mode_data_notice;
 
   /// No description provided for @api_key_hint_short.
@@ -857,7 +899,7 @@ abstract class AppLocalizations {
   /// No description provided for @cloud_ai_connected.
   ///
   /// In en, this message translates to:
-  /// **'Connected! Cloud AI is ready.'**
+  /// **'Connected! Cloud AI (your API key) is ready.'**
   String get cloud_ai_connected;
 
   /// No description provided for @advanced_section_label.
@@ -941,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @cloud_ai_api_key_required_content.
   ///
   /// In en, this message translates to:
-  /// **'Cloud AI requires an API key. Set it up in Settings.'**
+  /// **'Cloud AI (your API key) requires your own API key. Set it up in Settings, or use the built-in Cloud mode with no setup.'**
   String get cloud_ai_api_key_required_content;
 
   /// No description provided for @mode_ai_short_label.
@@ -1022,11 +1064,11 @@ abstract class AppLocalizations {
   /// **'Couldn\'t download \"{pack}\" after several tries. Check your connection, retry, or switch to Cloud AI (no offline pack needed).'**
   String download_failed_body(String pack);
 
-  /// No description provided for @switch_to_cloud_ai.
+  /// No description provided for @switch_to_cloud.
   ///
   /// In en, this message translates to:
-  /// **'Switch to Cloud AI'**
-  String get switch_to_cloud_ai;
+  /// **'Switch to Cloud'**
+  String get switch_to_cloud;
 
   /// No description provided for @send_feedback_by_email.
   ///

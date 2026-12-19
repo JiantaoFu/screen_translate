@@ -305,11 +305,36 @@ class AppLocalizationsHu extends AppLocalizations {
       'Jobb minőség · Offline is működik · Nyelvi csomag letöltése';
 
   @override
-  String get mode_cloud_ai_title => 'Felhő AI';
+  String get mode_cloud_ai_title => 'Felhő AI (your API key)';
 
   @override
   String get mode_cloud_ai_subtitle =>
       'Legjobb minőség · Internet szükséges · API-kulcs szükséges';
+
+  @override
+  String get mode_cloud_title => 'Cloud';
+
+  @override
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get mode_cloud_ai_short_label => 'Key';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+
+  @override
+  String get translation_mode_cloud_ai_description =>
+      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -476,7 +501,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Váltás felhő AI-ra';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Visszajelzés küldése e-mailben';

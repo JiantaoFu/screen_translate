@@ -289,26 +289,11 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
         if (!mounted) return;
         if (action == DownloadFailedAction.retry) {
           _downloadPack(lp, userInitiated: true);
-        } else if (action == DownloadFailedAction.switchToCloudAi) {
-          await _switchToCloudAi();
+        } else if (action == DownloadFailedAction.switchToCloud) {
+          switchToCloud(context);
         }
       }
     }
-  }
-
-  Future<void> _switchToCloudAi() async {
-    if (await LLMTranslationService.isApiKeyConfigured()) {
-      if (mounted) await switchToCloudAi(context);
-      return;
-    }
-    if (!mounted) return;
-    // No key yet: select Cloud AI like tapping its mode card, which reveals
-    // the key field on this screen, and say what's needed.
-    Provider.of<TranslationProvider>(context, listen: false)
-        .setTranslationMode(TranslationMode.llm);
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(AppLocalizations.of(context)!.cloud_ai_api_key_required_content),
-    ));
   }
 
   Future<void> _deletePack(_LanguagePack lp) async {
@@ -397,8 +382,8 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
         if (!mounted) return;
         if (action == DownloadFailedAction.retry) {
           _downloadQuickLang(code, userInitiated: true);
-        } else if (action == DownloadFailedAction.switchToCloudAi) {
-          await _switchToCloudAi();
+        } else if (action == DownloadFailedAction.switchToCloud) {
+          switchToCloud(context);
         }
       }
     }
@@ -528,7 +513,22 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
 
               const SizedBox(height: 10),
 
-              // ── Cloud AI ────────────────────────────────────────────────────
+              // ── Cloud (built-in) ────────────────────────────────────────────
+              _modeCard(
+                mode: TranslationMode.cloud,
+                selected: provider.translationMode == TranslationMode.cloud,
+                icon: Icons.cloud_done_rounded,
+                iconColor: const Color(0xFF2563EB),
+                title: localizations.mode_cloud_title,
+                subtitle: localizations.mode_cloud_subtitle,
+                provider: provider,
+              ),
+              if (provider.translationMode == TranslationMode.cloud)
+                _cloudSection(),
+
+              const SizedBox(height: 10),
+
+              // ── Cloud AI (your API key) ─────────────────────────────────────
               _modeCard(
                 mode: TranslationMode.llm,
                 selected: provider.translationMode == TranslationMode.llm,
@@ -911,7 +911,59 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
     );
   }
 
-  // ── Cloud AI section ──────────────────────────────────────────────────────────
+  // ── Cloud (built-in) section ─────────────────────────────────────────────────
+
+  Widget _cloudSection() {
+    const blue = Color(0xFF2563EB);
+    final localizations = AppLocalizations.of(context)!;
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFEFF6FF),
+        borderRadius: const BorderRadius.only(
+          bottomLeft: Radius.circular(16),
+          bottomRight: Radius.circular(16),
+        ),
+        border: Border.all(color: blue.withOpacity(0.3), width: 1.5),
+      ),
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.check_circle_rounded, color: blue, size: 18),
+              const SizedBox(width: 8),
+              Text(localizations.mode_cloud_ready,
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 14, color: blue)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            key: const Key('cloud_mode_data_notice'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 1),
+                child: Icon(Icons.privacy_tip_outlined,
+                    size: 15, color: Colors.grey[700]),
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  localizations.mode_cloud_data_notice,
+                  style: TextStyle(
+                      fontSize: 12, color: Colors.grey[700], height: 1.4),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Cloud AI (your API key) section ──────────────────────────────────────────
 
   Widget _cloudAiSection() {
     const teal = Color(0xFF0D9488);

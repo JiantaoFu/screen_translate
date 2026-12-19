@@ -12,6 +12,7 @@ import 'package:google_mlkit_translation/google_mlkit_translation.dart';
 import 'package:flutter/material.dart';
 import '../services/overlay_service.dart';
 import 'package:flutter/services.dart';
+import '../services/cloud_translation_service.dart';
 import '../services/llm_translation_service.dart';
 import '../services/onnx_translation_service.dart';
 import '../models/ocr_result.dart';
@@ -49,7 +50,9 @@ enum TranslationMode {
   onDevice,
   /// Helsinki-NLP OPUS-MT ONNX local inference (higher quality, requires download)
   onnx,
-  /// Online LLM translation via BigModel API
+  /// Built-in cloud translation (developer's server, no setup)
+  cloud,
+  /// Online LLM translation via BigModel API with the user's own key
   llm,
 }
 
@@ -77,6 +80,7 @@ class TranslationProvider with ChangeNotifier {
   final OCRService _ocrService;
   final TranslationService _translationService;
   final OverlayService _overlayService;
+  final CloudTranslationService _cloudTranslationService;
   final LLMTranslationService _llmTranslationService;
   final OnnxTranslationService _onnxTranslationService;
   BuildContext? _context;
@@ -232,7 +236,7 @@ class TranslationProvider with ChangeNotifier {
         (a.height - b.height).abs() > 3;
   }
 
-  // Cleans up "…" placeholders (onnx/llm modes) that were shown but never
+  // Cleans up "…" placeholders (onnx/cloud/llm modes) that were shown but never
   // replaced by a real translation (stale-token abort or an exception
   // mid-cycle) — without this they'd never be hidden or reused since Dart
   // has no record of them.
@@ -263,10 +267,12 @@ class TranslationProvider with ChangeNotifier {
     this._overlayService, {
     LLMTranslationService? llmTranslationService,
     OnnxTranslationService? onnxTranslationService,
+    CloudTranslationService? cloudTranslationService,
     Future<void> Function(TranslationAdmission? liteAdmission)? onSessionSucceeded,
   })  : _onSessionSucceeded = onSessionSucceeded ?? _recordReviewSuccess,
         _llmTranslationService = llmTranslationService ?? LLMTranslationService(),
-        _onnxTranslationService = onnxTranslationService ?? OnnxTranslationService() {
+        _onnxTranslationService = onnxTranslationService ?? OnnxTranslationService(),
+        _cloudTranslationService = cloudTranslationService ?? CloudTranslationService() {
     _onnxTranslationService.onSkipped = _logOnnxSkipped;
     if (Platform.isAndroid) {
       _androidScreenCaptureService = AndroidScreenCaptureService();
@@ -521,6 +527,7 @@ class TranslationProvider with ChangeNotifier {
         _sessionOcrTextFrames = 0;
         _sessionOnnxFailures = 0;
         _loggedOnnxSkips.clear();
+        _loggedCloudFallback = false;
         activation.liveStarted();
 
         FirebaseAnalyticsService().trackTranslation(
@@ -560,6 +567,7 @@ class TranslationProvider with ChangeNotifier {
     _isManualTranslationRequested = false;
     _displayedOverlays.clear();
     _translationToken++;
+    _cloudTranslationService.cancelAll();
     _nextOverlayId = 0;
     _captureTimer?.cancel();
     _captureTimer = null;
@@ -854,10 +862,12 @@ class TranslationProvider with ChangeNotifier {
               };
 
               // ── Show "Translating..." placeholders immediately ───────────────────
-              // Only for ONNX/LLM which can take noticeable time; on-device is instant.
+              // Only for ONNX/cloud/LLM which can take noticeable time; on-device is instant.
               // Only for new/changed boxes — untouched ones keep showing their
               // existing translation instead of flashing to a placeholder.
-              if (_translationMode == TranslationMode.onnx || _translationMode == TranslationMode.llm) {
+              if (_translationMode == TranslationMode.onnx ||
+                  _translationMode == TranslationMode.cloud ||
+                  _translationMode == TranslationMode.llm) {
                 for (final i in newIndices) {
                   final r = ocrResults[i];
                   final box = displayBoxes[i];
@@ -882,6 +892,80 @@ class TranslationProvider with ChangeNotifier {
 
               if (newIndices.isEmpty) {
                 // Only removals happened this cycle — nothing left to translate.
+              } else if (_translationMode == TranslationMode.cloud) {
+                // Built-in cloud: one streamed batch for the whole screen.
+                // Each bubble renders as the server completes it (a single
+                // new bubble streams token deltas); anything the cloud
+                // misses falls back to Quick for this screen only, and the
+                // next screen tries cloud again.
+                final textsToTranslate = [
+                  for (final i in newIndices)
+                    sourceTextForTranslation(ocrResults[i].text, _sourceLanguage)
+                ];
+                final renderedFinal = <int>{};
+                Future<void> renderCloud(int k, String translated,
+                    {required bool isFinal}) async {
+                  final i = newIndices[k];
+                  final ocrResult = ocrResults[i];
+                  final box = displayBoxes[i];
+                  final id = idForIndex[i]!;
+                  if (Platform.isAndroid) {
+                    stage = 'render';
+                    await _overlayService.showTranslationOverlay(
+                      translated, id,
+                      x: box.left, y: box.top, width: box.width, height: box.height,
+                      overlayColor: ocrResult.overlayColor, backgroundColor: ocrResult.backgroundColor, isLight: ocrResult.isLight, imgWidth: ocrResult.imgWidth, imgHeight: ocrResult.imgHeight,
+                      reportShownForSession: tickSession,
+                    );
+                  }
+                  if (isFinal) {
+                    pendingPlaceholders.remove(id);
+                    _displayedOverlays[id] =
+                        _DisplayedOverlay(ocrResult, translated, box);
+                    renderedFinal.add(k);
+                  }
+                }
+
+                stage = 'translate';
+                try {
+                  await for (final update
+                      in _cloudTranslationService.translateBatchStream(
+                    texts: textsToTranslate,
+                    sourceLanguage: _sourceLanguage,
+                    targetLanguage: _targetLanguage,
+                  )) {
+                    if (!_isTranslating || myToken != _translationToken) {
+                      print('Overlay: Cloud translation stale, aborting');
+                      droppedStale = true;
+                      return;
+                    }
+                    await renderCloud(update.index, update.translation,
+                        isFinal: !update.isDelta);
+                  }
+                } catch (e) {
+                  if (!_isTranslating || myToken != _translationToken) {
+                    droppedStale = true;
+                    return;
+                  }
+                  _logCloudFallback(e);
+                }
+                // Quick fallback for whatever cloud did not deliver.
+                for (var k = 0; k < newIndices.length; k++) {
+                  if (renderedFinal.contains(k)) continue;
+                  if (!_isTranslating || myToken != _translationToken) {
+                    droppedStale = true;
+                    return;
+                  }
+                  stage = 'translate';
+                  final translated =
+                      await _mlKitTranslate(textsToTranslate[k]);
+                  if (myToken != _translationToken) {
+                    droppedStale = true;
+                    return;
+                  }
+                  await renderCloud(k, translated, isFinal: true);
+                }
+                translateMs = stopwatch.elapsedMilliseconds;
               } else if (_translationMode == TranslationMode.llm) {
                 final textsToTranslate = [for (final i in newIndices) ocrResults[i].text];
                 stage = 'translate';
@@ -1169,6 +1253,9 @@ class TranslationProvider with ChangeNotifier {
         // ONNX runs in an Isolate; cancellation is handled by Isolate lifecycle.
         // No additional action required here.
         break;
+      case TranslationMode.cloud:
+        _cloudTranslationService.cancelAll();
+        break;
       case TranslationMode.llm:
         _llmTranslationService.cancelTranslation(text, sourceLanguage, targetLanguage);
         break;
@@ -1177,6 +1264,7 @@ class TranslationProvider with ChangeNotifier {
 
   void cancelAllTranslations() {
     _translationService.cancelAllTranslations();
+    _cloudTranslationService.cancelAll();
   }
 
   /// OCR text as the translator should see it. Line breaks in Japanese and
@@ -1258,6 +1346,52 @@ class TranslationProvider with ChangeNotifier {
     } catch (_) {}
   }
 
+  bool _loggedCloudFallback = false;
+
+  @visibleForTesting
+  final List<String> debugCloudFallbacks = [];
+
+  /// One `cloud_fallback` Analytics event per live session (a dead server
+  /// would otherwise log every 500 ms tick). The next screen still retries
+  /// cloud; only the logging is throttled.
+  void _logCloudFallback(Object error) {
+    final reason = error is CloudTranslationException
+        ? error.kind.name
+        : 'error';
+    debugCloudFallbacks.add(reason);
+    if (_loggedCloudFallback) return;
+    _loggedCloudFallback = true;
+    debugPrint('CloudTranslation: falling back to ML Kit ($reason): $error');
+    try {
+      FirebaseAnalyticsService().logEvent('cloud_fallback', {
+        'reason': reason,
+        if (error is CloudTranslationException && error.statusCode != null)
+          'status_code': error.statusCode!,
+      });
+    } catch (_) {}
+  }
+
+  /// Cloud batch with per-index Quick fallback, for callers that need the
+  /// complete list (image translation). Partial cloud results are kept.
+  Future<List<String>> _cloudBatchWithFallback(List<String> texts) async {
+    final results = List<String?>.filled(texts.length, null);
+    try {
+      await for (final update in _cloudTranslationService.translateBatchStream(
+        texts: texts,
+        sourceLanguage: _sourceLanguage,
+        targetLanguage: _targetLanguage,
+      )) {
+        if (!update.isDelta) results[update.index] = update.translation;
+      }
+    } catch (e) {
+      _logCloudFallback(e);
+    }
+    for (var i = 0; i < texts.length; i++) {
+      results[i] ??= await _mlKitTranslate(texts[i]);
+    }
+    return results.cast<String>();
+  }
+
   Future<String> _mlKitTranslate(String text) => _translationService.translateText(
         text: text,
         sourceLanguage: _sourceLanguage,
@@ -1311,6 +1445,18 @@ class TranslationProvider with ChangeNotifier {
           return _mlKitTranslate(text);
         }
 
+      case TranslationMode.cloud:
+        try {
+          return await _cloudTranslationService.translateText(
+            text: text,
+            sourceLanguage: _sourceLanguage,
+            targetLanguage: _targetLanguage,
+          );
+        } catch (e) {
+          _logCloudFallback(e);
+          return _mlKitTranslate(text);
+        }
+
       case TranslationMode.llm:
         return await _llmTranslationService.translateText(
           text: text,
@@ -1322,6 +1468,11 @@ class TranslationProvider with ChangeNotifier {
 
   Future<List<String>> translateBatch(List<String> texts) async {
     if (texts.isEmpty) return [];
+    if (_translationMode == TranslationMode.cloud) {
+      return _cloudBatchWithFallback(
+        [for (final t in texts) sourceTextForTranslation(t, _sourceLanguage)],
+      );
+    }
     if (_translationMode == TranslationMode.llm) {
       return await _llmTranslationService.translateBatch(
         texts: [for (final t in texts) sourceTextForTranslation(t, _sourceLanguage)],
@@ -1343,6 +1494,7 @@ class TranslationProvider with ChangeNotifier {
     _captureTimer?.cancel();
     _ocrService.dispose();
     _onnxTranslationService.dispose();
+    _cloudTranslationService.dispose();
     _llmTranslationService.dispose();
     super.dispose();
   }

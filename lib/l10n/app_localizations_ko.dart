@@ -299,10 +299,34 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mode_ai_enhanced_subtitle => '더 나은 품질 · 오프라인에서 작동 · 언어 팩 다운로드';
 
   @override
-  String get mode_cloud_ai_title => '클라우드 AI';
+  String get mode_cloud_ai_title => '클라우드 AI(내 API 키)';
 
   @override
-  String get mode_cloud_ai_subtitle => '최고 품질 · 인터넷 필요 · API 키 필요';
+  String get mode_cloud_ai_subtitle => '최고 품질 · 인터넷 필요 · 내 API 키 사용';
+
+  @override
+  String get mode_cloud_title => '클라우드';
+
+  @override
+  String get mode_cloud_subtitle => '최고 품질 · 인터넷 필요 · 설정 불필요';
+
+  @override
+  String get mode_cloud_ready => '바로 사용할 수 있습니다. API 키가 필요 없습니다';
+
+  @override
+  String get mode_cloud_data_notice =>
+      '클라우드 모드는 인식된 텍스트를 개발자 서버(translate.wtao.top)로 보내 번역합니다. 텍스트는 저장되지 않습니다. 빠름 및 AI 강화 모드는 전적으로 기기에서 실행되며, 클라우드를 사용할 수 없으면 빠름 모드로 자동 전환됩니다.';
+
+  @override
+  String get mode_cloud_ai_short_label => '내 키';
+
+  @override
+  String get translation_mode_cloud_description =>
+      '개발자의 클라우드 번역 서비스를 사용합니다. 만화와 게임에 가장 좋으며 설정이 필요 없습니다. 인터넷이 필요하고 인식된 텍스트는 서버로 전송되지만 저장되지 않습니다.';
+
+  @override
+  String get translation_mode_cloud_ai_description =>
+      '사용자 본인의 API 키로 BigModel.cn(Zhipu AI)을 사용합니다. 인터넷과 본인의 API 키가 필요합니다.';
 
   @override
   String language_packs_header(String size) {
@@ -361,7 +385,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ai_mode_data_notice =>
-      '클라우드 AI는 인식된 텍스트를 사용자 본인의 API 키로 BigModel.cn(Zhipu AI)에 전송합니다. 빠름 및 AI 강화 모드는 전적으로 기기에서 실행됩니다.';
+      '클라우드 AI(내 API 키)는 인식된 텍스트를 사용자 본인의 API 키로 BigModel.cn(Zhipu AI)에 전송합니다. 빠름 및 AI 강화 모드는 전적으로 기기에서 실행됩니다.';
 
   @override
   String get api_key_hint_short => '여기에 API 키를 붙여넣으세요';
@@ -370,7 +394,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get save_and_verify => '저장 및 확인';
 
   @override
-  String get cloud_ai_connected => '연결됨! 클라우드 AI가 준비되었습니다.';
+  String get cloud_ai_connected => '연결됨! 클라우드 AI(내 API 키)가 준비되었습니다.';
 
   @override
   String get advanced_section_label => '고급';
@@ -418,7 +442,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cloud_ai_api_key_required_content =>
-      '클라우드 AI에는 API 키가 필요합니다. 설정에서 구성하세요.';
+      '클라우드 AI(내 API 키)에는 본인의 API 키가 필요합니다. 설정에서 구성하거나 설정이 필요 없는 내장 클라우드 모드를 사용하세요.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -464,7 +488,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => '클라우드 AI로 전환';
+  String get switch_to_cloud => 'Cloud(내장)로 전환';
 
   @override
   String get send_feedback_by_email => '이메일로 피드백 보내기';

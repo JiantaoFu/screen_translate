@@ -299,10 +299,34 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mode_ai_enhanced_subtitle => 'より高品質 · オフラインで動作 · 言語パックをダウンロード';
 
   @override
-  String get mode_cloud_ai_title => 'クラウドAI';
+  String get mode_cloud_ai_title => 'クラウドAI（自分のAPIキー）';
 
   @override
-  String get mode_cloud_ai_subtitle => '最高品質 · インターネット接続が必要 · APIキーが必要';
+  String get mode_cloud_ai_subtitle => '最高品質 · インターネット接続が必要 · 自分のAPIキーを使用';
+
+  @override
+  String get mode_cloud_title => 'クラウド';
+
+  @override
+  String get mode_cloud_subtitle => '最高品質 · インターネット接続が必要 · 設定不要';
+
+  @override
+  String get mode_cloud_ready => 'そのまま使えます。APIキーは不要です';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'クラウドは認識したテキストを開発者のサーバー（translate.wtao.top）に送信して翻訳します。テキストは保存されません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
+
+  @override
+  String get mode_cloud_ai_short_label => 'キー';
+
+  @override
+  String get translation_mode_cloud_description =>
+      '開発者のクラウド翻訳サービスを使います。漫画やゲームに最適で、設定は不要です。インターネット接続が必要で、認識したテキストはサーバーに送信されますが保存されません。';
+
+  @override
+  String get translation_mode_cloud_ai_description =>
+      'ご自身のAPIキーでBigModel.cn（Zhipu AI）を使います。インターネット接続とご自身のAPIキーが必要です。';
 
   @override
   String language_packs_header(String size) {
@@ -361,7 +385,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ai_mode_data_notice =>
-      'クラウドAIは、認識したテキストをご自身のAPIキーを使ってBigModel.cn（Zhipu AI）に送信します。クイックとAI強化は完全にデバイス上で動作します。';
+      'クラウドAI（自分のAPIキー）は、認識したテキストをご自身のAPIキーを使ってBigModel.cn（Zhipu AI）に送信します。クイックとAI強化は完全にデバイス上で動作します。';
 
   @override
   String get api_key_hint_short => 'ここにAPIキーを貼り付けてください';
@@ -370,7 +394,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get save_and_verify => '保存して確認';
 
   @override
-  String get cloud_ai_connected => '接続しました！クラウドAIの準備ができました。';
+  String get cloud_ai_connected => '接続しました！クラウドAI（自分のAPIキー）の準備ができました。';
 
   @override
   String get advanced_section_label => '詳細設定';
@@ -418,7 +442,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cloud_ai_api_key_required_content =>
-      'クラウドAIにはAPIキーが必要です。設定で設定してください。';
+      'クラウドAI（自分のAPIキー）にはご自身のAPIキーが必要です。設定で構成するか、設定不要の内蔵クラウドモードをご利用ください。';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -464,7 +488,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'クラウド AI に切り替え';
+  String get switch_to_cloud => 'Cloud（内蔵）に切り替え';
 
   @override
   String get send_feedback_by_email => 'メールでフィードバックを送る';

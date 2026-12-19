@@ -98,8 +98,15 @@
   "mode_ai_enhanced_title": "AI Enhanced",
   "onnx_disabled_notice": "AI Enhanced stopped unexpectedly on this device, so Quick translation is used instead. You can turn it back on in Settings.",
   "mode_ai_enhanced_subtitle": "Better quality · Works offline · Download a language pack",
-  "mode_cloud_ai_title": "Cloud AI",
-  "mode_cloud_ai_subtitle": "Best quality · Requires internet · API key needed",
+  "mode_cloud_ai_title": "Cloud AI (your API key)",
+  "mode_cloud_ai_subtitle": "Best quality · Requires internet · Your API key",
+  "mode_cloud_title": "Cloud",
+  "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
+  "mode_cloud_ready": "Ready to use — no API key needed",
+  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
+  "mode_cloud_ai_short_label": "Key",
+  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "translation_mode_cloud_ai_description": "Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.",
   "language_packs_header": "Language Packs  ·  ~{size} each",
   "@language_packs_header": {
     "placeholders": {
@@ -150,13 +157,13 @@
   "connect_ai_account_title": "Connect your AI account",
   "connect_ai_account_prefix": "Get a free API key from ",
   "connect_ai_account_suffix": " and paste it below.",
-  "ai_mode_data_notice": "Cloud AI sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.",
+  "ai_mode_data_notice": "Cloud AI (your API key) sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.",
   "@ai_mode_data_notice": {
     "description": "Privacy disclosure shown in the Cloud AI setup card, before the user saves their BigModel API key"
   },
   "api_key_hint_short": "Paste your API key here",
   "save_and_verify": "Save & Verify",
-  "cloud_ai_connected": "Connected! Cloud AI is ready.",
+  "cloud_ai_connected": "Connected! Cloud AI (your API key) is ready.",
   "advanced_section_label": "Advanced",
   "text_merge_sensitivity_title": "Text merge sensitivity",
   "text_merge_sensitivity_description": "Controls how nearby text blocks are grouped. Reduce if translation accuracy drops.",
@@ -177,7 +184,7 @@
   "choose_translation_text": "Choose how you want to translate text",
   "download_language_pack_title": "Download a Language Pack",
   "download_language_pack_content": "To use AI Enhanced mode, download a language pack first.\n\nGo to Settings to download one.",
-  "cloud_ai_api_key_required_content": "Cloud AI requires an API key. Set it up in Settings.",
+  "cloud_ai_api_key_required_content": "Cloud AI (your API key) requires your own API key. Set it up in Settings, or use the built-in Cloud mode with no setup.",
   "mode_ai_short_label": "AI",
   "mode_cloud_short_label": "Cloud",
   "image_translation_title": "Image Translation",
@@ -204,7 +211,7 @@
       }
     }
   },
-  "switch_to_cloud_ai": "Switch to Cloud AI",
+  "switch_to_cloud": "Switch to Cloud",
   "send_feedback_by_email": "Send feedback by email",
   "first_failure_title": "Nothing was translated. What happened?",
   "first_failure_no_text": "No text was found on screen",

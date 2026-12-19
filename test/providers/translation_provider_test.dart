@@ -27,7 +27,6 @@ void main() {
       FakeOCRService(),
       FakeTranslationService(),
       FakeOverlayService(),
-      llmTranslationService: FakeLLMTranslationService(),
       onnxTranslationService: FakeOnnxTranslationService(),
     );
   });
@@ -64,8 +63,7 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
       );
       await pumpEventQueue();
       expect(restored.sourceLanguage, 'ko');
@@ -81,27 +79,28 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
       );
       await pumpEventQueue();
       expect(restored.translationMode, TranslationMode.onnx);
     });
 
-    test('restored mode falls back to Quick when it cannot run', () async {
-      Future<bool> withKey() async => true;
-      Future<bool> noKey() async => false;
-      expect(await TranslationProvider.restoredTranslationMode(null, hasApiKey: withKey),
+    test('restored mode falls back to Quick when unknown', () {
+      expect(TranslationProvider.restoredTranslationMode(null),
           TranslationMode.onDevice);
-      expect(await TranslationProvider.restoredTranslationMode('bogus', hasApiKey: withKey),
+      expect(TranslationProvider.restoredTranslationMode('bogus'),
           TranslationMode.onDevice);
-      expect(await TranslationProvider.restoredTranslationMode('onnx', hasApiKey: noKey),
+      expect(TranslationProvider.restoredTranslationMode('onnx'),
           TranslationMode.onnx);
-      expect(await TranslationProvider.restoredTranslationMode('llm', hasApiKey: withKey),
-          TranslationMode.llm);
-      // Cloud is selected by the settings dialog before a key exists.
-      expect(await TranslationProvider.restoredTranslationMode('llm', hasApiKey: noKey),
-          TranslationMode.onDevice);
+      expect(TranslationProvider.restoredTranslationMode('cloud'),
+          TranslationMode.cloud);
+    });
+
+    test('saved llm mode migrates to built-in Cloud', () {
+      // 'llm' was the removed bring-your-own-key mode; its users chose cloud
+      // quality, so they land on Cloud, not Quick.
+      expect(TranslationProvider.restoredTranslationMode('llm'),
+          TranslationMode.cloud);
     });
 
     test('Japanese/Chinese line breaks are joined before translation', () {
@@ -120,11 +119,11 @@ void main() {
 
       provider.setSourceLanguage('ja');
       provider.setTargetLanguage('ko');
-      provider.setTranslationMode(TranslationMode.llm);
+      provider.setTranslationMode(TranslationMode.cloud);
 
       expect(provider.sourceLanguage, 'ja');
       expect(provider.targetLanguage, 'ko');
-      expect(provider.translationMode, TranslationMode.llm);
+      expect(provider.translationMode, TranslationMode.cloud);
       expect(notifications, 3);
     });
 
@@ -144,8 +143,7 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
       );
       await pumpEventQueue();
       expect(p.mergeAggressiveness, 2.5);
@@ -395,8 +393,7 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
         onSessionSucceeded: (admission) async {
           successes++;
           admissions.add(admission);

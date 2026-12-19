@@ -247,17 +247,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get cannot_open_store => 'Impossibile aprire Google Play Store';
 
   @override
-  String get api_key_required => 'Chiave API richiesta';
-
-  @override
   String get go_to_settings => 'Vai alle Impostazioni';
-
-  @override
-  String get api_key_input_error => 'Inserisci una chiave API valida';
-
-  @override
-  String get api_key_save_error =>
-      'Chiave API non valida. Controlla e riprova.';
 
   @override
   String get translation_mode_on_device => 'Traduzione sul dispositivo';
@@ -304,13 +294,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Qualità migliore · Funziona offline · Scarica un pacchetto linguistico';
 
   @override
-  String get mode_cloud_ai_title => 'IA Cloud (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Migliore qualità · Richiede internet · Richiede chiave API';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -385,28 +361,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Rimozione del pacchetto linguistico non riuscita.';
 
   @override
-  String get connect_ai_account_title => 'Collega il tuo account IA';
-
-  @override
-  String get connect_ai_account_prefix => 'Ottieni una chiave API gratuita da ';
-
-  @override
-  String get connect_ai_account_suffix => ' e incollala qui sotto.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'IA Cloud invia il testo riconosciuto a BigModel.cn (Zhipu AI) usando la tua chiave API. Rapido e Migliorato con IA funzionano interamente sul tuo dispositivo.';
-
-  @override
-  String get api_key_hint_short => 'Incolla qui la tua chiave API';
-
-  @override
-  String get save_and_verify => 'Salva e verifica';
-
-  @override
-  String get cloud_ai_connected => 'Connesso! L\'IA Cloud è pronta.';
-
-  @override
   String get advanced_section_label => 'Avanzate';
 
   @override
@@ -449,10 +403,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Per usare la modalità Migliorato con IA, scarica prima un pacchetto linguistico.\n\nVai su Impostazioni per scaricarne uno.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'L\'IA Cloud richiede una chiave API. Configurala in Impostazioni.';
 
   @override
   String get mode_ai_short_label => 'IA';
@@ -617,14 +567,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Per tradurre ciò che vedi, l\'app deve leggere lo schermo. Android te lo chiederà tra poco e avverte riguardo a tutto ciò che appare sullo schermo, ma questa app legge solo il testo, e lo fa sul tuo dispositivo. Nulla viene caricato, registrato o salvato, e puoi interrompere quando vuoi.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Impossibile verificare la chiave API. Controlla la connessione o il tuo account del fornitore e riprova. La chiave salvata non è stata modificata.';
-
-  @override
-  String get api_key_storage_error =>
-      'Impossibile salvare la chiave API in modo sicuro. Riprova.';
 
   @override
   String download_model_not_recognized(Object pack) {

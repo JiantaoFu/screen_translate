@@ -13,7 +13,6 @@ import 'package:screen_translate/services/review_prompt_service.dart';
 import 'package:screen_translate/l10n/localization_extension.dart';
 import '../providers/translation_provider.dart';
 import '../services/overlay_service.dart';
-import '../services/llm_translation_service.dart';
 import '../services/resume_prompts.dart';
 import '../services/onnx_translation_service.dart';
 import '../services/firebase_analytics_service.dart';
@@ -95,8 +94,7 @@ class _ModelStatusDropdownState extends State<ModelStatusDropdown> with SingleTi
       builder: (context, child) {
         switch (mode) {
           case TranslationMode.cloud:
-          case TranslationMode.llm:
-            // Cloud modes have no local model to download — always "ready".
+            // Cloud has no local model to download — always "ready".
             return Icon(Icons.check_circle, color: Colors.green, size: 16);
 
           case TranslationMode.onDevice:
@@ -206,9 +204,8 @@ class _ModelStatusDropdownState extends State<ModelStatusDropdown> with SingleTi
               }
               final code = selectedCode!;
 
-              // Cloud modes bypass local model downloads entirely!
-              if (provider.translationMode == TranslationMode.cloud ||
-                  provider.translationMode == TranslationMode.llm) {
+              // Cloud bypasses local model downloads entirely!
+              if (provider.translationMode == TranslationMode.cloud) {
                 widget.onChanged?.call(code);
                 return;
               }
@@ -1148,12 +1145,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                                 style: Theme.of(context).textTheme.titleSmall
                               ),
                               Text(localizations.translation_mode_cloud_description),
-                              SizedBox(height: 10),
-                              Text(
-                                '${localizations.mode_cloud_ai_title}:',
-                                style: Theme.of(context).textTheme.titleSmall
-                              ),
-                              Text(localizations.translation_mode_cloud_ai_description),
                             ],
                           ),
                           actions: [
@@ -1183,7 +1174,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   translationProvider.translationMode == TranslationMode.onDevice,
                   translationProvider.translationMode == TranslationMode.onnx,
                   translationProvider.translationMode == TranslationMode.cloud,
-                  translationProvider.translationMode == TranslationMode.llm,
                 ],
                 onPressed: (index) async {
                   if (index == 1) { // ONNX mode selected
@@ -1237,46 +1227,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       );
                       return; // Do not switch mode
                     }
-                  } else if (index == 3) { // LLM (your API key) mode selected
-                    final hasApiKey = await LLMTranslationService.isApiKeyConfigured();
-
-                    if (!hasApiKey) {
-                      await showDialog(
-                        context: context,
-                        builder: (BuildContext context) {
-                          return AlertDialog(
-                            title: Text(localizations.api_key_required),
-                            content: Text(localizations.cloud_ai_api_key_required_content),
-                            actions: [
-                              TextButton(
-                                child: Text(localizations.cancel),
-                                onPressed: () => Navigator.of(context).pop(),
-                              ),
-                              ElevatedButton(
-                                child: Text(localizations.go_to_settings),
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                  // Show the Cloud AI section expanded on
-                                  // arrival — that's what the user was
-                                  // trying to set up, not whatever mode was
-                                  // active before this dialog.
-                                  translationProvider.setTranslationMode(TranslationMode.llm);
-                                  Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => ChangeNotifierProvider.value(
-                                        value: translationProvider,
-                                        child: const TranslationSettingsScreen(),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                      return; // Exit without changing mode
-                    }
                   }
 
                   // Change translation mode
@@ -1284,7 +1234,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     TranslationMode.onDevice,
                     TranslationMode.onnx,
                     TranslationMode.cloud,
-                    TranslationMode.llm,
                   ];
                   translationProvider.setTranslationMode(modes[index]);
                 },
@@ -1323,17 +1272,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         const Icon(Icons.cloud_done_rounded, size: 14),
                         const SizedBox(width: 4),
                         Text(localizations.mode_cloud_short_label, style: const TextStyle(fontSize: 14)),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.key_rounded, size: 14),
-                        const SizedBox(width: 4),
-                        Text(localizations.mode_cloud_ai_short_label, style: const TextStyle(fontSize: 14)),
                       ],
                     ),
                   ),

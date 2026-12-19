@@ -12,7 +12,6 @@ TranslationProvider _provider() => TranslationProvider(
       FakeOCRService(),
       FakeTranslationService(),
       FakeOverlayService(),
-      llmTranslationService: FakeLLMTranslationService(),
       onnxTranslationService: FakeOnnxTranslationService(),
     );
 

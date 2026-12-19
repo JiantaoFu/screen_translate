@@ -247,17 +247,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cannot_open_store => 'Nepodařilo se otevřít Google Play Store';
 
   @override
-  String get api_key_required => 'Vyžadován klíč API';
-
-  @override
   String get go_to_settings => 'Přejít do Nastavení';
-
-  @override
-  String get api_key_input_error => 'Zadejte prosím platný klíč API';
-
-  @override
-  String get api_key_save_error =>
-      'Neplatný klíč API. Zkontrolujte a zkuste to znovu.';
 
   @override
   String get translation_mode_on_device => 'Překlad v zařízení';
@@ -304,13 +294,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Lepší kvalita · Funguje offline · Stáhněte jazykový balíček';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud AI (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Nejlepší kvalita · Vyžaduje internet · Vyžaduje API klíč';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsCs extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -383,28 +359,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get failed_to_remove_pack => 'Odebrání jazykového balíčku selhalo.';
 
   @override
-  String get connect_ai_account_title => 'Připojte svůj AI účet';
-
-  @override
-  String get connect_ai_account_prefix => 'Získejte bezplatný API klíč z ';
-
-  @override
-  String get connect_ai_account_suffix => ' a vložte jej níže.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloud AI odesílá rozpoznaný text do BigModel.cn (Zhipu AI) pomocí vašeho vlastního API klíče. Rychlý a Vylepšeno AI běží zcela ve vašem zařízení.';
-
-  @override
-  String get api_key_hint_short => 'Vložte sem svůj API klíč';
-
-  @override
-  String get save_and_verify => 'Uložit a ověřit';
-
-  @override
-  String get cloud_ai_connected => 'Připojeno! Cloud AI je připraveno.';
-
-  @override
   String get advanced_section_label => 'Pokročilé';
 
   @override
@@ -449,10 +403,6 @@ class AppLocalizationsCs extends AppLocalizations {
       'Pro použití režimu Vylepšeno AI si nejprve stáhněte jazykový balíček.\n\nPřejděte do Nastavení a stáhněte si jej.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloud AI vyžaduje API klíč. Nastavte jej v Nastavení.';
-
-  @override
   String get mode_ai_short_label => 'AI';
 
   @override
@@ -493,7 +443,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String download_failed_body(String pack) {
-    return 'Balíček „$pack“ se nepodařilo stáhnout ani po několika pokusech. Zkontrolujte připojení a zkuste to znovu, nebo přepněte na Cloud AI (offline balíček není potřeba).';
+    return 'Balíček „$pack“ se nepodařilo stáhnout ani po několika pokusech. Zkontrolujte připojení a zkuste to znovu, nebo přepněte na Cloud (offline balíček není potřeba).';
   }
 
   @override
@@ -610,14 +560,6 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Aby aplikace přeložila, co vidíte, musí číst vaši obrazovku. Android se zeptá vzápětí a varuje před vším, co je na obrazovce — tato aplikace však čte jen text, a to přímo ve vašem zařízení. Nic se neodesílá, nenahrává ani neukládá a kdykoli můžete skončit.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Klíč API nelze ověřit. Zkontrolujte připojení nebo účet poskytovatele a zkuste to znovu. Uložený klíč nebyl změněn.';
-
-  @override
-  String get api_key_storage_error =>
-      'Klíč API nelze bezpečně uložit. Zkuste to znovu.';
 
   @override
   String download_model_not_recognized(Object pack) {

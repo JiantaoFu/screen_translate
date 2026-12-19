@@ -246,17 +246,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cannot_open_store => 'ไม่สามารถเปิด Google Play Store ได้';
 
   @override
-  String get api_key_required => 'ต้องใช้คีย์ API';
-
-  @override
   String get go_to_settings => 'ไปที่การตั้งค่า';
-
-  @override
-  String get api_key_input_error => 'โปรดป้อนคีย์ API ที่ถูกต้อง';
-
-  @override
-  String get api_key_save_error =>
-      'คีย์ API ไม่ถูกต้อง กรุณาตรวจสอบและลองอีกครั้ง';
 
   @override
   String get translation_mode_on_device => 'การแปลบนอุปกรณ์';
@@ -302,13 +292,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'คุณภาพดีขึ้น · ทำงานแบบออฟไลน์ได้ · ดาวน์โหลดแพ็กภาษา';
 
   @override
-  String get mode_cloud_ai_title => 'AI บนคลาวด์ (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'คุณภาพดีที่สุด · ต้องใช้อินเทอร์เน็ต · ต้องใช้คีย์ API';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -323,15 +306,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -381,28 +357,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get failed_to_remove_pack => 'ลบแพ็กภาษาไม่สำเร็จ';
 
   @override
-  String get connect_ai_account_title => 'เชื่อมต่อบัญชี AI ของคุณ';
-
-  @override
-  String get connect_ai_account_prefix => 'รับคีย์ API ฟรีได้ที่ ';
-
-  @override
-  String get connect_ai_account_suffix => ' แล้ววางไว้ด้านล่าง';
-
-  @override
-  String get ai_mode_data_notice =>
-      'AI บนคลาวด์จะส่งข้อความที่จดจำได้ไปยัง BigModel.cn (Zhipu AI) โดยใช้คีย์ API ของคุณเอง โหมดด่วนและปรับปรุงด้วย AI ทำงานบนอุปกรณ์ของคุณทั้งหมด';
-
-  @override
-  String get api_key_hint_short => 'วางคีย์ API ของคุณที่นี่';
-
-  @override
-  String get save_and_verify => 'บันทึกและยืนยัน';
-
-  @override
-  String get cloud_ai_connected => 'เชื่อมต่อแล้ว! AI บนคลาวด์พร้อมใช้งาน';
-
-  @override
   String get advanced_section_label => 'ขั้นสูง';
 
   @override
@@ -445,10 +399,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'หากต้องการใช้โหมดปรับปรุงด้วย AI โปรดดาวน์โหลดแพ็กภาษาก่อน\n\nไปที่การตั้งค่าเพื่อดาวน์โหลด';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'AI บนคลาวด์ต้องใช้คีย์ API โปรดตั้งค่าในการตั้งค่า';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -607,14 +557,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'เพื่อแปลสิ่งที่คุณเห็น แอปต้องอ่านหน้าจอของคุณ Android จะขออนุญาตในขั้นต่อไปและเตือนถึงทุกอย่างที่แสดงบนหน้าจอ แต่แอปนี้อ่านเฉพาะข้อความ และทำงานบนเครื่องของคุณเท่านั้น ไม่มีการอัปโหลด บันทึก หรือจัดเก็บใด ๆ และคุณหยุดได้ทุกเมื่อ';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'ยืนยันคีย์ API ไม่ได้ โปรดตรวจสอบการเชื่อมต่อหรือบัญชีผู้ให้บริการแล้วลองอีกครั้ง คีย์ที่บันทึกไว้ไม่ได้เปลี่ยนแปลง';
-
-  @override
-  String get api_key_storage_error =>
-      'บันทึกคีย์ API อย่างปลอดภัยไม่ได้ โปรดลองอีกครั้ง';
 
   @override
   String download_model_not_recognized(Object pack) {

@@ -247,17 +247,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get cannot_open_store => 'Nepavyko atidaryti Google Play parduotuvės';
 
   @override
-  String get api_key_required => 'Reikalingas API raktas';
-
-  @override
   String get go_to_settings => 'Eiti į Nustatymus';
-
-  @override
-  String get api_key_input_error => 'Prašome įvesti galiojantį API raktą';
-
-  @override
-  String get api_key_save_error =>
-      'Netinkamas API raktas. Patikrinkite ir bandykite dar kartą.';
 
   @override
   String get translation_mode_on_device => 'Vertimas įrenginyje';
@@ -304,13 +294,6 @@ class AppLocalizationsLt extends AppLocalizations {
       'Geresnė kokybė · Veikia neprisijungus · Atsisiųskite kalbos paketą';
 
   @override
-  String get mode_cloud_ai_title => 'Debesijos DI (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Geriausia kokybė · Reikalingas internetas · Reikalingas API raktas';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsLt extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -384,28 +360,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get failed_to_remove_pack => 'Nepavyko pašalinti kalbos paketo.';
 
   @override
-  String get connect_ai_account_title => 'Prijunkite savo DI paskyrą';
-
-  @override
-  String get connect_ai_account_prefix => 'Gaukite nemokamą API raktą iš ';
-
-  @override
-  String get connect_ai_account_suffix => ' ir įklijuokite jį žemiau.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Debesijos DI atpažintą tekstą siunčia į BigModel.cn (Zhipu AI) naudodamas jūsų paties API raktą. Greitas ir Patobulintas DI veikia tik jūsų įrenginyje.';
-
-  @override
-  String get api_key_hint_short => 'Įklijuokite savo API raktą čia';
-
-  @override
-  String get save_and_verify => 'Išsaugoti ir patvirtinti';
-
-  @override
-  String get cloud_ai_connected => 'Prisijungta! Debesijos DI paruoštas.';
-
-  @override
   String get advanced_section_label => 'Papildoma';
 
   @override
@@ -449,10 +403,6 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Norėdami naudoti patobulintą DI režimą, pirmiausia atsisiųskite kalbos paketą.\n\nEikite į Nustatymus, kad jį atsisiųstumėte.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Debesijos DI reikalauja API rakto. Nustatykite jį Nustatymuose.';
 
   @override
   String get mode_ai_short_label => 'DI';
@@ -612,14 +562,6 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Kad išverstų tai, ką matote, programa turi skaityti jūsų ekraną. „Android“ netrukus paprašys leidimo ir įspės dėl visko, kas rodoma ekrane, tačiau ši programa skaito tik tekstą ir tik jūsų įrenginyje. Niekas neįkeliama, neįrašoma ir neišsaugoma, o sustabdyti galite bet kada.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Nepavyko patikrinti API rakto. Patikrinkite ryšį arba paslaugos teikėjo paskyrą ir bandykite dar kartą. Išsaugotas raktas nepakeistas.';
-
-  @override
-  String get api_key_storage_error =>
-      'Nepavyko saugiai išsaugoti API rakto. Bandykite dar kartą.';
 
   @override
   String download_model_not_recognized(Object pack) {

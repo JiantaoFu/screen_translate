@@ -247,17 +247,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get cannot_open_store => 'Tidak dapat membuka Google Play Store';
 
   @override
-  String get api_key_required => 'Kunci API Diperlukan';
-
-  @override
   String get go_to_settings => 'Buka Pengaturan';
-
-  @override
-  String get api_key_input_error => 'Silakan masukkan kunci API yang valid';
-
-  @override
-  String get api_key_save_error =>
-      'Kunci API tidak valid. Periksa dan coba lagi.';
 
   @override
   String get translation_mode_on_device => 'Terjemahan di Perangkat';
@@ -304,13 +294,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Kualitas lebih baik · Berfungsi offline · Unduh paket bahasa';
 
   @override
-  String get mode_cloud_ai_title => 'AI Cloud (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Kualitas terbaik · Membutuhkan internet · Perlu kunci API';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -383,28 +359,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get failed_to_remove_pack => 'Gagal menghapus paket bahasa.';
 
   @override
-  String get connect_ai_account_title => 'Hubungkan akun AI Anda';
-
-  @override
-  String get connect_ai_account_prefix => 'Dapatkan kunci API gratis dari ';
-
-  @override
-  String get connect_ai_account_suffix => ' dan tempel di bawah ini.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'AI Cloud mengirim teks yang dikenali ke BigModel.cn (Zhipu AI) menggunakan kunci API Anda sendiri. Cepat dan Ditingkatkan AI berjalan sepenuhnya di perangkat Anda.';
-
-  @override
-  String get api_key_hint_short => 'Tempel kunci API Anda di sini';
-
-  @override
-  String get save_and_verify => 'Simpan & Verifikasi';
-
-  @override
-  String get cloud_ai_connected => 'Terhubung! AI Cloud siap.';
-
-  @override
   String get advanced_section_label => 'Lanjutan';
 
   @override
@@ -448,10 +402,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Untuk menggunakan mode Ditingkatkan AI, unduh paket bahasa terlebih dahulu.\n\nBuka Pengaturan untuk mengunduhnya.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'AI Cloud memerlukan kunci API. Siapkan di Pengaturan.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -613,14 +563,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Untuk menerjemahkan apa yang Anda lihat, aplikasi harus membaca layar Anda. Android akan menanyakannya sebentar lagi dan memperingatkan tentang semua yang tampil di layar — tetapi aplikasi ini hanya membaca teks, dan di perangkat Anda. Tidak ada yang diunggah, direkam, atau disimpan, dan Anda dapat berhenti kapan saja.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Kunci API tidak dapat diverifikasi. Periksa koneksi atau akun penyedia lalu coba lagi. Kunci tersimpan tidak diubah.';
-
-  @override
-  String get api_key_storage_error =>
-      'Kunci API tidak dapat disimpan dengan aman. Coba lagi.';
 
   @override
   String download_model_not_recognized(Object pack) {

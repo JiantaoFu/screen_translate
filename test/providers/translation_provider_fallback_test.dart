@@ -25,8 +25,7 @@ void main() {
         FakeOCRService(),
         mockMlKit,
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: mockOnnx,
+          onnxTranslationService: mockOnnx,
       );
     });
 
@@ -168,8 +167,7 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
       );
 
       expect(fresh.translationMode, isNot(TranslationMode.onnx),
@@ -189,8 +187,7 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
         cloudTranslationService: cloud ?? FakeCloudTranslationService(),
         onSessionSucceeded: (_) async => onSessionSucceeded?.call(),
       );
@@ -236,12 +233,9 @@ void main() {
       expect(cloud.lastTexts, ['先輩、今日の放課後']);
     });
 
-    test('saved cloud mode restores without an API key', () async {
-      expect(
-        await TranslationProvider.restoredTranslationMode('cloud',
-            hasApiKey: () async => false),
-        TranslationMode.cloud,
-      );
+    test('saved cloud mode restores', () {
+      expect(TranslationProvider.restoredTranslationMode('cloud'),
+          TranslationMode.cloud);
     });
 
     test('Lite quota counts a cloud live session through the same gate',

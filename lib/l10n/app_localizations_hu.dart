@@ -248,17 +248,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Nem sikerült megnyitni a Google Play áruházat';
 
   @override
-  String get api_key_required => 'API kulcs szükséges';
-
-  @override
   String get go_to_settings => 'Ugrás a Beállításokhoz';
-
-  @override
-  String get api_key_input_error => 'Kérem, adjon meg egy érvényes API kulcsot';
-
-  @override
-  String get api_key_save_error =>
-      'Érvénytelen API kulcs. Ellenőrizze és próbálja újra.';
 
   @override
   String get translation_mode_on_device => 'Fordítás az eszközön';
@@ -305,13 +295,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'Jobb minőség · Offline is működik · Nyelvi csomag letöltése';
 
   @override
-  String get mode_cloud_ai_title => 'Felhő AI (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Legjobb minőség · Internet szükséges · API-kulcs szükséges';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -326,15 +309,8 @@ class AppLocalizationsHu extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -386,29 +362,6 @@ class AppLocalizationsHu extends AppLocalizations {
       'A nyelvi csomag eltávolítása sikertelen.';
 
   @override
-  String get connect_ai_account_title => 'Csatlakoztassa AI-fiókját';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'Szerezzen ingyenes API-kulcsot innen: ';
-
-  @override
-  String get connect_ai_account_suffix => ' és illessze be alább.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'A Felhő AI a felismert szöveget a saját API-kulcsoddal küldi el a BigModel.cn-nek (Zhipu AI). A Gyors és az AI-fejlesztett mód teljes egészében az eszközödön fut.';
-
-  @override
-  String get api_key_hint_short => 'Illessze be ide az API-kulcsát';
-
-  @override
-  String get save_and_verify => 'Mentés és ellenőrzés';
-
-  @override
-  String get cloud_ai_connected => 'Csatlakozva! A felhő AI készen áll.';
-
-  @override
   String get advanced_section_label => 'Speciális';
 
   @override
@@ -452,10 +405,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Az AI-fejlesztett mód használatához először töltsön le egy nyelvi csomagot.\n\nMenjen a Beállításokba egy letöltéséhez.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'A felhő AI-hoz API-kulcs szükséges. Állítsa be a Beállításokban.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -616,14 +565,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Ahhoz, hogy lefordítsa, amit lát, az alkalmazásnak olvasnia kell a képernyőt. Az Android mindjárt rákérdez, és mindenre figyelmeztet, ami a képernyőn van — ez az alkalmazás azonban csak szöveget olvas, a saját készülékén. Semmi nem kerül feltöltésre, rögzítésre vagy mentésre, és bármikor leállíthatja.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Az API-kulcs nem ellenőrizhető. Ellenőrizd a kapcsolatot vagy a szolgáltatói fiókot, majd próbáld újra. A mentett kulcs nem változott.';
-
-  @override
-  String get api_key_storage_error =>
-      'Az API-kulcs nem menthető biztonságosan. Próbáld újra.';
 
   @override
   String download_model_not_recognized(Object pack) {

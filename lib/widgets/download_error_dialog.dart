@@ -12,7 +12,6 @@ String feedbackEngineLabel(TranslationMode mode) => switch (mode) {
       TranslationMode.onDevice => 'Quick (ML Kit offline)',
       TranslationMode.onnx => 'AI (ONNX offline)',
       TranslationMode.cloud => 'Cloud (built-in)',
-      TranslationMode.llm => 'Cloud AI (your API key)',
     };
 
 /// Opens the mail app with a feedback email prefilled with diagnostics

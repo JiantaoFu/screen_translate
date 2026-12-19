@@ -1,16 +1,13 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/app_localizations.dart';
 import '../l10n/localization_extension.dart';
 import '../providers/translation_provider.dart';
 import '../services/firebase_analytics_service.dart';
-import '../services/llm_translation_service.dart';
 import '../services/model_download_service.dart';
 import '../widgets/download_error_dialog.dart';
 import '../services/onnx_translation_service.dart';
@@ -146,9 +143,6 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
   /// Quick downloads Android has paused to wait for the network.
   final Set<String> _quickWaiting = {};
 
-  final _apiKeyController = TextEditingController();
-  bool _isSavingApiKey = false;
-  bool _apiKeyObscured = true;
   bool _showAdvanced = false;
 
   @override
@@ -158,13 +152,11 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
     WidgetsBinding.instance.addObserver(this);
     _refreshPackStatus();
     _refreshQuickStatus();
-    _loadApiKey();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _apiKeyController.dispose();
     super.dispose();
   }
 
@@ -232,11 +224,6 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
         _downloadQuickLang(code);
       }
     }
-  }
-
-  Future<void> _loadApiKey() async {
-    final key = await LLMTranslationService.getStoredApiKey();
-    if (key != null && mounted) _apiKeyController.text = key;
   }
 
   // ── Download / delete ────────────────────────────────────────────────────────
@@ -419,47 +406,6 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
     }
   }
 
-  // ── API Key ──────────────────────────────────────────────────────────────────
-
-  Future<void> _saveApiKey() async {
-    final localizations = AppLocalizations.of(context)!;
-    final key = _apiKeyController.text.trim();
-    if (key.length < 10) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(localizations.api_key_input_error), backgroundColor: Colors.red),
-      );
-      return;
-    }
-    setState(() => _isSavingApiKey = true);
-    final svc = LLMTranslationService();
-    try {
-      final result = await svc.validateAndSaveApiKey(key);
-      if (!mounted) return;
-      if (result == ApiKeyValidationResult.valid) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(localizations.cloud_ai_connected), backgroundColor: Colors.green),
-        );
-        Provider.of<TranslationProvider>(context, listen: false).setTranslationMode(TranslationMode.llm);
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(result == ApiKeyValidationResult.invalid
-              ? localizations.api_key_save_error
-              : localizations.api_key_validation_unavailable),
-          backgroundColor: Colors.red,
-        ));
-      }
-    } catch (_) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(localizations.api_key_storage_error),
-        backgroundColor: Colors.red,
-      ));
-    } finally {
-      svc.dispose();
-      if (mounted) setState(() => _isSavingApiKey = false);
-    }
-  }
-
   // ─────────────────────────────────────────────────────────────────────────────
   // Build
   // ─────────────────────────────────────────────────────────────────────────────
@@ -525,21 +471,6 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
               ),
               if (provider.translationMode == TranslationMode.cloud)
                 _cloudSection(),
-
-              const SizedBox(height: 10),
-
-              // ── Cloud AI (your API key) ─────────────────────────────────────
-              _modeCard(
-                mode: TranslationMode.llm,
-                selected: provider.translationMode == TranslationMode.llm,
-                icon: Icons.cloud_rounded,
-                iconColor: const Color(0xFF0D9488),
-                title: localizations.mode_cloud_ai_title,
-                subtitle: localizations.mode_cloud_ai_subtitle,
-                provider: provider,
-              ),
-              if (provider.translationMode == TranslationMode.llm)
-                _cloudAiSection(),
 
               const SizedBox(height: 10),
               _feedbackSection(),
@@ -957,119 +888,6 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
                 ),
               ),
             ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ── Cloud AI (your API key) section ──────────────────────────────────────────
-
-  Widget _cloudAiSection() {
-    const teal = Color(0xFF0D9488);
-    final localizations = AppLocalizations.of(context)!;
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFFEFFEFD),
-        borderRadius: const BorderRadius.only(
-          bottomLeft: Radius.circular(16),
-          bottomRight: Radius.circular(16),
-        ),
-        border: Border.all(color: teal.withOpacity(0.3), width: 1.5),
-      ),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(localizations.connect_ai_account_title,
-              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: teal)),
-          const SizedBox(height: 4),
-          RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 12.5, color: Colors.grey[600], height: 1.4),
-              children: [
-                TextSpan(text: localizations.connect_ai_account_prefix),
-                TextSpan(
-                  text: 'BigModel.cn',
-                  style: const TextStyle(color: teal, decoration: TextDecoration.underline),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () => launchUrl(
-                          Uri.parse('https://open.bigmodel.cn/'),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                ),
-                TextSpan(text: localizations.connect_ai_account_suffix),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          // Privacy disclosure: shown before the key is saved so users know
-          // what leaves the device in Cloud AI mode.
-          Row(
-            key: const Key('ai_mode_data_notice'),
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 1),
-                child: Icon(Icons.privacy_tip_outlined, size: 15, color: Colors.grey[700]),
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  localizations.ai_mode_data_notice,
-                  style: TextStyle(fontSize: 12, color: Colors.grey[700], height: 1.4),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: _apiKeyController,
-            obscureText: _apiKeyObscured,
-            decoration: InputDecoration(
-              hintText: localizations.api_key_hint_short,
-              hintStyle: TextStyle(color: Colors.grey[400], fontSize: 13),
-              filled: true,
-              fillColor: Colors.white,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Colors.teal.shade200),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide(color: Colors.teal.shade200),
-              ),
-              focusedBorder: const OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(12)),
-                borderSide: BorderSide(color: teal, width: 2),
-              ),
-              suffixIcon: IconButton(
-                icon: Icon(_apiKeyObscured ? Icons.visibility_off : Icons.visibility,
-                    color: Colors.grey[400], size: 20),
-                onPressed: () => setState(() => _apiKeyObscured = !_apiKeyObscured),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: _isSavingApiKey ? null : _saveApiKey,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: teal,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(vertical: 13),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                elevation: 0,
-              ),
-              child: _isSavingApiKey
-                  ? const SizedBox(
-                      height: 18, width: 18,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                  : Text(localizations.save_and_verify,
-                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-            ),
           ),
         ],
       ),

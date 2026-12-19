@@ -1,7 +1,6 @@
 import 'package:screen_translate/services/onnx_crash_guard.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:screen_translate/services/cloud_translation_service.dart';
-import 'package:screen_translate/services/llm_translation_service.dart';
 import 'package:screen_translate/services/ocr_service.dart';
 import 'package:screen_translate/services/onnx_translation_service.dart';
 import 'package:screen_translate/services/overlay_service.dart';
@@ -57,11 +56,6 @@ class FakeOnnxTranslationService extends Fake implements OnnxTranslationService 
 
   @override
   Future<void> dispose() async {}
-}
-
-class FakeLLMTranslationService extends Fake implements LLMTranslationService {
-  @override
-  void dispose() {}
 }
 
 class FakeOCRService extends Fake implements OCRService {

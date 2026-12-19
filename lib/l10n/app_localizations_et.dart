@@ -247,17 +247,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get cannot_open_store => 'Google Play poodi ei õnnestunud avada';
 
   @override
-  String get api_key_required => 'API võti on vajalik';
-
-  @override
   String get go_to_settings => 'Mine Seadetesse';
-
-  @override
-  String get api_key_input_error => 'Palun sisestage kehtiv API võti';
-
-  @override
-  String get api_key_save_error =>
-      'Vigane API võti. Kontrollige ja proovige uuesti.';
 
   @override
   String get translation_mode_on_device => 'Tõlge seadmes';
@@ -304,13 +294,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Parem kvaliteet · Töötab võrguühenduseta · Laadi alla keelepakett';
 
   @override
-  String get mode_cloud_ai_title => 'Pilve AI (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Parim kvaliteet · Vajab internetti · Vajab API-võtit';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsEt extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -384,28 +360,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get failed_to_remove_pack => 'Keelepaketi eemaldamine ebaõnnestus.';
 
   @override
-  String get connect_ai_account_title => 'Ühenda oma AI-konto';
-
-  @override
-  String get connect_ai_account_prefix => 'Hangi tasuta API-võti aadressilt ';
-
-  @override
-  String get connect_ai_account_suffix => ' ja kleebi see allpool.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Pilve AI saadab tuvastatud teksti teie enda API-võtmega teenusele BigModel.cn (Zhipu AI). Kiire ja AI-täiustatud töötavad täielikult teie seadmes.';
-
-  @override
-  String get api_key_hint_short => 'Kleebi oma API-võti siia';
-
-  @override
-  String get save_and_verify => 'Salvesta ja kontrolli';
-
-  @override
-  String get cloud_ai_connected => 'Ühendatud! Pilve AI on valmis.';
-
-  @override
   String get advanced_section_label => 'Täpsem';
 
   @override
@@ -448,10 +402,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'AI-täiustatud režiimi kasutamiseks laadi kõigepealt alla keelepakett.\n\nMine seadetesse, et see alla laadida.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Pilve AI vajab API-võtit. Seadista see seadetes.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -610,14 +560,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Selleks et tõlkida seda, mida näed, peab rakendus su ekraani lugema. Android küsib kohe ja hoiatab kõige ekraanil oleva eest — see rakendus loeb aga ainult teksti ja seda sinu seadmes. Midagi ei laadita üles, ei salvestata ega jäädvustata ning võid igal ajal lõpetada.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API-võtit ei saanud kontrollida. Kontrolli ühendust või teenusepakkuja kontot ja proovi uuesti. Salvestatud võtit ei muudetud.';
-
-  @override
-  String get api_key_storage_error =>
-      'API-võtit ei saanud turvaliselt salvestada. Proovi uuesti.';
 
   @override
   String download_model_not_recognized(Object pack) {

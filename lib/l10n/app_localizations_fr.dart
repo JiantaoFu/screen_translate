@@ -247,16 +247,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cannot_open_store => 'Impossible d\'ouvrir Google Play Store';
 
   @override
-  String get api_key_required => 'Clé API requise';
-
-  @override
   String get go_to_settings => 'Aller aux paramètres';
-
-  @override
-  String get api_key_input_error => 'Veuillez entrer une clé API valide';
-
-  @override
-  String get api_key_save_error => 'Clé API invalide. Vérifiez et réessayez.';
 
   @override
   String get translation_mode_on_device => 'Traduction sur l\'appareil';
@@ -303,13 +294,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Meilleure qualité · Fonctionne hors ligne · Téléchargez un pack de langue';
 
   @override
-  String get mode_cloud_ai_title => 'IA Cloud (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Meilleure qualité · Nécessite internet · Clé API requise';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -324,15 +308,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -383,28 +360,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Échec de la suppression du pack de langue.';
 
   @override
-  String get connect_ai_account_title => 'Connectez votre compte IA';
-
-  @override
-  String get connect_ai_account_prefix => 'Obtenez une clé API gratuite sur ';
-
-  @override
-  String get connect_ai_account_suffix => ' et collez-la ci-dessous.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'IA Cloud envoie le texte reconnu à BigModel.cn (Zhipu AI) avec votre propre clé API. Rapide et Amélioré par IA fonctionnent entièrement sur votre appareil.';
-
-  @override
-  String get api_key_hint_short => 'Collez votre clé API ici';
-
-  @override
-  String get save_and_verify => 'Enregistrer et vérifier';
-
-  @override
-  String get cloud_ai_connected => 'Connecté ! L\'IA Cloud est prête.';
-
-  @override
   String get advanced_section_label => 'Avancé';
 
   @override
@@ -448,10 +403,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Pour utiliser le mode Amélioré par IA, téléchargez d\'abord un pack de langue.\n\nAllez dans les paramètres pour en télécharger un.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'L\'IA Cloud nécessite une clé API. Configurez-la dans les paramètres.';
 
   @override
   String get mode_ai_short_label => 'IA';
@@ -618,14 +569,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Pour traduire ce que vous voyez, l\'application doit lire votre écran. Android va vous le demander et vous avertir à propos de tout ce qui s\'affiche — mais cette application ne lit que du texte, et sur votre appareil. Rien n\'est envoyé, enregistré ni conservé, et vous pouvez arrêter à tout moment.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Impossible de vérifier la clé API. Vérifiez votre connexion ou votre compte fournisseur et réessayez. Votre clé enregistrée n’a pas été modifiée.';
-
-  @override
-  String get api_key_storage_error =>
-      'Impossible d’enregistrer la clé API de façon sécurisée. Réessayez.';
 
   @override
   String download_model_not_recognized(Object pack) {

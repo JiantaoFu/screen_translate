@@ -247,17 +247,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cannot_open_store => 'Google Play Store açılamadı';
 
   @override
-  String get api_key_required => 'API Anahtarı Gerekli';
-
-  @override
   String get go_to_settings => 'Ayarlara Git';
-
-  @override
-  String get api_key_input_error => 'Lütfen geçerli bir API anahtarı girin';
-
-  @override
-  String get api_key_save_error =>
-      'Geçersiz API Anahtarı. Kontrol edip tekrar deneyin.';
 
   @override
   String get translation_mode_on_device => 'Cihaz İçi Çeviri';
@@ -304,13 +294,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Daha iyi kalite · Çevrimdışı çalışır · Bir dil paketi indirin';
 
   @override
-  String get mode_cloud_ai_title => 'Bulut Yapay Zeka (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'En iyi kalite · İnternet gerektirir · API anahtarı gerekir';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -384,29 +360,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get failed_to_remove_pack => 'Dil paketi kaldırılamadı.';
 
   @override
-  String get connect_ai_account_title => 'Yapay zeka hesabınızı bağlayın';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'Buradan ücretsiz bir API anahtarı alın ';
-
-  @override
-  String get connect_ai_account_suffix => ' ve aşağıya yapıştırın.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Bulut Yapay Zeka, tanınan metni kendi API anahtarınızla BigModel.cn\'ye (Zhipu AI) gönderir. Hızlı ve Yapay Zeka ile Geliştirilmiş modları tamamen cihazınızda çalışır.';
-
-  @override
-  String get api_key_hint_short => 'API anahtarınızı buraya yapıştırın';
-
-  @override
-  String get save_and_verify => 'Kaydet ve Doğrula';
-
-  @override
-  String get cloud_ai_connected => 'Bağlandı! Bulut yapay zeka hazır.';
-
-  @override
   String get advanced_section_label => 'Gelişmiş';
 
   @override
@@ -451,10 +404,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Yapay Zeka ile Geliştirilmiş modunu kullanmak için önce bir dil paketi indirin.\n\nİndirmek için Ayarlar\'a gidin.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Bulut yapay zeka bir API anahtarı gerektirir. Ayarlar\'da kurun.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -613,14 +562,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Gördüklerinizi çevirebilmek için uygulamanın ekranınızı okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak; ancak bu uygulama yalnızca metni okur ve bunu cihazınızda yapar. Hiçbir şey yüklenmez, kaydedilmez veya saklanmaz ve istediğiniz an durdurabilirsiniz.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API anahtarı doğrulanamadı. Bağlantınızı veya sağlayıcı hesabınızı kontrol edip tekrar deneyin. Kayıtlı anahtarınız değiştirilmedi.';
-
-  @override
-  String get api_key_storage_error =>
-      'API anahtarı güvenli şekilde kaydedilemedi. Tekrar deneyin.';
 
   @override
   String download_model_not_recognized(Object pack) {

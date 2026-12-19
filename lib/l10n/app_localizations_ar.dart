@@ -246,17 +246,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cannot_open_store => 'تعذر فتح متجر Google Play';
 
   @override
-  String get api_key_required => 'مطلوب مفتاح API';
-
-  @override
   String get go_to_settings => 'الذهاب إلى الإعدادات';
-
-  @override
-  String get api_key_input_error => 'يرجى إدخال مفتاح API صالح';
-
-  @override
-  String get api_key_save_error =>
-      'مفتاح API غير صالح. يرجى التحقق والمحاولة مرة أخرى.';
 
   @override
   String get translation_mode_on_device => 'الترجمة على الجهاز';
@@ -302,13 +292,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'جودة أفضل · يعمل بلا إنترنت · قم بتنزيل حزمة لغة';
 
   @override
-  String get mode_cloud_ai_title => 'الذكاء الاصطناعي السحابي (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'أفضل جودة · يتطلب اتصالاً بالإنترنت · يلزم مفتاح API';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -323,15 +306,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -381,28 +357,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get failed_to_remove_pack => 'فشلت إزالة حزمة اللغة.';
 
   @override
-  String get connect_ai_account_title => 'اربط حساب الذكاء الاصطناعي الخاص بك';
-
-  @override
-  String get connect_ai_account_prefix => 'احصل على مفتاح API مجاني من ';
-
-  @override
-  String get connect_ai_account_suffix => ' والصقه أدناه.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'يرسل وضع \"الذكاء الاصطناعي السحابي\" النص الذي تم التعرف عليه إلى BigModel.cn ‏(Zhipu AI) باستخدام مفتاح API الخاص بك. يعمل وضعا \"سريع\" و\"محسّن بالذكاء الاصطناعي\" بالكامل على جهازك.';
-
-  @override
-  String get api_key_hint_short => 'الصق مفتاح API هنا';
-
-  @override
-  String get save_and_verify => 'حفظ والتحقق';
-
-  @override
-  String get cloud_ai_connected => 'تم الاتصال! الذكاء الاصطناعي السحابي جاهز.';
-
-  @override
   String get advanced_section_label => 'متقدم';
 
   @override
@@ -445,10 +399,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'لاستخدام وضع الذكاء الاصطناعي المحسّن، قم بتنزيل حزمة لغة أولاً.\n\nاذهب إلى الإعدادات لتنزيل واحدة.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'يتطلب الذكاء الاصطناعي السحابي مفتاح API. قم بإعداده في الإعدادات.';
 
   @override
   String get mode_ai_short_label => 'ذكاء اصطناعي';
@@ -607,13 +557,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيسألك Android بعد ذلك ويحذّر بشأن كل ما يظهر على الشاشة — لكن هذا التطبيق يقرأ النص فقط، وعلى جهازك. لا يتم رفع أي شيء أو تسجيله أو حفظه، ويمكنك الإيقاف في أي وقت.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'تعذّر التحقق من مفتاح API. تحقق من الاتصال أو حساب مزوّد الخدمة وحاول مجددًا. لم يتغير مفتاحك المحفوظ.';
-
-  @override
-  String get api_key_storage_error => 'تعذّر حفظ مفتاح API بأمان. حاول مجددًا.';
 
   @override
   String download_model_not_recognized(Object pack) {

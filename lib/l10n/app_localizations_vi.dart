@@ -247,17 +247,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cannot_open_store => 'Không thể mở Google Play Store';
 
   @override
-  String get api_key_required => 'Yêu cầu khóa API';
-
-  @override
   String get go_to_settings => 'Đi đến Cài đặt';
-
-  @override
-  String get api_key_input_error => 'Vui lòng nhập khóa API hợp lệ';
-
-  @override
-  String get api_key_save_error =>
-      'Khóa API không hợp lệ. Kiểm tra và thử lại.';
 
   @override
   String get translation_mode_on_device => 'Dịch trên thiết bị';
@@ -304,13 +294,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chất lượng tốt hơn · Hoạt động ngoại tuyến · Tải xuống gói ngôn ngữ';
 
   @override
-  String get mode_cloud_ai_title => 'AI đám mây (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Chất lượng tốt nhất · Cần internet · Cần khóa API';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -325,15 +308,8 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -383,28 +359,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get failed_to_remove_pack => 'Không thể xóa gói ngôn ngữ.';
 
   @override
-  String get connect_ai_account_title => 'Kết nối tài khoản AI của bạn';
-
-  @override
-  String get connect_ai_account_prefix => 'Nhận khóa API miễn phí tại ';
-
-  @override
-  String get connect_ai_account_suffix => ' và dán vào bên dưới.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'AI đám mây gửi văn bản nhận dạng được đến BigModel.cn (Zhipu AI) bằng khóa API của riêng bạn. Nhanh và Nâng cao bằng AI chạy hoàn toàn trên thiết bị của bạn.';
-
-  @override
-  String get api_key_hint_short => 'Dán khóa API của bạn vào đây';
-
-  @override
-  String get save_and_verify => 'Lưu & Xác minh';
-
-  @override
-  String get cloud_ai_connected => 'Đã kết nối! AI đám mây đã sẵn sàng.';
-
-  @override
   String get advanced_section_label => 'Nâng cao';
 
   @override
@@ -447,10 +401,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Để sử dụng chế độ Nâng cao bằng AI, trước tiên hãy tải xuống gói ngôn ngữ.\n\nVào Cài đặt để tải xuống.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'AI đám mây yêu cầu khóa API. Thiết lập trong Cài đặt.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -612,14 +562,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Để dịch những gì bạn thấy, ứng dụng cần đọc màn hình của bạn. Android sẽ hỏi ngay sau đây và cảnh báo về mọi thứ hiển thị trên màn hình — nhưng ứng dụng này chỉ đọc chữ, và xử lý ngay trên máy của bạn. Không có gì được tải lên, ghi lại hay lưu trữ, và bạn có thể dừng bất cứ lúc nào.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Không thể xác minh khóa API. Kiểm tra kết nối hoặc tài khoản nhà cung cấp rồi thử lại. Khóa đã lưu không bị thay đổi.';
-
-  @override
-  String get api_key_storage_error =>
-      'Không thể lưu khóa API an toàn. Vui lòng thử lại.';
 
   @override
   String download_model_not_recognized(Object pack) {

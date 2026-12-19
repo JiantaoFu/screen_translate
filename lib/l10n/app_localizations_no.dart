@@ -247,16 +247,7 @@ class AppLocalizationsNo extends AppLocalizations {
   String get cannot_open_store => 'Kunne ikke åpne Google Play Store';
 
   @override
-  String get api_key_required => 'API-nøkkel kreves';
-
-  @override
   String get go_to_settings => 'Gå til Innstillinger';
-
-  @override
-  String get api_key_input_error => 'Vennligst skriv inn en gyldig API-nøkkel';
-
-  @override
-  String get api_key_save_error => 'Ugyldig API-nøkkel. Sjekk og prøv igjen.';
 
   @override
   String get translation_mode_on_device => 'Oversettelse på enheten';
@@ -303,13 +294,6 @@ class AppLocalizationsNo extends AppLocalizations {
       'Bedre kvalitet · Fungerer offline · Last ned en språkpakke';
 
   @override
-  String get mode_cloud_ai_title => 'Sky-AI (your API key)';
-
-  @override
-  String get mode_cloud_ai_subtitle =>
-      'Best kvalitet · Krever internett · API-nøkkel kreves';
-
-  @override
   String get mode_cloud_title => 'Cloud';
 
   @override
@@ -324,15 +308,8 @@ class AppLocalizationsNo extends AppLocalizations {
       'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
-  String get mode_cloud_ai_short_label => 'Key';
-
-  @override
   String get translation_mode_cloud_description =>
       'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
-
-  @override
-  String get translation_mode_cloud_ai_description =>
-      'Uses BigModel.cn (Zhipu AI) with your own API key. Requires internet and your API key.';
 
   @override
   String language_packs_header(String size) {
@@ -382,28 +359,6 @@ class AppLocalizationsNo extends AppLocalizations {
   String get failed_to_remove_pack => 'Kunne ikke fjerne språkpakken.';
 
   @override
-  String get connect_ai_account_title => 'Koble til AI-kontoen din';
-
-  @override
-  String get connect_ai_account_prefix => 'Få en gratis API-nøkkel fra ';
-
-  @override
-  String get connect_ai_account_suffix => ' og lim den inn nedenfor.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Sky-AI sender gjenkjent tekst til BigModel.cn (Zhipu AI) med din egen API-nøkkel. Rask og AI-forbedret kjører helt på enheten din.';
-
-  @override
-  String get api_key_hint_short => 'Lim inn API-nøkkelen din her';
-
-  @override
-  String get save_and_verify => 'Lagre og verifiser';
-
-  @override
-  String get cloud_ai_connected => 'Tilkoblet! Sky-AI er klar.';
-
-  @override
   String get advanced_section_label => 'Avansert';
 
   @override
@@ -446,10 +401,6 @@ class AppLocalizationsNo extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'For å bruke AI-forbedret-modus, last ned en språkpakke først.\n\nGå til Innstillinger for å laste ned en.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Sky-AI krever en API-nøkkel. Sett den opp i Innstillinger.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -611,14 +562,6 @@ class AppLocalizationsNo extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'For å oversette det du ser, må appen lese skjermen din. Android spør om litt og advarer om alt som vises på skjermen — men denne appen leser bare tekst, og den gjør det på enheten din. Ingenting lastes opp, tas opp eller lagres, og du kan stoppe når som helst.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Kunne ikke bekrefte API-nøkkelen. Sjekk tilkoblingen eller leverandørkontoen og prøv igjen. Den lagrede nøkkelen er ikke endret.';
-
-  @override
-  String get api_key_storage_error =>
-      'Kunne ikke lagre API-nøkkelen sikkert. Prøv igjen.';
 
   @override
   String download_model_not_recognized(Object pack) {

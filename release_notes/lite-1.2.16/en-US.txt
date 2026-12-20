@@ -1,0 +1,3 @@
+New: optional Cloud mode - our built-in cloud translator, no API key or setup. Recognized text is sent to our server for translation and is not stored; Quick and AI Enhanced remain fully on-device. In Lite, Cloud translations count toward the daily free limit. Privacy policy updated.
+
+Also: fixed Arabic and thin-text recognition, language models now repair themselves if a download is corrupted, and the old bring-your-own-key mode has been removed (any saved key is deleted on first launch).

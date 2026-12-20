@@ -247,16 +247,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cannot_open_store => 'Google Play Store খুলতে পারছি না';
 
   @override
-  String get api_key_required => 'API কী প্রয়োজন';
-
-  @override
   String get go_to_settings => 'সেটিংস-এ যান';
-
-  @override
-  String get api_key_input_error => 'অনুগ্রহ করে একটি বৈধ API কী লিখুন';
-
-  @override
-  String get api_key_save_error => 'API কী অবৈধ। পরীক্ষা করে আবার চেষ্টা করুন।';
 
   @override
   String get translation_mode_on_device => 'ডিভাইসে অনুবাদ';
@@ -303,11 +294,22 @@ class AppLocalizationsBn extends AppLocalizations {
       'উন্নত মান · অফলাইনে কাজ করে · একটি ভাষা প্যাক ডাউনলোড করুন';
 
   @override
-  String get mode_cloud_ai_title => 'ক্লাউড এআই';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'সেরা মান · ইন্টারনেট প্রয়োজন · এপিআই কী প্রয়োজন';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -357,29 +359,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get failed_to_remove_pack => 'ভাষা প্যাক সরাতে ব্যর্থ হয়েছে।';
 
   @override
-  String get connect_ai_account_title => 'আপনার এআই অ্যাকাউন্ট সংযুক্ত করুন';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'বিনামূল্যে একটি API কী নিন এখান থেকে: ';
-
-  @override
-  String get connect_ai_account_suffix => ' এবং নিচে পেস্ট করুন।';
-
-  @override
-  String get ai_mode_data_notice =>
-      'ক্লাউড এআই আপনার নিজের API কী ব্যবহার করে শনাক্ত করা লেখা BigModel.cn (Zhipu AI)-এ পাঠায়। দ্রুত এবং এআই উন্নত সম্পূর্ণভাবে আপনার ডিভাইসেই চলে।';
-
-  @override
-  String get api_key_hint_short => 'আপনার এপিআই কী এখানে পেস্ট করুন';
-
-  @override
-  String get save_and_verify => 'সংরক্ষণ ও যাচাই করুন';
-
-  @override
-  String get cloud_ai_connected => 'সংযুক্ত! ক্লাউড এআই প্রস্তুত।';
-
-  @override
   String get advanced_section_label => 'উন্নত';
 
   @override
@@ -423,10 +402,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'AI উন্নত মোড ব্যবহার করতে, প্রথমে একটি ভাষা প্যাক ডাউনলোড করুন।\n\nএকটি ডাউনলোড করতে সেটিংসে যান।';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'ক্লাউড AI-এর জন্য একটি API কী প্রয়োজন। সেটিংসে এটি সেট আপ করুন।';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -474,7 +449,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'ক্লাউড এআই-তে যান';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'ইমেলে মতামত পাঠান';
@@ -589,14 +564,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'আপনি যা দেখছেন তা অনুবাদ করতে অ্যাপটিকে আপনার স্ক্রিন পড়তে হবে। Android এরপর অনুমতি চাইবে এবং স্ক্রিনের সবকিছু সম্পর্কে সতর্ক করবে — কিন্তু এই অ্যাপ শুধু টেক্সট পড়ে, আপনার ডিভাইসেই। কিছুই আপলোড, রেকর্ড বা সংরক্ষণ করা হয় না, এবং আপনি যেকোনো সময় বন্ধ করতে পারেন।';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API কী যাচাই করা যায়নি। সংযোগ বা প্রদানকারীর অ্যাকাউন্ট পরীক্ষা করে আবার চেষ্টা করুন। সংরক্ষিত কী বদলানো হয়নি।';
-
-  @override
-  String get api_key_storage_error =>
-      'API কী নিরাপদে সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
   String download_model_not_recognized(Object pack) {

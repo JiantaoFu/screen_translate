@@ -247,17 +247,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cannot_open_store => 'गूगल प्ले स्टोर नहीं खोला जा सकता';
 
   @override
-  String get api_key_required => 'API कुंजी आवश्यक है';
-
-  @override
   String get go_to_settings => 'सेटिंग्स पर जाएं';
-
-  @override
-  String get api_key_input_error => 'कृपया एक वैध API कुंजी दर्ज करें';
-
-  @override
-  String get api_key_save_error =>
-      'अवैध API कुंजी। कृपया जांचें और फिर से प्रयास करें।';
 
   @override
   String get translation_mode_on_device => 'डिवाइस पर अनुवाद';
@@ -304,11 +294,22 @@ class AppLocalizationsHi extends AppLocalizations {
       'बेहतर गुणवत्ता · ऑफ़लाइन काम करता है · एक भाषा पैक डाउनलोड करें';
 
   @override
-  String get mode_cloud_ai_title => 'क्लाउड AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'सर्वोत्तम गुणवत्ता · इंटरनेट आवश्यक · API कुंजी आवश्यक';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -358,29 +359,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get failed_to_remove_pack => 'भाषा पैक हटाने में विफल।';
 
   @override
-  String get connect_ai_account_title => 'अपना AI खाता कनेक्ट करें';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'यहाँ से एक निःशुल्क API कुंजी प्राप्त करें ';
-
-  @override
-  String get connect_ai_account_suffix => ' और इसे नीचे पेस्ट करें।';
-
-  @override
-  String get ai_mode_data_notice =>
-      'क्लाउड AI पहचाने गए टेक्स्ट को आपकी अपनी API कुंजी से BigModel.cn (Zhipu AI) पर भेजता है। त्वरित और AI-संवर्धित पूरी तरह आपके डिवाइस पर चलते हैं।';
-
-  @override
-  String get api_key_hint_short => 'अपनी API कुंजी यहाँ पेस्ट करें';
-
-  @override
-  String get save_and_verify => 'सहेजें और सत्यापित करें';
-
-  @override
-  String get cloud_ai_connected => 'कनेक्ट हो गया! क्लाउड AI तैयार है।';
-
-  @override
   String get advanced_section_label => 'उन्नत';
 
   @override
@@ -424,10 +402,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'AI-संवर्धित मोड का उपयोग करने के लिए, पहले एक भाषा पैक डाउनलोड करें।\n\nएक डाउनलोड करने के लिए सेटिंग्स में जाएँ।';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'क्लाउड AI को एक API कुंजी की आवश्यकता है। इसे सेटिंग्स में सेट करें।';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -474,7 +448,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'क्लाउड AI पर जाएं';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'ईमेल से फ़ीडबैक भेजें';
@@ -588,14 +562,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'आप जो देख रहे हैं उसका अनुवाद करने के लिए ऐप को आपकी स्क्रीन पढ़नी होती है। Android अभी अनुमति माँगेगा और स्क्रीन की हर चीज़ के बारे में चेतावनी देगा — लेकिन यह ऐप केवल टेक्स्ट पढ़ता है, वह भी आपके डिवाइस पर। कुछ भी अपलोड, रिकॉर्ड या सेव नहीं होता, और आप कभी भी रोक सकते हैं।';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API कुंजी की पुष्टि नहीं हो सकी। कनेक्शन या प्रदाता खाते की जाँच करके फिर प्रयास करें। आपकी सहेजी गई कुंजी नहीं बदली गई है।';
-
-  @override
-  String get api_key_storage_error =>
-      'API कुंजी सुरक्षित रूप से सहेजी नहीं जा सकी। फिर प्रयास करें।';
 
   @override
   String download_model_not_recognized(Object pack) {

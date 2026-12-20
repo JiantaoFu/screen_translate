@@ -247,17 +247,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get cannot_open_store => 'Не може да се отвори Google Play Store';
 
   @override
-  String get api_key_required => 'Изисква се API ключ';
-
-  @override
   String get go_to_settings => 'Отиване в Настройки';
-
-  @override
-  String get api_key_input_error => 'Моля, въведете валиден API ключ';
-
-  @override
-  String get api_key_save_error =>
-      'Невалиден API ключ. Проверете и опитайте отново.';
 
   @override
   String get translation_mode_on_device => 'Превод на устройството';
@@ -304,11 +294,22 @@ class AppLocalizationsBg extends AppLocalizations {
       'По-добро качество · Работи офлайн · Изтеглете езиков пакет';
 
   @override
-  String get mode_cloud_ai_title => 'Облачен ИИ';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Най-добро качество · Изисква интернет · Нужен е API ключ';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -358,28 +359,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get failed_to_remove_pack => 'Неуспешно премахване на езиковия пакет.';
 
   @override
-  String get connect_ai_account_title => 'Свържете акаунта си за ИИ';
-
-  @override
-  String get connect_ai_account_prefix => 'Вземете безплатен API ключ от ';
-
-  @override
-  String get connect_ai_account_suffix => ' и го поставете по-долу.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Облачен ИИ изпраща разпознатия текст до BigModel.cn (Zhipu AI) с вашия собствен API ключ. Бързо и Подобрено с ИИ работят изцяло на устройството ви.';
-
-  @override
-  String get api_key_hint_short => 'Поставете вашия API ключ тук';
-
-  @override
-  String get save_and_verify => 'Запази и провери';
-
-  @override
-  String get cloud_ai_connected => 'Свързано! Облачният ИИ е готов.';
-
-  @override
   String get advanced_section_label => 'Разширени';
 
   @override
@@ -426,10 +405,6 @@ class AppLocalizationsBg extends AppLocalizations {
       'За да използвате режим AI подобрено, първо изтеглете езиков пакет.\n\nОтидете в Настройки, за да изтеглите такъв.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Облачният ИИ изисква API ключ. Настройте го в Настройки.';
-
-  @override
   String get mode_ai_short_label => 'ИИ';
 
   @override
@@ -474,7 +449,7 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Превключи на облачен ИИ';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Обратна връзка по имейл';
@@ -588,14 +563,6 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'За да превежда това, което виждате, приложението трябва да чете екрана ви. Android ще попита след малко и предупреждава за всичко на екрана — това приложение чете само текст и само на вашето устройство. Нищо не се качва, записва или запазва и можете да спрете по всяко време.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API ключът не можа да бъде проверен. Проверете връзката или профила си при доставчика и опитайте пак. Запазеният ключ не е променен.';
-
-  @override
-  String get api_key_storage_error =>
-      'API ключът не можа да бъде запазен сигурно. Опитайте пак.';
 
   @override
   String download_model_not_recognized(Object pack) {

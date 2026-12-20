@@ -3,16 +3,15 @@ import 'package:provider/provider.dart';
 import 'package:screen_translate/l10n/app_localizations.dart';
 import 'package:screen_translate/providers/translation_provider.dart';
 import 'package:screen_translate/services/feedback_email_service.dart';
-import 'package:screen_translate/services/llm_translation_service.dart';
 
 /// Result of [showDownloadFailedDialog].
-enum DownloadFailedAction { retry, switchToCloudAi, dismiss }
+enum DownloadFailedAction { retry, switchToCloud, dismiss }
 
 /// Engine name as it appears in feedback emails.
 String feedbackEngineLabel(TranslationMode mode) => switch (mode) {
       TranslationMode.onDevice => 'Quick (ML Kit offline)',
       TranslationMode.onnx => 'AI (ONNX offline)',
-      TranslationMode.llm => 'Cloud AI (LLM)',
+      TranslationMode.cloud => 'Cloud (built-in)',
     };
 
 /// Opens the mail app with a feedback email prefilled with diagnostics
@@ -42,7 +41,7 @@ bool _downloadFailedDialogShowing = false;
 bool get isDownloadFailedDialogShowing => _downloadFailedDialogShowing;
 
 /// Clear error dialog after language-pack download retries are exhausted.
-/// Offers Close, Send feedback, one-tap switch to Cloud AI (LLM) and Retry.
+/// Offers Close, Send feedback, one-tap switch to the built-in Cloud mode and Retry.
 ///
 /// Dismissible: tapping outside, Back, and Close all return
 /// [DownloadFailedAction.dismiss]. Send feedback also closes it before
@@ -84,8 +83,8 @@ Future<DownloadFailedAction> showDownloadFailedDialog(
           ),
           TextButton(
             onPressed: () =>
-                Navigator.pop(dialogContext, DownloadFailedAction.switchToCloudAi),
-            child: Text(localizations.switch_to_cloud_ai),
+                Navigator.pop(dialogContext, DownloadFailedAction.switchToCloud),
+            child: Text(localizations.switch_to_cloud),
           ),
           TextButton(
             onPressed: () =>
@@ -101,44 +100,16 @@ Future<DownloadFailedAction> showDownloadFailedDialog(
   }
 }
 
-/// Switches to Cloud AI in one tap when an API key is already saved.
-/// Without a key, explains that one is needed and, if [openSettings] is
-/// given, offers to open Settings where the key is entered.
-Future<void> switchToCloudAi(
-  BuildContext context, {
-  VoidCallback? openSettings,
-}) async {
+/// Switches to the built-in Cloud mode in one tap. No API key or setup
+/// needed, so this always succeeds immediately.
+void switchToCloud(BuildContext context) {
   final localizations = AppLocalizations.of(context)!;
-  final provider = Provider.of<TranslationProvider>(context, listen: false);
-  final messenger = ScaffoldMessenger.maybeOf(context);
-  final hasApiKey = await LLMTranslationService.isApiKeyConfigured();
-  if (!context.mounted) return;
-  if (hasApiKey) {
-    provider.setTranslationMode(TranslationMode.llm);
-    messenger?.showSnackBar(
-      SnackBar(content: Text(localizations.cloud_ai_connected), backgroundColor: Colors.green),
-    );
-    return;
-  }
-  await showDialog<void>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(localizations.connect_ai_account_title),
-      content: Text(localizations.cloud_ai_api_key_required_content),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx),
-          child: Text(localizations.cancel),
-        ),
-        if (openSettings != null)
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              openSettings();
-            },
-            child: Text(localizations.go_to_settings),
-          ),
-      ],
+  Provider.of<TranslationProvider>(context, listen: false)
+      .setTranslationMode(TranslationMode.cloud);
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    SnackBar(
+      content: Text(localizations.mode_cloud_ready),
+      backgroundColor: Colors.green,
     ),
   );
 }

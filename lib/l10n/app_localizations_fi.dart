@@ -247,17 +247,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get cannot_open_store => 'Google Play Storea ei voitu avata';
 
   @override
-  String get api_key_required => 'API-avain vaaditaan';
-
-  @override
   String get go_to_settings => 'Siirry asetuksiin';
-
-  @override
-  String get api_key_input_error => 'Anna kelvollinen API-avain';
-
-  @override
-  String get api_key_save_error =>
-      'Virheellinen API-avain. Tarkista se ja yritä uudelleen.';
 
   @override
   String get translation_mode_on_device => 'Käännös laitteessa';
@@ -304,11 +294,22 @@ class AppLocalizationsFi extends AppLocalizations {
       'Parempi laatu · Toimii offline · Lataa kielipaketti';
 
   @override
-  String get mode_cloud_ai_title => 'Pilvi-tekoäly';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Paras laatu · Vaatii internetin · API-avain vaaditaan';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -359,29 +360,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get failed_to_remove_pack => 'Kielipaketin poistaminen epäonnistui.';
 
   @override
-  String get connect_ai_account_title => 'Yhdistä tekoälytilisi';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'Hanki ilmainen API-avain osoitteesta ';
-
-  @override
-  String get connect_ai_account_suffix => ' ja liitä se alle.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Pilvi-tekoäly lähettää tunnistetun tekstin BigModel.cn-palveluun (Zhipu AI) omalla API-avaimellasi. Nopea ja Tekoälyllä parannettu toimivat kokonaan laitteellasi.';
-
-  @override
-  String get api_key_hint_short => 'Liitä API-avaimesi tähän';
-
-  @override
-  String get save_and_verify => 'Tallenna ja vahvista';
-
-  @override
-  String get cloud_ai_connected => 'Yhdistetty! Pilvi-tekoäly on valmis.';
-
-  @override
   String get advanced_section_label => 'Lisäasetukset';
 
   @override
@@ -424,10 +402,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Käyttääksesi Tekoälyllä parannettu -tilaa, lataa ensin kielipaketti.\n\nSiirry asetuksiin ladataksesi sellaisen.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Pilvi-tekoäly vaatii API-avaimen. Määritä se asetuksissa.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -474,7 +448,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Vaihda pilvi-tekoälyyn';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Lähetä palautetta sähköpostilla';
@@ -588,14 +562,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Jotta sovellus voi kääntää näkemäsi, sen on luettava näyttöäsi. Android kysyy seuraavaksi ja varoittaa kaikesta näytöllä näkyvästä — tämä sovellus lukee kuitenkin vain tekstiä, ja laitteellasi. Mitään ei lähetetä, tallenneta eikä nauhoiteta, ja voit lopettaa milloin tahansa.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API-avainta ei voitu vahvistaa. Tarkista yhteys tai palveluntarjoajan tili ja yritä uudelleen. Tallennettua avainta ei muutettu.';
-
-  @override
-  String get api_key_storage_error =>
-      'API-avainta ei voitu tallentaa turvallisesti. Yritä uudelleen.';
 
   @override
   String download_model_not_recognized(Object pack) {

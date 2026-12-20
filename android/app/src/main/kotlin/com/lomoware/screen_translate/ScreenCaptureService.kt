@@ -93,7 +93,15 @@ class FrameStabilizer(
     private val onMotionDetected: () -> Unit
 ) {
     private companion object {
-        const val GRID = 32 // GRID x GRID luma sample points
+        const val GRID = 32 // GRID x GRID cells, each judged as a whole
+        // Pixels read in each cell: one every DETAIL_STEP px both ways, plus
+        // the cell's centre. One centre pixel per cell used to be all: thin
+        // text between those points was invisible (Arabic on a white page
+        // changed 0 of the 1024), so text drawn after a blank frame had been
+        // delivered, and the next page after it, were never translated. At
+        // 4 px every line of text is hit; on a 1080x2400 screen that is
+        // ~185k pixels a frame, read at most every MIN_READ_INTERVAL_MS.
+        const val DETAIL_STEP = 4
         const val LUMA_TOLERANCE = 16 // ignore compression/dither noise
         // Any difference above this counts as movement for learning where the
         // screen animates (slow fades/pans move a few luma levels per frame).
@@ -127,9 +135,9 @@ class FrameStabilizer(
     // Samples of the content last translated (or last content change): slow
     // changes such as typed-out dialogue stay under the per-frame threshold
     // but add up against this.
-    private var baseline: IntArray? = null
+    private var baseline: ByteArray? = null
     private var baselineMask: List<Rect> = emptyList()
-    private var pendingSamples: IntArray? = null
+    private var pendingSamples: ByteArray? = null
     private var lastDeliveredAt = 0L
 
     @Volatile private var disposed = false
@@ -156,45 +164,75 @@ class FrameStabilizer(
     private var stabilizationPending = false
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    private var lastSamples: IntArray? = null
+    private var lastSamples: ByteArray? = null
     private var lastMask: List<Rect> = emptyList()
     // Most recent frame regardless of whether it counted as a change, and
     // the consumer it was delivered with — used by requestFreshFrame().
     private var latestFrame: ByteArray? = null
     private var latestOnStable: ((ByteArray) -> Unit)? = null
 
-    private val sampleXs = IntArray(GRID) { (screenWidth * (2 * it + 1)) / (2 * GRID) }
-    private val sampleYs = IntArray(GRID) {
-        ignoreTopPx + ((screenHeight - ignoreTopPx) * (2 * it + 1)) / (2 * GRID)
+    // The pixels read (see DETAIL_STEP): columns and rows, and for each
+    // the cell column/row it belongs to. Frames are compared pixel by pixel
+    // and a cell counts as changed when any of its pixels did.
+    private fun centres(from: Int, to: Int) = IntArray(GRID) { from + ((to - from) * (2 * it + 1)) / (2 * GRID) }
+    private fun lattice(from: Int, to: Int) =
+        ((from + DETAIL_STEP / 2 until to step DETAIL_STEP) + centres(from, to).asIterable())
+            .filter { it in from until to }.distinct().sorted().toIntArray()
+    private val sampleXs = lattice(0, screenWidth)
+    private val sampleYs = lattice(ignoreTopPx, screenHeight)
+    private val cellCols = IntArray(sampleXs.size) { minOf(GRID - 1, sampleXs[it] * GRID / screenWidth) }
+    private val cellRows = IntArray(sampleYs.size) {
+        minOf(GRID - 1, (sampleYs[it] - ignoreTopPx) * GRID / maxOf(1, screenHeight - ignoreTopPx))
     }
 
     // `bytes` is the NV21 buffer produced by imageToBytes(): the Y (luma)
     // plane comes first, one byte per pixel, tightly packed (no row
     // padding), so it is indexed directly.
-    private fun sample(bytes: ByteArray): IntArray {
-        val out = IntArray(GRID * GRID)
-        for (row in 0 until GRID) {
-            val rowBase = sampleYs[row] * screenWidth
-            for (col in 0 until GRID) {
-                val index = rowBase + sampleXs[col]
-                out[row * GRID + col] = if (index < bytes.size) bytes[index].toInt() and 0xFF else 0
+    private fun sample(bytes: ByteArray): ByteArray {
+        val out = ByteArray(sampleXs.size * sampleYs.size)
+        var k = 0
+        for (y in sampleYs) {
+            val rowBase = y * screenWidth
+            for (x in sampleXs) {
+                val index = rowBase + x
+                out[k++] = if (index < bytes.size) bytes[index] else 0
             }
         }
         return out
     }
 
+    /** Which sampled pixels lie in [mask]; null when none can. */
+    private fun maskedPixels(mask: List<Rect>): BooleanArray? {
+        if (mask.isEmpty()) return null
+        val masked = BooleanArray(sampleXs.size * sampleYs.size)
+        for (r in mask) {
+            for (row in sampleYs.indices) {
+                val y = sampleYs[row]
+                if (y < r.top || y >= r.bottom) continue
+                val base = row * sampleXs.size
+                for (col in sampleXs.indices) {
+                    val x = sampleXs[col]
+                    if (x >= r.left && x < r.right) masked[base + col] = true
+                }
+            }
+        }
+        return masked
+    }
+
+    /** Per cell: whether any of its pixels outside [mask] differs by more than [tolerance]. */
     private fun changedSamples(
-        prev: IntArray, cur: IntArray, mask: List<Rect>, tolerance: Int = LUMA_TOLERANCE
+        prev: ByteArray, cur: ByteArray, mask: List<Rect>, tolerance: Int = LUMA_TOLERANCE
     ): BooleanArray {
         val changed = BooleanArray(GRID * GRID)
-        for (row in 0 until GRID) {
-            val y = sampleYs[row]
-            for (col in 0 until GRID) {
-                val i = row * GRID + col
-                if (abs(prev[i] - cur[i]) <= tolerance) continue
-                val x = sampleXs[col]
-                if (mask.any { it.contains(x, y) }) continue
-                changed[i] = true
+        val masked = maskedPixels(mask)
+        var k = 0
+        for (row in sampleYs.indices) {
+            val cellBase = cellRows[row] * GRID
+            for (col in sampleXs.indices) {
+                val i = k++
+                if (abs((prev[i].toInt() and 0xFF) - (cur[i].toInt() and 0xFF)) <= tolerance) continue
+                if (masked != null && masked[i]) continue
+                changed[cellBase + cellCols[col]] = true
             }
         }
         return changed
@@ -299,7 +337,7 @@ class FrameStabilizer(
             streak >= MotionClassifier.ANIMATION_STREAK && now - last <= MotionClassifier.STREAK_GAP_MS
     }
 
-    private fun drift(base: IntArray, cur: IntArray, mask: List<Rect>, now: Long): Int {
+    private fun drift(base: ByteArray, cur: ByteArray, mask: List<Rect>, now: Long): Int {
         val changed = changedSamples(base, cur, mask)
         return changed.indices.count { changed[it] && !classifier.isAnimated(it, now) }
     }
@@ -497,7 +535,7 @@ class FrameStabilizer(
         lastFrame = null
     }
 
-    private fun scheduleStable(frame: ByteArray, samples: IntArray?, currentTime: Long, onStable: (ByteArray) -> Unit) {
+    private fun scheduleStable(frame: ByteArray, samples: ByteArray?, currentTime: Long, onStable: (ByteArray) -> Unit) {
         stabilizationTimer?.cancel()
         lastFrame = frame
         pendingSamples = samples

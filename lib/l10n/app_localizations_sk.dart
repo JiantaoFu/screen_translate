@@ -247,17 +247,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cannot_open_store => 'Nepodarilo sa otvoriť Google Play Store';
 
   @override
-  String get api_key_required => 'Vyžaduje sa API kľúč';
-
-  @override
   String get go_to_settings => 'Prejsť do Nastavení';
-
-  @override
-  String get api_key_input_error => 'Prosím, zadajte platný API kľúč';
-
-  @override
-  String get api_key_save_error =>
-      'Neplatný API kľúč. Skontrolujte a skúste znova.';
 
   @override
   String get translation_mode_on_device => 'Preklad v zariadení';
@@ -304,11 +294,22 @@ class AppLocalizationsSk extends AppLocalizations {
       'Lepšia kvalita · Funguje offline · Stiahnite si jazykový balík';
 
   @override
-  String get mode_cloud_ai_title => 'Cloudové AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Najlepšia kvalita · Vyžaduje internet · Vyžaduje API kľúč';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -358,28 +359,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get failed_to_remove_pack => 'Odstránenie jazykového balíka zlyhalo.';
 
   @override
-  String get connect_ai_account_title => 'Pripojte svoj AI účet';
-
-  @override
-  String get connect_ai_account_prefix => 'Získajte bezplatný API kľúč na ';
-
-  @override
-  String get connect_ai_account_suffix => ' a vložte ho nižšie.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloudové AI odosiela rozpoznaný text do BigModel.cn (Zhipu AI) pomocou vášho vlastného API kľúča. Rýchly a Vylepšené AI bežia úplne vo vašom zariadení.';
-
-  @override
-  String get api_key_hint_short => 'Vložte sem svoj API kľúč';
-
-  @override
-  String get save_and_verify => 'Uložiť a overiť';
-
-  @override
-  String get cloud_ai_connected => 'Pripojené! Cloudové AI je pripravené.';
-
-  @override
   String get advanced_section_label => 'Pokročilé';
 
   @override
@@ -422,10 +401,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Ak chcete používať režim Vylepšené AI, najprv si stiahnite jazykový balík.\n\nPrejdite do Nastavení a stiahnite si ho.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloudové AI vyžaduje API kľúč. Nastavte ho v Nastaveniach.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -471,7 +446,7 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Prepnúť na cloudové AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Poslať spätnú väzbu e-mailom';
@@ -584,14 +559,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Aby aplikácia preložila to, čo vidíte, musí čítať vašu obrazovku. Android sa o chvíľu spýta a upozorní na všetko, čo je na obrazovke — táto aplikácia však číta iba text, a to priamo vo vašom zariadení. Nič sa neodosiela, nenahráva ani neukladá a kedykoľvek môžete skončiť.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Kľúč API sa nepodarilo overiť. Skontrolujte pripojenie alebo účet poskytovateľa a skúste to znova. Uložený kľúč sa nezmenil.';
-
-  @override
-  String get api_key_storage_error =>
-      'Kľúč API sa nepodarilo bezpečne uložiť. Skúste to znova.';
 
   @override
   String download_model_not_recognized(Object pack) {

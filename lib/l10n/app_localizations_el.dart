@@ -248,17 +248,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν ήταν δυνατό το άνοιγμα του Google Play Store';
 
   @override
-  String get api_key_required => 'Απαιτείται Κλειδί API';
-
-  @override
   String get go_to_settings => 'Μετάβαση στις Ρυθμίσεις';
-
-  @override
-  String get api_key_input_error => 'Παρακαλώ εισάγετε ένα έγκυρο κλειδί API';
-
-  @override
-  String get api_key_save_error =>
-      'Μη έγκυρο Κλειδί API. Ελέγξτε και προσπαθήστε ξανά.';
 
   @override
   String get translation_mode_on_device => 'Μετάφραση στη Συσκευή';
@@ -305,11 +295,22 @@ class AppLocalizationsEl extends AppLocalizations {
       'Καλύτερη ποιότητα · Λειτουργεί εκτός σύνδεσης · Κατεβάστε ένα γλωσσικό πακέτο';
 
   @override
-  String get mode_cloud_ai_title => 'AI στο Cloud';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Καλύτερη ποιότητα · Απαιτεί σύνδεση στο διαδίκτυο · Απαιτείται κλειδί API';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -360,29 +361,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η αφαίρεση του γλωσσικού πακέτου απέτυχε.';
 
   @override
-  String get connect_ai_account_title => 'Συνδέστε τον λογαριασμό AI σας';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'Αποκτήστε ένα δωρεάν κλειδί API από ';
-
-  @override
-  String get connect_ai_account_suffix => ' και επικολλήστε το παρακάτω.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Το AI στο Cloud στέλνει το αναγνωρισμένο κείμενο στο BigModel.cn (Zhipu AI) με το δικό σας κλειδί API. Τα Γρήγορο και Βελτιωμένο με AI εκτελούνται εξ ολοκλήρου στη συσκευή σας.';
-
-  @override
-  String get api_key_hint_short => 'Επικολλήστε το κλειδί API σας εδώ';
-
-  @override
-  String get save_and_verify => 'Αποθήκευση & Επαλήθευση';
-
-  @override
-  String get cloud_ai_connected => 'Συνδέθηκε! Το Cloud AI είναι έτοιμο.';
-
-  @override
   String get advanced_section_label => 'Σύνθετες ρυθμίσεις';
 
   @override
@@ -428,10 +406,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Για να χρησιμοποιήσετε τη λειτουργία Βελτιωμένο με AI, κατεβάστε πρώτα ένα γλωσσικό πακέτο.\n\nΠηγαίνετε στις Ρυθμίσεις για να κατεβάσετε ένα.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Το AI στο Cloud απαιτεί κλειδί API. Ρυθμίστε το στις Ρυθμίσεις.';
-
-  @override
   String get mode_ai_short_label => 'AI';
 
   @override
@@ -473,11 +447,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String download_failed_body(String pack) {
-    return 'Δεν ήταν δυνατή η λήψη του «$pack» μετά από αρκετές προσπάθειες. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά ή μεταβείτε στο Cloud AI (δεν χρειάζεται πακέτο εκτός σύνδεσης).';
+    return 'Δεν ήταν δυνατή η λήψη του «$pack» μετά από αρκετές προσπάθειες. Ελέγξτε τη σύνδεση και δοκιμάστε ξανά ή μεταβείτε στο Cloud (δεν χρειάζεται πακέτο εκτός σύνδεσης).';
   }
 
   @override
-  String get switch_to_cloud_ai => 'Μετάβαση στο Cloud AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Αποστολή σχολίων με email';
@@ -594,14 +568,6 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Για να μεταφράσει ό,τι βλέπετε, η εφαρμογή πρέπει να διαβάζει την οθόνη σας. Το Android θα ρωτήσει αμέσως μετά και προειδοποιεί για όλα όσα εμφανίζονται — όμως αυτή η εφαρμογή διαβάζει μόνο κείμενο, στη συσκευή σας. Τίποτα δεν αποστέλλεται, δεν καταγράφεται και δεν αποθηκεύεται, και μπορείτε να σταματήσετε όποτε θέλετε.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Δεν ήταν δυνατή η επαλήθευση του κλειδιού API. Ελέγξτε τη σύνδεση ή τον λογαριασμό παρόχου και δοκιμάστε ξανά. Το αποθηκευμένο κλειδί δεν άλλαξε.';
-
-  @override
-  String get api_key_storage_error =>
-      'Δεν ήταν δυνατή η ασφαλής αποθήκευση του κλειδιού API. Δοκιμάστε ξανά.';
 
   @override
   String download_model_not_recognized(Object pack) {

@@ -25,7 +25,17 @@ if [ -n "${OCR_MODEL_DIR:-}" ]; then
     $A shell run-as $PKG sh -c "'mkdir -p files/ocr_models/det && cp /data/local/tmp/det.onnx files/ocr_models/det/'"
   fi
 fi
-SOURCE_LANG=$lang TARGET_LANG=en SKIP_INSTALL=1 bash "$(dirname "$0")/start.sh" | tail -1 || exit 1
+# `start.sh | tail -1 || exit 1` never exited (a pipe's status is tail's),
+# so a session that failed to start was reported as 0/6 words, like an OCR
+# failure.
+start_out=$(SOURCE_LANG=$lang TARGET_LANG=en SKIP_INSTALL=1 bash "$(dirname "$0")/start.sh" 2>&1)
+start_rc=$?
+echo "$start_out" | tail -1
+if [ $start_rc -ne 0 ]; then
+  echo "$start_out" | grep -E '^FAIL' | head -3
+  echo "FAIL reread $lang: the session did not start"
+  exit 1
+fi
 
 page() { # page <n> <keywords...>: shows page n; prints "<found>/<wanted> <boxes> <re-read time>"
   local n=$1; shift

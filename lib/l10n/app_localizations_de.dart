@@ -248,18 +248,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Google Play Store konnte nicht geöffnet werden';
 
   @override
-  String get api_key_required => 'API-Schlüssel erforderlich';
-
-  @override
   String get go_to_settings => 'Zu den Einstellungen';
-
-  @override
-  String get api_key_input_error =>
-      'Bitte geben Sie einen gültigen API-Schlüssel ein';
-
-  @override
-  String get api_key_save_error =>
-      'Ungültiger API-Schlüssel. Bitte überprüfen Sie und versuchen Sie es erneut.';
 
   @override
   String get translation_mode_on_device => 'Geräteübersetzung';
@@ -306,11 +295,22 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bessere Qualität · Funktioniert offline · Sprachpaket herunterladen';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud-KI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Beste Qualität · Internet erforderlich · API-Schlüssel erforderlich';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -361,29 +361,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sprachpaket konnte nicht entfernt werden.';
 
   @override
-  String get connect_ai_account_title => 'Verbinde dein KI-Konto';
-
-  @override
-  String get connect_ai_account_prefix =>
-      'Hol dir einen kostenlosen API-Schlüssel von ';
-
-  @override
-  String get connect_ai_account_suffix => ' und füge ihn unten ein.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloud-KI sendet erkannten Text mit deinem eigenen API-Schlüssel an BigModel.cn (Zhipu AI). Schnell und KI-Verbessert laufen vollständig auf deinem Gerät.';
-
-  @override
-  String get api_key_hint_short => 'Füge deinen API-Schlüssel hier ein';
-
-  @override
-  String get save_and_verify => 'Speichern & Prüfen';
-
-  @override
-  String get cloud_ai_connected => 'Verbunden! Cloud-KI ist bereit.';
-
-  @override
   String get advanced_section_label => 'Erweitert';
 
   @override
@@ -428,10 +405,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Um den KI-Verbessert-Modus zu nutzen, lade zuerst ein Sprachpaket herunter.\n\nGehe zu den Einstellungen, um eines herunterzuladen.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloud-KI benötigt einen API-Schlüssel. Richte ihn in den Einstellungen ein.';
 
   @override
   String get mode_ai_short_label => 'KI';
@@ -479,7 +452,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Zu Cloud-KI wechseln';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Feedback per E-Mail senden';
@@ -599,14 +572,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Um zu übersetzen, was Sie sehen, muss die App Ihren Bildschirm lesen. Android fragt gleich und warnt vor allem, was auf dem Bildschirm zu sehen ist — diese App liest jedoch nur Text, und zwar auf Ihrem Gerät. Nichts wird hochgeladen, aufgezeichnet oder gespeichert, und Sie können jederzeit aufhören.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Der API-Schlüssel konnte nicht überprüft werden. Prüfe die Verbindung oder dein Anbieterkonto und versuche es erneut. Dein gespeicherter Schlüssel wurde nicht geändert.';
-
-  @override
-  String get api_key_storage_error =>
-      'Der API-Schlüssel konnte nicht sicher gespeichert werden. Versuche es erneut.';
 
   @override
   String download_model_not_recognized(Object pack) {

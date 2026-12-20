@@ -247,18 +247,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get cannot_open_store => 'Nu s-a putut deschide Google Play Store';
 
   @override
-  String get api_key_required => 'Cheie API necesară';
-
-  @override
   String get go_to_settings => 'Mergeți la Setări';
-
-  @override
-  String get api_key_input_error =>
-      'Vă rugăm să introduceți o cheie API validă';
-
-  @override
-  String get api_key_save_error =>
-      'Cheie API invalidă. Verificați și încercați din nou.';
 
   @override
   String get translation_mode_on_device => 'Traducere pe dispozitiv';
@@ -305,11 +294,22 @@ class AppLocalizationsRo extends AppLocalizations {
       'Calitate mai bună · Funcționează offline · Descarcă un pachet lingvistic';
 
   @override
-  String get mode_cloud_ai_title => 'AI în cloud';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Cea mai bună calitate · Necesită internet · Necesită cheie API';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -360,28 +360,6 @@ class AppLocalizationsRo extends AppLocalizations {
       'Eliminarea pachetului lingvistic a eșuat.';
 
   @override
-  String get connect_ai_account_title => 'Conectează-ți contul AI';
-
-  @override
-  String get connect_ai_account_prefix => 'Obține o cheie API gratuită de la ';
-
-  @override
-  String get connect_ai_account_suffix => ' și lipește-o mai jos.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'AI în cloud trimite textul recunoscut către BigModel.cn (Zhipu AI) folosind propria ta cheie API. Rapid și Îmbunătățit cu AI rulează în întregime pe dispozitivul tău.';
-
-  @override
-  String get api_key_hint_short => 'Lipește cheia API aici';
-
-  @override
-  String get save_and_verify => 'Salvează și verifică';
-
-  @override
-  String get cloud_ai_connected => 'Conectat! AI-ul din cloud este gata.';
-
-  @override
   String get advanced_section_label => 'Avansat';
 
   @override
@@ -425,10 +403,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'Pentru a folosi modul Îmbunătățit cu AI, descarcă mai întâi un pachet lingvistic.\n\nMergi la Setări pentru a descărca unul.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'AI-ul din cloud necesită o cheie API. Configureaz-o în Setări.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -475,7 +449,7 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Treci la AI din cloud';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Trimite feedback prin e-mail';
@@ -590,14 +564,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Pentru a traduce ceea ce vezi, aplicația trebuie să îți citească ecranul. Android va cere permisiunea imediat și avertizează cu privire la tot ce apare pe ecran — însă această aplicație citește doar text, direct pe dispozitivul tău. Nimic nu este încărcat, înregistrat sau salvat și poți opri oricând.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Cheia API nu a putut fi verificată. Verifică conexiunea sau contul furnizorului și încearcă din nou. Cheia salvată nu a fost modificată.';
-
-  @override
-  String get api_key_storage_error =>
-      'Cheia API nu a putut fi salvată în siguranță. Încearcă din nou.';
 
   @override
   String download_model_not_recognized(Object pack) {

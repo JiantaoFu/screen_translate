@@ -247,16 +247,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cannot_open_store => 'לא ניתן לפתוח את חנות Google Play';
 
   @override
-  String get api_key_required => 'נדרש מפתח API';
-
-  @override
   String get go_to_settings => 'עבור להגדרות';
-
-  @override
-  String get api_key_input_error => 'אנא הזן מפתח API תקף';
-
-  @override
-  String get api_key_save_error => 'מפתח API לא תקף. בדוק ונסה שוב.';
 
   @override
   String get translation_mode_on_device => 'תרגום במכשיר';
@@ -302,11 +293,22 @@ class AppLocalizationsHe extends AppLocalizations {
       'איכות טובה יותר · עובד ללא חיבור לאינטרנט · הורד חבילת שפה';
 
   @override
-  String get mode_cloud_ai_title => 'בינה מלאכותית בענן';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'האיכות הטובה ביותר · דורש אינטרנט · נדרש מפתח API';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -355,28 +357,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get failed_to_remove_pack => 'הסרת חבילת השפה נכשלה.';
 
   @override
-  String get connect_ai_account_title => 'חבר את חשבון הבינה המלאכותית שלך';
-
-  @override
-  String get connect_ai_account_prefix => 'קבל מפתח API חינמי מ- ';
-
-  @override
-  String get connect_ai_account_suffix => ' והדבק אותו למטה.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'בינה מלאכותית בענן שולחת את הטקסט שזוהה אל BigModel.cn ‏(Zhipu AI) באמצעות מפתח ה-API שלך. מהיר ומשופר בבינה מלאכותית פועלים כולם במכשיר שלך.';
-
-  @override
-  String get api_key_hint_short => 'הדבק כאן את מפתח ה-API שלך';
-
-  @override
-  String get save_and_verify => 'שמור ואמת';
-
-  @override
-  String get cloud_ai_connected => 'מחובר! הבינה המלאכותית בענן מוכנה.';
-
-  @override
   String get advanced_section_label => 'מתקדם';
 
   @override
@@ -419,10 +399,6 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'כדי להשתמש במצב משופר בבינה מלאכותית, הורד תחילה חבילת שפה.\n\nעבור להגדרות כדי להוריד אחת.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'בינה מלאכותית בענן דורשת מפתח API. הגדר אותו בהגדרות.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -468,7 +444,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'מעבר ל-AI בענן';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'שליחת משוב באימייל';
@@ -581,14 +557,6 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'כדי לתרגם את מה שמוצג, האפליקציה צריכה לקרוא את המסך שלך. מערכת Android תבקש זאת מיד ותזהיר לגבי כל מה שמופיע במסך — אך אפליקציה זו קוראת רק טקסט, ובמכשיר שלך בלבד. שום דבר לא מועלה, מוקלט או נשמר, ואפשר לעצור בכל רגע.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'לא ניתן לאמת את מפתח ה-API. יש לבדוק את החיבור או את חשבון הספק ולנסות שוב. המפתח השמור לא שונה.';
-
-  @override
-  String get api_key_storage_error =>
-      'לא ניתן לשמור את מפתח ה-API באופן מאובטח. יש לנסות שוב.';
 
   @override
   String download_model_not_recognized(Object pack) {

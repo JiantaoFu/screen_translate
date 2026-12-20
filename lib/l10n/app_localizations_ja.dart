@@ -245,16 +245,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cannot_open_store => 'Google Playストアを開けませんでした';
 
   @override
-  String get api_key_required => 'APIキーが必要です';
-
-  @override
   String get go_to_settings => '設定に移動';
-
-  @override
-  String get api_key_input_error => '有効なAPIキーを入力してください';
-
-  @override
-  String get api_key_save_error => '無効なAPIキー。確認して再試行してください。';
 
   @override
   String get translation_mode_on_device => 'デバイス内翻訳';
@@ -299,10 +290,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mode_ai_enhanced_subtitle => 'より高品質 · オフラインで動作 · 言語パックをダウンロード';
 
   @override
-  String get mode_cloud_ai_title => 'クラウドAI';
+  String get mode_cloud_title => 'クラウド';
 
   @override
-  String get mode_cloud_ai_subtitle => '最高品質 · インターネット接続が必要 · APIキーが必要';
+  String get mode_cloud_subtitle => '最高品質 · インターネット接続が必要 · 設定不要';
+
+  @override
+  String get mode_cloud_ready => 'そのまま使えます。APIキーは不要です';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'クラウドは認識したテキストを開発者のサーバー（translate.wtao.top）に送信して翻訳します。テキストは保存されません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
+
+  @override
+  String get translation_mode_cloud_description =>
+      '開発者のクラウド翻訳サービスを使います。漫画やゲームに最適で、設定は不要です。インターネット接続が必要で、認識したテキストはサーバーに送信されますが保存されません。';
 
   @override
   String language_packs_header(String size) {
@@ -351,28 +353,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get failed_to_remove_pack => '言語パックの削除に失敗しました。';
 
   @override
-  String get connect_ai_account_title => 'AIアカウントを接続';
-
-  @override
-  String get connect_ai_account_prefix => 'こちらから無料のAPIキーを取得してください ';
-
-  @override
-  String get connect_ai_account_suffix => '、下に貼り付けてください。';
-
-  @override
-  String get ai_mode_data_notice =>
-      'クラウドAIは、認識したテキストをご自身のAPIキーを使ってBigModel.cn（Zhipu AI）に送信します。クイックとAI強化は完全にデバイス上で動作します。';
-
-  @override
-  String get api_key_hint_short => 'ここにAPIキーを貼り付けてください';
-
-  @override
-  String get save_and_verify => '保存して確認';
-
-  @override
-  String get cloud_ai_connected => '接続しました！クラウドAIの準備ができました。';
-
-  @override
   String get advanced_section_label => '詳細設定';
 
   @override
@@ -415,10 +395,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'AI強化モードを使用するには、まず言語パックをダウンロードしてください。\n\n設定画面からダウンロードできます。';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'クラウドAIにはAPIキーが必要です。設定で設定してください。';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -464,7 +440,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'クラウド AI に切り替え';
+  String get switch_to_cloud => 'Cloud（内蔵）に切り替え';
 
   @override
   String get send_feedback_by_email => 'メールでフィードバックを送る';
@@ -577,13 +553,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       '画面に映っているものを翻訳するために、アプリは画面を読み取る必要があります。このあと Android が許可を求め、画面上のすべてについて警告しますが、このアプリが読み取るのは文字だけで、処理はすべて端末内で行われます。送信も録画も保存もされず、いつでも停止できます。';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API キーを確認できませんでした。接続またはプロバイダーのアカウントを確認して再試行してください。保存済みのキーは変更していません。';
-
-  @override
-  String get api_key_storage_error => 'API キーを安全に保存できませんでした。再試行してください。';
 
   @override
   String download_model_not_recognized(Object pack) {

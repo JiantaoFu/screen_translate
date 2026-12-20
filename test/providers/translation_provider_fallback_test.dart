@@ -25,8 +25,7 @@ void main() {
         FakeOCRService(),
         mockMlKit,
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: mockOnnx,
+          onnxTranslationService: mockOnnx,
       );
     });
 
@@ -168,14 +167,86 @@ void main() {
         FakeOCRService(),
         FakeTranslationService(),
         FakeOverlayService(),
-        llmTranslationService: FakeLLMTranslationService(),
-        onnxTranslationService: FakeOnnxTranslationService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
       );
 
       expect(fresh.translationMode, isNot(TranslationMode.onnx),
           reason: 'the saved mode has not been restored yet');
       expect(await fresh.takeOnnxDisabledNotice(), isTrue);
       expect(await fresh.takeOnnxDisabledNotice(), isFalse, reason: 'shown once');
+    });
+  });
+
+  group('built-in Cloud mode', () {
+    TranslationProvider makeProvider({
+      FakeCloudTranslationService? cloud,
+      void Function()? onSessionSucceeded,
+    }) {
+      return TranslationProvider(
+        null,
+        FakeOCRService(),
+        FakeTranslationService(),
+        FakeOverlayService(),
+          onnxTranslationService: FakeOnnxTranslationService(),
+        cloudTranslationService: cloud ?? FakeCloudTranslationService(),
+        onSessionSucceeded: (_) async => onSessionSucceeded?.call(),
+      );
+    }
+
+    test('translateText uses cloud when it succeeds', () async {
+      final cloud = FakeCloudTranslationService();
+      final provider = makeProvider(cloud: cloud);
+      provider.setTranslationMode(TranslationMode.cloud);
+      expect(await provider.translateText('待って'), 'Cloud translated: 待って');
+      expect(provider.debugCloudFallbacks, isEmpty);
+    });
+
+    test('translateText falls back to Quick on cloud failure', () async {
+      final cloud = FakeCloudTranslationService()..throwError = Exception('429');
+      final provider = makeProvider(cloud: cloud);
+      provider.setTranslationMode(TranslationMode.cloud);
+      expect(await provider.translateText('待って'), 'ML Kit translated: 待って');
+      expect(provider.debugCloudFallbacks, ['error']);
+    });
+
+    test('batch keeps cloud results and Quick-fills missing indices',
+        () async {
+      final cloud = FakeCloudTranslationService()..failingIndices = {1};
+      final provider = makeProvider(cloud: cloud);
+      provider.setTranslationMode(TranslationMode.cloud);
+      expect(
+        await provider.translateBatch(['待って', 'ごめん', '行く']),
+        [
+          'Cloud translated: 待って',
+          'ML Kit translated: ごめん',
+          'Cloud translated: 行く'
+        ],
+      );
+      expect(provider.debugCloudFallbacks, ['partial']);
+    });
+
+    test('Japanese line breaks are joined before sending to cloud', () async {
+      final cloud = FakeCloudTranslationService();
+      final provider = makeProvider(cloud: cloud);
+      provider.setTranslationMode(TranslationMode.cloud);
+      await provider.translateBatch(['先輩、今日の\n放課後']);
+      expect(cloud.lastTexts, ['先輩、今日の放課後']);
+    });
+
+    test('saved cloud mode restores', () {
+      expect(TranslationProvider.restoredTranslationMode('cloud'),
+          TranslationMode.cloud);
+    });
+
+    test('Lite quota counts a cloud live session through the same gate',
+        () async {
+      var shown = 0;
+      final provider = makeProvider(onSessionSucceeded: () => shown++);
+      provider.setTranslationMode(TranslationMode.cloud);
+      provider.debugSetTranslating(true);
+      provider.debugMarkTranslationShown();
+      provider.debugMarkTranslationShown();
+      expect(shown, 1);
     });
   });
 }

@@ -247,17 +247,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get cannot_open_store => 'Kunde inte öppna Google Play Store';
 
   @override
-  String get api_key_required => 'API-nyckel krävs';
-
-  @override
   String get go_to_settings => 'Gå till Inställningar';
-
-  @override
-  String get api_key_input_error => 'Ange en giltig API-nyckel';
-
-  @override
-  String get api_key_save_error =>
-      'Ogiltig API-nyckel. Kontrollera och försök igen.';
 
   @override
   String get translation_mode_on_device => 'Översättning på enheten';
@@ -304,11 +294,22 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bättre kvalitet · Fungerar offline · Ladda ner ett språkpaket';
 
   @override
-  String get mode_cloud_ai_title => 'Moln-AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Bästa kvalitet · Kräver internet · API-nyckel krävs';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -359,28 +360,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get failed_to_remove_pack => 'Det gick inte att ta bort språkpaketet.';
 
   @override
-  String get connect_ai_account_title => 'Anslut ditt AI-konto';
-
-  @override
-  String get connect_ai_account_prefix => 'Skaffa en gratis API-nyckel från ';
-
-  @override
-  String get connect_ai_account_suffix => ' och klistra in den nedan.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Moln-AI skickar igenkänd text till BigModel.cn (Zhipu AI) med din egen API-nyckel. Snabb och AI-förbättrad körs helt på din enhet.';
-
-  @override
-  String get api_key_hint_short => 'Klistra in din API-nyckel här';
-
-  @override
-  String get save_and_verify => 'Spara och verifiera';
-
-  @override
-  String get cloud_ai_connected => 'Ansluten! Moln-AI är redo.';
-
-  @override
   String get advanced_section_label => 'Avancerat';
 
   @override
@@ -423,10 +402,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get download_language_pack_content =>
       'För att använda AI-förbättrad-läge, ladda först ner ett språkpaket.\n\nGå till Inställningar för att ladda ner ett.';
-
-  @override
-  String get cloud_ai_api_key_required_content =>
-      'Moln-AI kräver en API-nyckel. Ställ in den i Inställningar.';
 
   @override
   String get mode_ai_short_label => 'AI';
@@ -474,7 +449,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Byt till Moln-AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Skicka feedback via e-post';
@@ -589,14 +564,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'För att kunna översätta det du ser måste appen läsa din skärm. Android frågar om en stund och varnar för allt som visas på skärmen — men den här appen läser bara text, och det sker på din enhet. Ingenting laddas upp, spelas in eller sparas, och du kan sluta när du vill.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Det gick inte att verifiera API-nyckeln. Kontrollera anslutningen eller leverantörskontot och försök igen. Din sparade nyckel har inte ändrats.';
-
-  @override
-  String get api_key_storage_error =>
-      'Det gick inte att spara API-nyckeln säkert. Försök igen.';
 
   @override
   String download_model_not_recognized(Object pack) {

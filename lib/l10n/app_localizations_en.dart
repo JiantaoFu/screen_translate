@@ -246,17 +246,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cannot_open_store => 'Could not open Google Play Store';
 
   @override
-  String get api_key_required => 'API Key Required';
-
-  @override
   String get go_to_settings => 'Go to Settings';
-
-  @override
-  String get api_key_input_error => 'Please enter a valid API key';
-
-  @override
-  String get api_key_save_error =>
-      'Invalid API Key. Please check and try again.';
 
   @override
   String get translation_mode_on_device => 'On-Device Translation';
@@ -303,11 +293,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Better quality · Works offline · Download a language pack';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Best quality · Requires internet · API key needed';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -357,28 +358,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get failed_to_remove_pack => 'Failed to remove language pack.';
 
   @override
-  String get connect_ai_account_title => 'Connect your AI account';
-
-  @override
-  String get connect_ai_account_prefix => 'Get a free API key from ';
-
-  @override
-  String get connect_ai_account_suffix => ' and paste it below.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloud AI sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.';
-
-  @override
-  String get api_key_hint_short => 'Paste your API key here';
-
-  @override
-  String get save_and_verify => 'Save & Verify';
-
-  @override
-  String get cloud_ai_connected => 'Connected! Cloud AI is ready.';
-
-  @override
   String get advanced_section_label => 'Advanced';
 
   @override
@@ -423,10 +402,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'To use AI Enhanced mode, download a language pack first.\n\nGo to Settings to download one.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloud AI requires an API key. Set it up in Settings.';
-
-  @override
   String get mode_ai_short_label => 'AI';
 
   @override
@@ -466,11 +441,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String download_failed_body(String pack) {
-    return 'Couldn\'t download \"$pack\" after several tries. Check your connection, retry, or switch to Cloud AI (no offline pack needed).';
+    return 'Couldn\'t download \"$pack\" after several tries. Check your connection, retry, or switch to Cloud (no offline pack needed).';
   }
 
   @override
-  String get switch_to_cloud_ai => 'Switch to Cloud AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Send feedback by email';
@@ -583,14 +558,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text, on your device. Nothing is uploaded, recorded or saved, and you can stop any time.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Could not verify the API key. Check your connection or provider account and retry. Your saved key was not changed.';
-
-  @override
-  String get api_key_storage_error =>
-      'Could not save the API key securely. Please try again.';
 
   @override
   String download_model_not_recognized(Object pack) {

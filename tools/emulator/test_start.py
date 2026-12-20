@@ -92,7 +92,7 @@ class StartTests(unittest.TestCase):
                               "/com.lomoware.screen_translate.ScrollDetectionAccessibilityService",
                               "\n".join(commands))
                 self.assertIn("prefs:" + package, commands)
-                self.assertIn("tap_text.py emulator-5554 Translate Screen --timeout 10",
+                self.assertIn("tap_text.py emulator-5554 Translate Screen --timeout 45",
                               "\n".join(commands))
 
     def test_one_app_capture_shares_the_other_flavors_harness(self):

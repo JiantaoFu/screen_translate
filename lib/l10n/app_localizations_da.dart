@@ -247,17 +247,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get cannot_open_store => 'Kunne ikke åbne Google Play Store';
 
   @override
-  String get api_key_required => 'API-nøgle påkrævet';
-
-  @override
   String get go_to_settings => 'Gå til Indstillinger';
-
-  @override
-  String get api_key_input_error => 'Indtast venligst en gyldig API-nøgle';
-
-  @override
-  String get api_key_save_error =>
-      'Ugyldig API-nøgle. Kontroller og prøv igen.';
 
   @override
   String get translation_mode_on_device => 'Oversættelse på enheden';
@@ -304,11 +294,22 @@ class AppLocalizationsDa extends AppLocalizations {
       'Bedre kvalitet · Fungerer offline · Download en sprogpakke';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Bedste kvalitet · Kræver internet · API-nøgle påkrævet';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -358,28 +359,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get failed_to_remove_pack => 'Kunne ikke fjerne sprogpakken.';
 
   @override
-  String get connect_ai_account_title => 'Forbind din AI-konto';
-
-  @override
-  String get connect_ai_account_prefix => 'Få en gratis API-nøgle fra ';
-
-  @override
-  String get connect_ai_account_suffix => ' og indsæt den nedenfor.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloud AI sender genkendt tekst til BigModel.cn (Zhipu AI) med din egen API-nøgle. Hurtig og AI-forbedret kører udelukkende på din enhed.';
-
-  @override
-  String get api_key_hint_short => 'Indsæt din API-nøgle her';
-
-  @override
-  String get save_and_verify => 'Gem og verificér';
-
-  @override
-  String get cloud_ai_connected => 'Forbundet! Cloud AI er klar.';
-
-  @override
   String get advanced_section_label => 'Avanceret';
 
   @override
@@ -424,10 +403,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'For at bruge AI-forbedret tilstand skal du først downloade en sprogpakke.\n\nGå til Indstillinger for at downloade en.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloud AI kræver en API-nøgle. Konfigurer den i Indstillinger.';
-
-  @override
   String get mode_ai_short_label => 'AI';
 
   @override
@@ -468,11 +443,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String download_failed_body(String pack) {
-    return '\"$pack\" kunne ikke downloades efter flere forsøg. Tjek forbindelsen og prøv igen, eller skift til Cloud AI (ingen offlinepakke nødvendig).';
+    return '\"$pack\" kunne ikke downloades efter flere forsøg. Tjek forbindelsen og prøv igen, eller skift til Cloud (ingen offlinepakke nødvendig).';
   }
 
   @override
-  String get switch_to_cloud_ai => 'Skift til Cloud AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Send feedback via e-mail';
@@ -586,14 +561,6 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'For at oversætte det, du ser, skal appen læse din skærm. Android spørger om lidt og advarer om alt på skærmen — men denne app læser kun tekst, og kun på din enhed. Intet uploades, optages eller gemmes, og du kan stoppe når som helst.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API-nøglen kunne ikke bekræftes. Tjek forbindelsen eller din udbyderkonto, og prøv igen. Din gemte nøgle er ikke ændret.';
-
-  @override
-  String get api_key_storage_error =>
-      'API-nøglen kunne ikke gemmes sikkert. Prøv igen.';
 
   @override
   String download_model_not_recognized(Object pack) {

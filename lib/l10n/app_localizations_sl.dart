@@ -247,17 +247,7 @@ class AppLocalizationsSl extends AppLocalizations {
   String get cannot_open_store => 'Ni mogoče odpreti Google Play Store';
 
   @override
-  String get api_key_required => 'Potreben je API ključ';
-
-  @override
   String get go_to_settings => 'Pojdi v Nastavitve';
-
-  @override
-  String get api_key_input_error => 'Prosimo, vnesite veljaven API ključ';
-
-  @override
-  String get api_key_save_error =>
-      'Neveljaven API ključ. Preverite in poskusite znova.';
 
   @override
   String get translation_mode_on_device => 'Prevajanje v napravi';
@@ -304,11 +294,22 @@ class AppLocalizationsSl extends AppLocalizations {
       'Boljša kakovost · Deluje brez povezave · Prenesite jezikovni paket';
 
   @override
-  String get mode_cloud_ai_title => 'Oblačna UI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Najboljša kakovost · Zahteva internet · Potreben je API-ključ';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -360,28 +361,6 @@ class AppLocalizationsSl extends AppLocalizations {
       'Odstranitev jezikovnega paketa ni uspela.';
 
   @override
-  String get connect_ai_account_title => 'Povežite svoj račun UI';
-
-  @override
-  String get connect_ai_account_prefix => 'Pridobite brezplačen API-ključ na ';
-
-  @override
-  String get connect_ai_account_suffix => ' in ga prilepite spodaj.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Oblačna UI pošlje prepoznano besedilo na BigModel.cn (Zhipu AI) z vašim lastnim ključem API. Hitro in Izboljšano z UI delujeta v celoti na vaši napravi.';
-
-  @override
-  String get api_key_hint_short => 'Prilepite svoj API-ključ tukaj';
-
-  @override
-  String get save_and_verify => 'Shrani in preveri';
-
-  @override
-  String get cloud_ai_connected => 'Povezano! Oblačna UI je pripravljena.';
-
-  @override
   String get advanced_section_label => 'Napredno';
 
   @override
@@ -428,10 +407,6 @@ class AppLocalizationsSl extends AppLocalizations {
       'Če želite uporabljati način Izboljšano z UI, najprej prenesite jezikovni paket.\n\nPojdite v Nastavitve, da ga prenesete.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Oblačna UI zahteva API-ključ. Nastavite ga v Nastavitvah.';
-
-  @override
   String get mode_ai_short_label => 'UI';
 
   @override
@@ -475,7 +450,7 @@ class AppLocalizationsSl extends AppLocalizations {
   }
 
   @override
-  String get switch_to_cloud_ai => 'Preklopi na oblačno UI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Pošlji povratne informacije po e-pošti';
@@ -589,14 +564,6 @@ class AppLocalizationsSl extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Da bi aplikacija prevedla to, kar vidite, mora brati vaš zaslon. Android bo takoj vprašal za dovoljenje in opozoril na vse, kar je na zaslonu — ta aplikacija pa bere samo besedilo, in sicer v vaši napravi. Nič se ne naloži, posname ali shrani, ustavite pa lahko kadar koli.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'Ključa API ni bilo mogoče preveriti. Preverite povezavo ali račun ponudnika in poskusite znova. Shranjeni ključ ni bil spremenjen.';
-
-  @override
-  String get api_key_storage_error =>
-      'Ključa API ni bilo mogoče varno shraniti. Poskusite znova.';
 
   @override
   String download_model_not_recognized(Object pack) {

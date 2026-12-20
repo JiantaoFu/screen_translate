@@ -632,29 +632,11 @@ abstract class AppLocalizations {
   /// **'Could not open Google Play Store'**
   String get cannot_open_store;
 
-  /// No description provided for @api_key_required.
-  ///
-  /// In en, this message translates to:
-  /// **'API Key Required'**
-  String get api_key_required;
-
   /// No description provided for @go_to_settings.
   ///
   /// In en, this message translates to:
   /// **'Go to Settings'**
   String get go_to_settings;
-
-  /// No description provided for @api_key_input_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enter a valid API key'**
-  String get api_key_input_error;
-
-  /// No description provided for @api_key_save_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Invalid API Key. Please check and try again.'**
-  String get api_key_save_error;
 
   /// No description provided for @translation_mode_on_device.
   ///
@@ -734,17 +716,35 @@ abstract class AppLocalizations {
   /// **'Better quality · Works offline · Download a language pack'**
   String get mode_ai_enhanced_subtitle;
 
-  /// No description provided for @mode_cloud_ai_title.
+  /// No description provided for @mode_cloud_title.
   ///
   /// In en, this message translates to:
-  /// **'Cloud AI'**
-  String get mode_cloud_ai_title;
+  /// **'Cloud'**
+  String get mode_cloud_title;
 
-  /// No description provided for @mode_cloud_ai_subtitle.
+  /// No description provided for @mode_cloud_subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Best quality · Requires internet · API key needed'**
-  String get mode_cloud_ai_subtitle;
+  /// **'Best quality · Requires internet · No setup needed'**
+  String get mode_cloud_subtitle;
+
+  /// No description provided for @mode_cloud_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to use — no API key needed'**
+  String get mode_cloud_ready;
+
+  /// No description provided for @mode_cloud_data_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.'**
+  String get mode_cloud_data_notice;
+
+  /// No description provided for @translation_mode_cloud_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.'**
+  String get translation_mode_cloud_description;
 
   /// No description provided for @language_packs_header.
   ///
@@ -817,48 +817,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to remove language pack.'**
   String get failed_to_remove_pack;
-
-  /// No description provided for @connect_ai_account_title.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect your AI account'**
-  String get connect_ai_account_title;
-
-  /// No description provided for @connect_ai_account_prefix.
-  ///
-  /// In en, this message translates to:
-  /// **'Get a free API key from '**
-  String get connect_ai_account_prefix;
-
-  /// No description provided for @connect_ai_account_suffix.
-  ///
-  /// In en, this message translates to:
-  /// **' and paste it below.'**
-  String get connect_ai_account_suffix;
-
-  /// Privacy disclosure shown in the Cloud AI setup card, before the user saves their BigModel API key
-  ///
-  /// In en, this message translates to:
-  /// **'Cloud AI sends recognized text to BigModel.cn (Zhipu AI) using your own API key. Quick and AI Enhanced run entirely on your device.'**
-  String get ai_mode_data_notice;
-
-  /// No description provided for @api_key_hint_short.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste your API key here'**
-  String get api_key_hint_short;
-
-  /// No description provided for @save_and_verify.
-  ///
-  /// In en, this message translates to:
-  /// **'Save & Verify'**
-  String get save_and_verify;
-
-  /// No description provided for @cloud_ai_connected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected! Cloud AI is ready.'**
-  String get cloud_ai_connected;
 
   /// No description provided for @advanced_section_label.
   ///
@@ -938,12 +896,6 @@ abstract class AppLocalizations {
   /// **'To use AI Enhanced mode, download a language pack first.\n\nGo to Settings to download one.'**
   String get download_language_pack_content;
 
-  /// No description provided for @cloud_ai_api_key_required_content.
-  ///
-  /// In en, this message translates to:
-  /// **'Cloud AI requires an API key. Set it up in Settings.'**
-  String get cloud_ai_api_key_required_content;
-
   /// No description provided for @mode_ai_short_label.
   ///
   /// In en, this message translates to:
@@ -1019,14 +971,14 @@ abstract class AppLocalizations {
   /// No description provided for @download_failed_body.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t download \"{pack}\" after several tries. Check your connection, retry, or switch to Cloud AI (no offline pack needed).'**
+  /// **'Couldn\'t download \"{pack}\" after several tries. Check your connection, retry, or switch to Cloud (no offline pack needed).'**
   String download_failed_body(String pack);
 
-  /// No description provided for @switch_to_cloud_ai.
+  /// No description provided for @switch_to_cloud.
   ///
   /// In en, this message translates to:
-  /// **'Switch to Cloud AI'**
-  String get switch_to_cloud_ai;
+  /// **'Switch to Cloud'**
+  String get switch_to_cloud;
 
   /// No description provided for @send_feedback_by_email.
   ///
@@ -1213,18 +1165,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text, on your device. Nothing is uploaded, recorded or saved, and you can stop any time.'**
   String get screen_capture_permission_required_content;
-
-  /// No description provided for @api_key_validation_unavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not verify the API key. Check your connection or provider account and retry. Your saved key was not changed.'**
-  String get api_key_validation_unavailable;
-
-  /// No description provided for @api_key_storage_error.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save the API key securely. Please try again.'**
-  String get api_key_storage_error;
 
   /// No description provided for @download_model_not_recognized.
   ///

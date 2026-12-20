@@ -44,7 +44,11 @@ $A logcat -c
 # home screen, which moves this button. The fixed tap this replaced was
 # tuned to paid and in lite landed on Translate Image, opening the photo
 # picker.
-$PY "$ROOT/tools/emulator/tap_text.py" "$SERIAL" 'Translate Screen' --timeout 10 || {
+# Polled for up to 45s on top of the sleep above: a cold start of the debug
+# build (Flutter in JIT mode) took 32-40s on an emulator that had slowed
+# down (swapping heavily; 5s after a restart), past the old 24s, and the
+# run then failed before any capture.
+$PY "$ROOT/tools/emulator/tap_text.py" "$SERIAL" 'Translate Screen' --timeout 45 || {
   echo "FAIL start: Translate Screen button not found"
   exit 1
 }
@@ -96,8 +100,14 @@ elif ! $PY "$ROOT/tools/emulator/tap_text.py" "$SERIAL" 'Share screen' --timeout
     exit 1
   }
 fi
-sleep 4
-if $A logcat -d | grep -q 'Service started, reset stopped flag'; then
+# Polled (up to 20s), not one look after a fixed 4s: on a slow emulator the
+# service came up after the look and a running session was reported failed.
+started=0
+for _ in $(seq 1 10); do
+  sleep 2
+  $A logcat -d | grep -q 'Service started, reset stopped flag' && { started=1; break; }
+done
+if [ $started -eq 1 ]; then
   app_pid > "$OUT/pid"
   shared="entire screen"; [ "$CAPTURE" = app ] && shared="one app: $HARNESS_LABEL"
   echo "PASS start: live translation running, sharing $shared (pid $(cat "$OUT/pid"))"

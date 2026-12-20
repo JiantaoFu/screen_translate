@@ -247,17 +247,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get cannot_open_store => 'Nije moguće otvoriti Google Play Store';
 
   @override
-  String get api_key_required => 'Potreban je API ključ';
-
-  @override
   String get go_to_settings => 'Idi na Postavke';
-
-  @override
-  String get api_key_input_error => 'Molimo unesite valjani API ključ';
-
-  @override
-  String get api_key_save_error =>
-      'Nevažeći API ključ. Provjerite i pokušajte ponovno.';
 
   @override
   String get translation_mode_on_device => 'Prijevod na uređaju';
@@ -304,11 +294,22 @@ class AppLocalizationsHr extends AppLocalizations {
       'Bolja kvaliteta · Radi bez interneta · Preuzmite jezični paket';
 
   @override
-  String get mode_cloud_ai_title => 'Cloud AI';
+  String get mode_cloud_title => 'Cloud';
 
   @override
-  String get mode_cloud_ai_subtitle =>
-      'Najbolja kvaliteta · Zahtijeva internet · Potreban API ključ';
+  String get mode_cloud_subtitle =>
+      'Best quality · Requires internet · No setup needed';
+
+  @override
+  String get mode_cloud_ready => 'Ready to use — no API key needed';
+
+  @override
+  String get mode_cloud_data_notice =>
+      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+
+  @override
+  String get translation_mode_cloud_description =>
+      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
 
   @override
   String language_packs_header(String size) {
@@ -360,28 +361,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Uklanjanje jezičnog paketa nije uspjelo.';
 
   @override
-  String get connect_ai_account_title => 'Povežite svoj AI račun';
-
-  @override
-  String get connect_ai_account_prefix => 'Nabavite besplatni API ključ na ';
-
-  @override
-  String get connect_ai_account_suffix => ' i zalijepite ga ispod.';
-
-  @override
-  String get ai_mode_data_notice =>
-      'Cloud AI šalje prepoznati tekst na BigModel.cn (Zhipu AI) pomoću vašeg vlastitog API ključa. Brzo i Poboljšano AI-jem rade u potpunosti na vašem uređaju.';
-
-  @override
-  String get api_key_hint_short => 'Zalijepite svoj API ključ ovdje';
-
-  @override
-  String get save_and_verify => 'Spremi i potvrdi';
-
-  @override
-  String get cloud_ai_connected => 'Povezano! Cloud AI je spreman.';
-
-  @override
   String get advanced_section_label => 'Napredno';
 
   @override
@@ -426,10 +405,6 @@ class AppLocalizationsHr extends AppLocalizations {
       'Za korištenje načina Poboljšano AI-jem, prvo preuzmite jezični paket.\n\nIdite u Postavke da ga preuzmete.';
 
   @override
-  String get cloud_ai_api_key_required_content =>
-      'Cloud AI zahtijeva API ključ. Postavite ga u Postavkama.';
-
-  @override
   String get mode_ai_short_label => 'AI';
 
   @override
@@ -470,11 +445,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String download_failed_body(String pack) {
-    return 'Paket „$pack” nije moguće preuzeti ni nakon nekoliko pokušaja. Provjerite vezu i pokušajte ponovno ili prijeđite na Cloud AI (izvanmrežni paket nije potreban).';
+    return 'Paket „$pack” nije moguće preuzeti ni nakon nekoliko pokušaja. Provjerite vezu i pokušajte ponovno ili prijeđite na Cloud (izvanmrežni paket nije potreban).';
   }
 
   @override
-  String get switch_to_cloud_ai => 'Prijeđi na Cloud AI';
+  String get switch_to_cloud => 'Switch to Cloud';
 
   @override
   String get send_feedback_by_email => 'Pošalji povratne informacije e-poštom';
@@ -588,14 +563,6 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get screen_capture_permission_required_content =>
       'Da bi prevela ono što vidite, aplikacija mora čitati vaš zaslon. Android će odmah zatražiti dopuštenje i upozorava na sve što je na zaslonu — no ova aplikacija čita samo tekst, i to na vašem uređaju. Ništa se ne šalje, ne snima niti sprema, a možete prekinuti u svakom trenutku.';
-
-  @override
-  String get api_key_validation_unavailable =>
-      'API ključ nije moguće provjeriti. Provjerite vezu ili račun pružatelja i pokušajte ponovno. Spremljeni ključ nije promijenjen.';
-
-  @override
-  String get api_key_storage_error =>
-      'API ključ nije moguće sigurno spremiti. Pokušajte ponovno.';
 
   @override
   String download_model_not_recognized(Object pack) {

@@ -21,6 +21,8 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'firebase_options.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'services/review_prompt_service.dart';
+import 'services/onboarding_gate.dart';
+import 'screens/onboarding_screen.dart';
 import 'app_flavor.dart';
 import 'lite/lite_gate.dart';
 
@@ -34,7 +36,15 @@ Future<void> main() async {
   await AppFlavorConfig.resolve();
 
   // Run the app UI immediately so the user never gets stuck on the splash screen/logo!
-  runApp(const ScreenTranslateApp());
+  //
+  // The one thing it waits for is whether to open the setup guide (local
+  // preferences, no network): it has to be decided before the steps below
+  // write any preferences. See OnboardingGate.
+  final showOnboarding = Platform.isAndroid &&
+      await OnboardingGate.shouldShow(
+        overlayGranted: OverlayService().checkOverlayPermission,
+      ).timeout(const Duration(seconds: 2), onTimeout: () => false);
+  runApp(ScreenTranslateApp(showOnboarding: showOnboarding));
 
   // Lite: daily quota + Play Billing (restores purchases). Independent of
   // Firebase so the limit and Pro work even when Firebase can't start; the
@@ -155,12 +165,15 @@ Future<void> _initRemoteConfig() async {
 }
 
 class ScreenTranslateApp extends StatelessWidget {
-  const ScreenTranslateApp({super.key});
+  /// Open the first-run setup guide instead of the home screen.
+  final bool showOnboarding;
+
+  const ScreenTranslateApp({super.key, this.showOnboarding = false});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: AppFlavorConfig.isLite ? 'Screen Translator Lite' : 'Screen Translate',
+      title: AppFlavorConfig.launcherName,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
@@ -181,7 +194,9 @@ class ScreenTranslateApp extends StatelessWidget {
               ),
             ),
           ],
-          child: const HomeScreen(),
+          child: showOnboarding
+              ? const OnboardingThenHome(home: HomeScreen())
+              : const HomeScreen(),
         ),
       ),
     );

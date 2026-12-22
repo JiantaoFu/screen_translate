@@ -300,11 +300,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'クラウドは認識したテキストを開発者のサーバー（translate.wtao.top）に送信して翻訳します。テキストは保存されません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
+      'クラウドは認識したテキストを当社のサーバー（translate.wtao.top）に送信し、サーバーがAIプロバイダーのGroqに渡して翻訳します。当社のサーバーはテキストを保存しません。Groqはテキストを保存せず、学習にも使用しません（Zero Data Retention：データ保持なし）。アカウントやデバイスの識別子がGroqに渡ることもありません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
 
   @override
   String get translation_mode_cloud_description =>
-      '開発者のクラウド翻訳サービスを使います。漫画やゲームに最適で、設定は不要です。インターネット接続が必要で、認識したテキストはサーバーに送信されますが保存されません。';
+      '漫画やゲームに最適で、設定は不要です。インターネット接続が必要です。認識したテキストは当社のサーバーを経由してAIプロバイダーのGroqに送られ、翻訳されます。保存や学習への使用はされません。';
 
   @override
   String language_packs_header(String size) {
@@ -558,4 +558,69 @@ class AppLocalizationsJa extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return '翻訳エンジンがダウンロード済みの「$pack」パックを認識できませんでした。再ダウンロードするか、フィードバックを送信してください。';
   }
+
+  @override
+  String get onboarding_welcome_title => 'どんなアプリもあなたの言語で';
+
+  @override
+  String get onboarding_welcome_body =>
+      '翻訳はゲームやマンガ、チャットの上に直接表示されます。このサンプルで試してみましょう。';
+
+  @override
+  String get onboarding_try_sample => 'サンプルを翻訳';
+
+  @override
+  String get onboarding_show_original => '原文を表示';
+
+  @override
+  String get onboarding_sample_line1 => '待て！そのドアを開けるな！';
+
+  @override
+  String get onboarding_sample_line2 => 'もう遅い…開いてるよ。';
+
+  @override
+  String get onboarding_sample_note => 'あらかじめ用意した翻訳のサンプルです。オフラインで動作し、権限は不要です。';
+
+  @override
+  String get onboarding_continue => '続ける';
+
+  @override
+  String get onboarding_skip => '今はスキップ';
+
+  @override
+  String get onboarding_overlay_title => '他のアプリの上に翻訳を表示';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return '翻訳は読んでいるアプリの上に表示されるため、Android の許可が必要です。一覧から $app を探してオンにし、ここに戻ってください。';
+  }
+
+  @override
+  String get onboarding_granted => '許可済み';
+
+  @override
+  String get onboarding_not_granted => 'まだ許可されていません';
+
+  @override
+  String get onboarding_capture_body =>
+      '翻訳するとき、アプリは画面上の文字を読み取ります。Android は開始するたびに確認するので、今オンにするものはありません。確認が出たら、読みたいアプリか画面全体を選んでください。いつでも停止できます。';
+
+  @override
+  String get onboarding_mode_title => '翻訳方法を選択';
+
+  @override
+  String get onboarding_recommended => 'おすすめ';
+
+  @override
+  String get onboarding_use_cloud => '同意してクラウドを使う';
+
+  @override
+  String get onboarding_use_quick => 'クイックを使う';
+
+  @override
+  String get onboarding_reopen => 'セットアップガイドを表示';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      '表示内容を翻訳するには、アプリが画面を読み取る必要があります。次に Android が許可を求め、画面上のすべてについて警告しますが、このアプリが読み取るのは文字だけです。クラウドモードでは、認識した文字が当社のサーバーに送信され、AIプロバイダーのGroqに渡されて翻訳されます。保存や学習への使用はされません。いつでも停止できます。';
 }

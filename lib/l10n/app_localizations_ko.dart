@@ -300,11 +300,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      '클라우드 모드는 인식된 텍스트를 개발자 서버(translate.wtao.top)로 보내 번역합니다. 텍스트는 저장되지 않습니다. 빠름 및 AI 강화 모드는 전적으로 기기에서 실행되며, 클라우드를 사용할 수 없으면 빠름 모드로 자동 전환됩니다.';
+      '클라우드 모드는 인식된 텍스트를 당사 서버(translate.wtao.top)로 보내고, 서버는 이를 AI 제공업체인 Groq에 전달해 번역합니다. 당사 서버는 텍스트를 저장하지 않습니다. Groq는 텍스트를 저장하거나 학습에 사용하지 않으며(Zero Data Retention, 데이터 무보존), 계정 또는 기기 식별자를 받지 않습니다. 빠름 및 AI 강화 모드는 전적으로 기기에서 실행되며, 클라우드를 사용할 수 없으면 빠름 모드로 자동 전환됩니다.';
 
   @override
   String get translation_mode_cloud_description =>
-      '개발자의 클라우드 번역 서비스를 사용합니다. 만화와 게임에 가장 좋으며 설정이 필요 없습니다. 인터넷이 필요하고 인식된 텍스트는 서버로 전송되지만 저장되지 않습니다.';
+      '만화와 게임에 가장 좋으며 설정이 필요 없습니다. 인터넷이 필요합니다. 인식된 텍스트는 당사 서버를 거쳐 AI 제공업체인 Groq로 전달되어 번역되며, 저장되거나 학습에 사용되지 않습니다.';
 
   @override
   String language_packs_header(String size) {
@@ -558,4 +558,70 @@ class AppLocalizationsKo extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return '번역 엔진이 다운로드한 “$pack” 팩을 인식하지 못했습니다. 다시 다운로드하거나 의견을 보내 주세요.';
   }
+
+  @override
+  String get onboarding_welcome_title => '어떤 앱이든 내 언어로 읽기';
+
+  @override
+  String get onboarding_welcome_body =>
+      '번역이 게임, 만화, 채팅 화면 위에 바로 표시됩니다. 이 샘플로 시험해 보세요.';
+
+  @override
+  String get onboarding_try_sample => '샘플 번역하기';
+
+  @override
+  String get onboarding_show_original => '원문 보기';
+
+  @override
+  String get onboarding_sample_line1 => '잠깐! 그 문 열지 마!';
+
+  @override
+  String get onboarding_sample_line2 => '늦었어... 벌써 열렸어.';
+
+  @override
+  String get onboarding_sample_note =>
+      '미리 준비된 번역 샘플입니다. 오프라인에서 작동하며 권한이 필요 없습니다.';
+
+  @override
+  String get onboarding_continue => '계속';
+
+  @override
+  String get onboarding_skip => '지금은 건너뛰기';
+
+  @override
+  String get onboarding_overlay_title => '다른 앱 위에 번역 표시';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return '번역은 읽고 있는 앱 위에 표시되므로 Android에서 허용해야 합니다. 목록에서 $app을(를) 찾아 켠 다음 여기로 돌아오세요.';
+  }
+
+  @override
+  String get onboarding_granted => '허용됨';
+
+  @override
+  String get onboarding_not_granted => '아직 허용되지 않음';
+
+  @override
+  String get onboarding_capture_body =>
+      '번역할 때 앱은 화면의 텍스트를 읽습니다. Android가 시작할 때마다 물어보므로 지금 켤 것은 없습니다. 물어보면 읽을 앱이나 전체 화면을 선택하세요. 언제든지 중지할 수 있습니다.';
+
+  @override
+  String get onboarding_mode_title => '번역 방식 선택';
+
+  @override
+  String get onboarding_recommended => '추천';
+
+  @override
+  String get onboarding_use_cloud => '동의하고 클라우드 사용';
+
+  @override
+  String get onboarding_use_quick => '빠름 모드 사용';
+
+  @override
+  String get onboarding_reopen => '설정 가이드 보기';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      '보이는 내용을 번역하려면 앱이 화면을 읽어야 합니다. 다음으로 Android가 권한을 요청하며 화면의 모든 내용에 대해 경고하지만, 이 앱은 텍스트만 읽습니다. 클라우드 모드에서는 인식된 텍스트가 당사 서버로 전송되고, 서버가 이를 AI 제공업체인 Groq에 전달해 번역합니다. 텍스트는 저장되거나 학습에 사용되지 않습니다. 언제든지 중지할 수 있습니다.';
 }

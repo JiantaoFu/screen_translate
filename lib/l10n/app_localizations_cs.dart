@@ -305,11 +305,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud odesílá rozpoznaný text na náš server (translate.wtao.top), který ho předá k překladu společnosti Groq, poskytovateli AI. Náš server text neukládá. Groq ho neukládá ani nepoužívá k trénování (Zero Data Retention, tedy nulové uchovávání dat) a nedostává žádné identifikátory účtu ani zařízení. Režimy Rychlý a Vylepšeno AI běží zcela ve vašem zařízení, a když Cloud není dostupný, aplikace přejde na Rychlý.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Nejlepší kvalita pro mangu a hry, bez nastavování. Vyžaduje internet. Rozpoznaný text se odesílá na náš server a poté k překladu společnosti Groq, poskytovateli AI. Neukládá se ani se nepoužívá k trénování.';
 
   @override
   String language_packs_header(String size) {
@@ -565,4 +565,72 @@ class AppLocalizationsCs extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Překladač nerozpoznal stažený balíček „$pack“. Stáhněte jej znovu nebo pošlete zpětnou vazbu.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Čtěte jakoukoli aplikaci ve svém jazyce';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Překlady se zobrazují přímo přes hry, mangu a chaty. Vyzkoušejte to na této ukázce.';
+
+  @override
+  String get onboarding_try_sample => 'Přeložit ukázku';
+
+  @override
+  String get onboarding_show_original => 'Zobrazit originál';
+
+  @override
+  String get onboarding_sample_line1 => 'Počkej! Neotvírej ty dveře!';
+
+  @override
+  String get onboarding_sample_line2 => 'Pozdě... už jsou otevřené.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Ukázka s připraveným překladem. Funguje offline a bez oprávnění.';
+
+  @override
+  String get onboarding_continue => 'Pokračovat';
+
+  @override
+  String get onboarding_skip => 'Zatím přeskočit';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Zobrazovat překlady přes jiné aplikace';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Překlady se zobrazují přes aplikaci, kterou čtete, a Android k tomu potřebuje váš souhlas. Najděte v seznamu $app, zapněte ji a vraťte se sem.';
+  }
+
+  @override
+  String get onboarding_granted => 'Povoleno';
+
+  @override
+  String get onboarding_not_granted => 'Zatím nepovoleno';
+
+  @override
+  String get onboarding_capture_body =>
+      'Při překladu aplikace čte text na obrazovce. Android se ptá při každém spuštění, takže teď není co zapínat. Až se zeptá, vyberte aplikaci, kterou chcete číst, nebo celou obrazovku. Kdykoli můžete přestat.';
+
+  @override
+  String get onboarding_mode_title => 'Zvolte způsob překladu';
+
+  @override
+  String get onboarding_recommended => 'Doporučeno';
+
+  @override
+  String get onboarding_use_cloud => 'Souhlasit a použít cloud';
+
+  @override
+  String get onboarding_use_quick => 'Použít rychlý režim';
+
+  @override
+  String get onboarding_reopen => 'Zobrazit průvodce nastavením';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Aby aplikace přeložila, co vidíte, musí číst vaši obrazovku. Android se nyní zeptá a upozorní na vše na obrazovce, tato aplikace ale čte jen text. V režimu Cloud se rozpoznaný text odesílá na náš server, který ho předá k překladu společnosti Groq, poskytovateli AI. Neukládá se ani se nepoužívá k trénování. Kdykoli můžete přestat.';
 }

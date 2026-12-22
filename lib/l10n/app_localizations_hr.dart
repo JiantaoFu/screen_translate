@@ -305,11 +305,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud šalje prepoznati tekst na naš poslužitelj (translate.wtao.top), koji ga radi prevođenja prosljeđuje Groqu, pružatelju AI usluga. Naš poslužitelj ne pohranjuje tekst. Groq ga ne pohranjuje i ne koristi za treniranje (Zero Data Retention, bez zadržavanja podataka) te ne prima identifikatore računa ni uređaja. Brzo i Poboljšano AI-jem rade u potpunosti na vašem uređaju, a ako Cloud nije dostupan, aplikacija prelazi na Brzo.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najbolja kvaliteta za mange i igre, bez postavljanja. Potreban je internet. Prepoznati tekst šalje se na naš poslužitelj, a zatim radi prevođenja Groqu, pružatelju AI usluga. Ne pohranjuje se i ne koristi za treniranje.';
 
   @override
   String language_packs_header(String size) {
@@ -568,4 +568,72 @@ class AppLocalizationsHr extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Prevoditeljski mehanizam nije prepoznao preuzeti paket „$pack“. Preuzmite ga ponovno ili pošaljite povratne informacije.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Čitajte svaku aplikaciju na svom jeziku';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Prijevodi se pojavljuju izravno preko igara, mangi i razgovora. Isprobajte na ovom primjeru.';
+
+  @override
+  String get onboarding_try_sample => 'Prevedi primjer';
+
+  @override
+  String get onboarding_show_original => 'Prikaži izvornik';
+
+  @override
+  String get onboarding_sample_line1 => 'Čekaj! Ne otvaraj ta vrata!';
+
+  @override
+  String get onboarding_sample_line2 => 'Prekasno... već su otvorena.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Primjer s pripremljenim prijevodom. Radi izvan mreže i bez dopuštenja.';
+
+  @override
+  String get onboarding_continue => 'Nastavi';
+
+  @override
+  String get onboarding_skip => 'Preskoči za sada';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Prikaz prijevoda preko drugih aplikacija';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Prijevodi se prikazuju preko aplikacije koju čitate i Android za to treba vaše dopuštenje. Pronađite $app na popisu, uključite je i vratite se ovamo.';
+  }
+
+  @override
+  String get onboarding_granted => 'Dopušteno';
+
+  @override
+  String get onboarding_not_granted => 'Još nije dopušteno';
+
+  @override
+  String get onboarding_capture_body =>
+      'Za prevođenje aplikacija čita tekst na zaslonu. Android to pita pri svakom pokretanju, pa sada ne trebate ništa uključiti. Kada pita, odaberite aplikaciju koju želite čitati ili cijeli zaslon. Možete zaustaviti u bilo kojem trenutku.';
+
+  @override
+  String get onboarding_mode_title => 'Odaberite način prevođenja';
+
+  @override
+  String get onboarding_recommended => 'Preporučeno';
+
+  @override
+  String get onboarding_use_cloud => 'Prihvati i koristi Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Koristi način Brzo';
+
+  @override
+  String get onboarding_reopen => 'Prikaži vodič za postavljanje';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Da bi prevela ono što vidite, aplikacija mora čitati vaš zaslon. Android će sada zatražiti dopuštenje i upozoriti na sve na zaslonu, ali ova aplikacija čita samo tekst. U načinu rada Cloud prepoznati tekst šalje se na naš poslužitelj, koji ga radi prevođenja prosljeđuje Groqu, pružatelju AI usluga. Ne pohranjuje se i ne koristi za treniranje. Možete zaustaviti u bilo kojem trenutku.';
 }

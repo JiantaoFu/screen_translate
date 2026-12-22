@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:screen_translate/l10n/app_localizations.dart';
+import 'package:screen_translate/services/review_prompt_service.dart';
 
 import 'lite_gate.dart';
 import 'pro_entitlement.dart';
@@ -25,6 +26,7 @@ class PaywallScreen extends StatefulWidget {
   /// Pushes the paywall; completes when it closes. The screen logs
   /// paywall_shown itself, once it lists what can be bought.
   static Future<void> show(BuildContext context, LiteGate gate, {required String trigger}) {
+    ReviewPromptService.suppressForRun(); // never a review ask after a paywall
     return Navigator.of(context).push(MaterialPageRoute(
       fullscreenDialog: true,
       builder: (_) => PaywallScreen(gate: gate, trigger: trigger),

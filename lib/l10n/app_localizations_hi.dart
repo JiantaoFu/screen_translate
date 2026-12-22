@@ -305,11 +305,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud पहचाना गया टेक्स्ट हमारे सर्वर (translate.wtao.top) पर भेजता है, जो उसे अनुवाद के लिए AI प्रदाता Groq को देता है। हमारा सर्वर टेक्स्ट सहेजता नहीं है। Groq उसे न सहेजता है, न ट्रेनिंग में इस्तेमाल करता है (Zero Data Retention, यानी कोई डेटा नहीं रखा जाता), और उसे खाते या डिवाइस की कोई पहचान नहीं मिलती। त्वरित और AI-संवर्धित पूरी तरह आपके डिवाइस पर चलते हैं, और Cloud उपलब्ध न होने पर ऐप त्वरित पर चला जाता है।';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'मांगा और गेम के लिए सबसे अच्छी गुणवत्ता, कोई सेटअप नहीं। इंटरनेट ज़रूरी है। पहचाना गया टेक्स्ट अनुवाद के लिए हमारे सर्वर पर और फिर AI प्रदाता Groq को भेजा जाता है। उसे न सहेजा जाता है, न ट्रेनिंग में इस्तेमाल किया जाता है।';
 
   @override
   String language_packs_header(String size) {
@@ -567,4 +567,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'अनुवाद इंजन डाउनलोड किए गए “$pack” पैक को पहचान नहीं सका। फिर से डाउनलोड करें या फ़ीडबैक भेजें।';
   }
+
+  @override
+  String get onboarding_welcome_title => 'कोई भी ऐप अपनी भाषा में पढ़ें';
+
+  @override
+  String get onboarding_welcome_body =>
+      'अनुवाद सीधे गेम, मंगा और चैट के ऊपर दिखते हैं। इस नमूने पर आज़माएँ।';
+
+  @override
+  String get onboarding_try_sample => 'इस नमूने का अनुवाद करें';
+
+  @override
+  String get onboarding_show_original => 'मूल दिखाएँ';
+
+  @override
+  String get onboarding_sample_line1 => 'रुको! वह दरवाज़ा मत खोलो!';
+
+  @override
+  String get onboarding_sample_line2 => 'बहुत देर हो गई... वह पहले से खुला है।';
+
+  @override
+  String get onboarding_sample_note =>
+      'पहले से तैयार अनुवाद वाला नमूना। ऑफ़लाइन चलता है, अनुमति की ज़रूरत नहीं।';
+
+  @override
+  String get onboarding_continue => 'जारी रखें';
+
+  @override
+  String get onboarding_skip => 'अभी छोड़ें';
+
+  @override
+  String get onboarding_overlay_title => 'अन्य ऐप के ऊपर अनुवाद दिखाएँ';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'अनुवाद उस ऐप के ऊपर दिखते हैं जिसे आप पढ़ रहे हैं, और इसके लिए Android को आपकी अनुमति चाहिए। सूची में $app ढूँढें, चालू करें और यहाँ लौटें।';
+  }
+
+  @override
+  String get onboarding_granted => 'अनुमति मिली';
+
+  @override
+  String get onboarding_not_granted => 'अभी अनुमति नहीं मिली';
+
+  @override
+  String get onboarding_capture_body =>
+      'अनुवाद के लिए ऐप आपकी स्क्रीन का टेक्स्ट पढ़ता है। Android हर बार शुरू करने पर पूछता है, इसलिए अभी कुछ चालू नहीं करना है। पूछे जाने पर वह ऐप चुनें जिसे पढ़ना है या पूरी स्क्रीन। आप कभी भी रोक सकते हैं।';
+
+  @override
+  String get onboarding_mode_title => 'अनुवाद का तरीका चुनें';
+
+  @override
+  String get onboarding_recommended => 'सुझाया गया';
+
+  @override
+  String get onboarding_use_cloud => 'सहमत हों और Cloud इस्तेमाल करें';
+
+  @override
+  String get onboarding_use_quick => 'त्वरित इस्तेमाल करें';
+
+  @override
+  String get onboarding_reopen => 'सेटअप गाइड दिखाएँ';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'जो आप देखते हैं उसका अनुवाद करने के लिए ऐप को आपकी स्क्रीन पढ़नी होती है। आगे Android अनुमति माँगेगा और स्क्रीन की हर चीज़ के बारे में चेतावनी देगा, लेकिन यह ऐप केवल टेक्स्ट पढ़ता है। Cloud मोड में पहचाना गया टेक्स्ट हमारे सर्वर पर भेजा जाता है, जो उसे अनुवाद के लिए AI प्रदाता Groq को देता है। उसे न सहेजा जाता है, न ट्रेनिंग में इस्तेमाल किया जाता है। आप कभी भी रोक सकते हैं।';
 }

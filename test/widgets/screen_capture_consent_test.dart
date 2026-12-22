@@ -68,6 +68,16 @@ void main() {
     expect(result, isTrue);
   });
 
+  testWidgets('in Cloud mode it says the text is uploaded', (tester) async {
+    await tester.pumpWidget(host((c) => ScreenCaptureConsent.explain(c, cloud: true)));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('sent to our server, which passes it to Groq'), findsOneWidget);
+    expect(find.textContaining('Nothing is uploaded'), findsNothing);
+    // Long text on a short screen: scrollable, so none of it is cut off.
+    expect(tester.widget<AlertDialog>(find.byType(AlertDialog)).scrollable, isTrue);
+  });
+
   testWidgets('offerRetry() returns what the user chose', (tester) async {
     bool? result;
     await tester.pumpWidget(host((c) async => result = await ScreenCaptureConsent.offerRetry(c)));

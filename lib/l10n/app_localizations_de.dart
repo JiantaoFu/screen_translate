@@ -306,11 +306,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud sendet den erkannten Text an unseren Server (translate.wtao.top), der ihn zur Übersetzung an Groq, einen KI-Anbieter, weitergibt. Unser Server speichert den Text nicht. Groq speichert ihn nicht, verwendet ihn nicht für das Training (Zero Data Retention, keine Datenspeicherung) und erhält keine Konto- oder Gerätekennungen. „Schnell“ und „KI-Verbessert“ laufen vollständig auf deinem Gerät. Ist Cloud nicht verfügbar, wechselt die App zu „Schnell“.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Beste Qualität für Manga und Spiele, keine Einrichtung nötig. Benötigt Internet. Der erkannte Text geht an unseren Server und dann zur Übersetzung an Groq, einen KI-Anbieter. Er wird nicht gespeichert und nicht für das Training verwendet.';
 
   @override
   String language_packs_header(String size) {
@@ -577,4 +577,71 @@ class AppLocalizationsDe extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Die Übersetzungsengine hat das heruntergeladene Paket „$pack“ nicht erkannt. Lade es erneut herunter oder sende Feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Jede App in deiner Sprache lesen';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Übersetzungen erscheinen direkt über Spielen, Mangas und Chats. Probiere es mit diesem Beispiel aus.';
+
+  @override
+  String get onboarding_try_sample => 'Beispiel übersetzen';
+
+  @override
+  String get onboarding_show_original => 'Original anzeigen';
+
+  @override
+  String get onboarding_sample_line1 => 'Warte! Öffne diese Tür nicht!';
+
+  @override
+  String get onboarding_sample_line2 => 'Zu spät ... sie ist schon offen.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Ein Beispiel mit vorbereiteter Übersetzung. Funktioniert offline und ohne Berechtigung.';
+
+  @override
+  String get onboarding_continue => 'Weiter';
+
+  @override
+  String get onboarding_skip => 'Vorerst überspringen';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Übersetzungen über anderen Apps anzeigen';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Übersetzungen werden über der App angezeigt, die du gerade liest. Dafür braucht Android deine Zustimmung. Suche $app in der Liste, schalte sie ein und komm hierher zurück.';
+  }
+
+  @override
+  String get onboarding_granted => 'Erlaubt';
+
+  @override
+  String get onboarding_not_granted => 'Noch nicht erlaubt';
+
+  @override
+  String get onboarding_capture_body =>
+      'Zum Übersetzen liest die App den Text auf deinem Bildschirm. Android fragt bei jedem Start danach, du musst jetzt also nichts einschalten. Wähle dann die App, die du lesen möchtest, oder den gesamten Bildschirm. Du kannst jederzeit stoppen.';
+
+  @override
+  String get onboarding_mode_title => 'Übersetzungsart wählen';
+
+  @override
+  String get onboarding_recommended => 'Empfohlen';
+
+  @override
+  String get onboarding_use_cloud => 'Zustimmen und Cloud nutzen';
+
+  @override
+  String get onboarding_use_quick => 'Schnell nutzen';
+
+  @override
+  String get onboarding_reopen => 'Einrichtungsanleitung anzeigen';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Um zu übersetzen, was du siehst, muss die App deinen Bildschirm lesen. Android fragt gleich danach und warnt vor allem, was auf dem Bildschirm ist – diese App liest aber nur Text. Im Cloud-Modus wird der erkannte Text an unseren Server gesendet, der ihn zur Übersetzung an Groq, einen KI-Anbieter, weitergibt. Er wird nicht gespeichert und nicht für das Training verwendet. Du kannst jederzeit stoppen.';
 }

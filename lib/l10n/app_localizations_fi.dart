@@ -305,11 +305,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud lähettää tunnistetun tekstin palvelimellemme (translate.wtao.top), joka välittää sen käännettäväksi tekoälypalveluntarjoaja Groqille. Palvelimemme ei tallenna tekstiä. Groq ei tallenna sitä eikä käytä sitä koulutukseen (Zero Data Retention eli tietoja ei säilytetä) eikä saa tilin tai laitteen tunnisteita. Nopea ja Tekoälyllä parannettu toimivat kokonaan laitteellasi, ja jos Cloud ei ole käytettävissä, sovellus siirtyy Nopea-tilaan.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Paras laatu mangalle ja peleille, ei vaadi asetuksia. Vaatii internetin. Tunnistettu teksti lähetetään palvelimellemme ja sieltä käännettäväksi tekoälypalveluntarjoaja Groqille. Sitä ei tallenneta eikä käytetä koulutukseen.';
 
   @override
   String language_packs_header(String size) {
@@ -567,4 +567,72 @@ class AppLocalizationsFi extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Käännösmoottori ei tunnistanut ladattua pakettia ”$pack”. Lataa se uudelleen tai lähetä palautetta.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Lue mitä tahansa sovellusta omalla kielelläsi';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Käännökset näkyvät suoraan pelien, mangan ja keskustelujen päällä. Kokeile tällä esimerkillä.';
+
+  @override
+  String get onboarding_try_sample => 'Käännä esimerkki';
+
+  @override
+  String get onboarding_show_original => 'Näytä alkuperäinen';
+
+  @override
+  String get onboarding_sample_line1 => 'Odota! Älä avaa sitä ovea!';
+
+  @override
+  String get onboarding_sample_line2 => 'Liian myöhäistä... se on jo auki.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Esimerkki, jossa on valmis käännös. Toimii offline-tilassa ilman käyttöoikeuksia.';
+
+  @override
+  String get onboarding_continue => 'Jatka';
+
+  @override
+  String get onboarding_skip => 'Ohita toistaiseksi';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Näytä käännökset muiden sovellusten päällä';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Käännökset näytetään lukemasi sovelluksen päällä, ja Android tarvitsee siihen lupasi. Etsi luettelosta $app, ota se käyttöön ja palaa tänne.';
+  }
+
+  @override
+  String get onboarding_granted => 'Sallittu';
+
+  @override
+  String get onboarding_not_granted => 'Ei vielä sallittu';
+
+  @override
+  String get onboarding_capture_body =>
+      'Kääntämistä varten sovellus lukee näytöllä olevan tekstin. Android kysyy tätä aina aloittaessasi, joten nyt ei tarvitse ottaa mitään käyttöön. Valitse silloin luettava sovellus tai koko näyttö. Voit lopettaa milloin tahansa.';
+
+  @override
+  String get onboarding_mode_title => 'Valitse käännöstapa';
+
+  @override
+  String get onboarding_recommended => 'Suositus';
+
+  @override
+  String get onboarding_use_cloud => 'Hyväksy ja käytä Cloud-tilaa';
+
+  @override
+  String get onboarding_use_quick => 'Käytä tilaa Nopea';
+
+  @override
+  String get onboarding_reopen => 'Näytä käyttöönotto-opas';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Jotta sovellus voi kääntää näkemäsi, sen on luettava näyttöäsi. Android kysyy seuraavaksi lupaa ja varoittaa kaikesta näytöllä olevasta, mutta tämä sovellus lukee vain tekstiä. Cloud-tilassa tunnistettu teksti lähetetään palvelimellemme, joka välittää sen käännettäväksi tekoälypalveluntarjoaja Groqille. Sitä ei tallenneta eikä käytetä koulutukseen. Voit lopettaa milloin tahansa.';
 }

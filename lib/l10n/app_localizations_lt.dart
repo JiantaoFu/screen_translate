@@ -305,11 +305,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud siunčia atpažintą tekstą į mūsų serverį (translate.wtao.top), o šis perduoda jį išversti DI paslaugų teikėjui „Groq“. Mūsų serveris teksto nesaugo. „Groq“ jo nesaugo ir nenaudoja mokymui (Zero Data Retention, t. y. duomenys nesaugomi) ir negauna jokių paskyros ar įrenginio identifikatorių. „Greitas“ ir „Patobulintas DI“ veikia tik jūsų įrenginyje, o jei Cloud nepasiekiamas, programa persijungia į „Greitas“.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Geriausia kokybė mangai ir žaidimams, nieko nereikia nustatyti. Reikalingas internetas. Atpažintas tekstas siunčiamas į mūsų serverį, o tada išversti DI paslaugų teikėjui „Groq“. Jis nėra saugomas ar naudojamas mokymui.';
 
   @override
   String language_packs_header(String size) {
@@ -567,4 +567,71 @@ class AppLocalizationsLt extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Vertimo variklis neatpažino atsisiųsto paketo „$pack“. Atsisiųskite dar kartą arba siųskite atsiliepimą.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Skaitykite bet kurią programą savo kalba';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Vertimai rodomi tiesiai virš žaidimų, mangų ir pokalbių. Išbandykite su šiuo pavyzdžiu.';
+
+  @override
+  String get onboarding_try_sample => 'Išversti pavyzdį';
+
+  @override
+  String get onboarding_show_original => 'Rodyti originalą';
+
+  @override
+  String get onboarding_sample_line1 => 'Palauk! Neatidaryk tų durų!';
+
+  @override
+  String get onboarding_sample_line2 => 'Per vėlu... jos jau atidarytos.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Pavyzdys su paruoštu vertimu. Veikia neprisijungus ir be leidimų.';
+
+  @override
+  String get onboarding_continue => 'Tęsti';
+
+  @override
+  String get onboarding_skip => 'Kol kas praleisti';
+
+  @override
+  String get onboarding_overlay_title => 'Rodyti vertimus virš kitų programų';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Vertimai rodomi virš skaitomos programos, todėl „Android“ reikia jūsų leidimo. Sąraše raskite $app, įjunkite ir grįžkite čia.';
+  }
+
+  @override
+  String get onboarding_granted => 'Leidžiama';
+
+  @override
+  String get onboarding_not_granted => 'Dar neleidžiama';
+
+  @override
+  String get onboarding_capture_body =>
+      'Versdama programa skaito ekrane esantį tekstą. „Android“ klausia kaskart pradedant, todėl dabar nieko įjungti nereikia. Paklausus pasirinkite norimą skaityti programą arba visą ekraną. Galite bet kada sustabdyti.';
+
+  @override
+  String get onboarding_mode_title => 'Pasirinkite vertimo būdą';
+
+  @override
+  String get onboarding_recommended => 'Rekomenduojama';
+
+  @override
+  String get onboarding_use_cloud => 'Sutikti ir naudoti Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Naudoti režimą Greitas';
+
+  @override
+  String get onboarding_reopen => 'Rodyti sąrankos vadovą';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Kad išverstų tai, ką matote, programa turi skaityti ekraną. „Android“ paprašys leidimo ir įspės apie viską ekrane, tačiau ši programa skaito tik tekstą. Cloud režimu atpažintas tekstas siunčiamas į mūsų serverį, o šis perduoda jį išversti DI paslaugų teikėjui „Groq“. Jis nėra saugomas ar naudojamas mokymui. Galite bet kada sustabdyti.';
 }

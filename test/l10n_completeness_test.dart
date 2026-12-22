@@ -35,6 +35,25 @@ void main() {
     }
   });
 
+  // What Cloud does with the user's text has to match the privacy policy in
+  // every language, on each surface that says it.
+  test('every language names Groq wherever it discloses Cloud processing', () {
+    for (final file in arbFiles) {
+      final arb = readArb(file);
+      final name = file.uri.pathSegments.last;
+      for (final key in [
+        'mode_cloud_data_notice',
+        'translation_mode_cloud_description',
+        'screen_capture_permission_required_content_cloud',
+      ]) {
+        expect(arb[key], contains('Groq'), reason: '$name $key');
+        if (name != 'app_en.arb') expect(arb[key], isNot(english[key]), reason: '$name $key untranslated');
+      }
+      expect(arb['mode_cloud_data_notice'], contains('translate.wtao.top'), reason: name);
+      expect(arb['mode_cloud_data_notice'], contains('Zero Data Retention'), reason: name);
+    }
+  });
+
   Set<String> androidStringNames(File f) =>
       RegExp(r'<string name="([^"]+)"').allMatches(f.readAsStringSync()).map((m) => m[1]!).toSet();
 

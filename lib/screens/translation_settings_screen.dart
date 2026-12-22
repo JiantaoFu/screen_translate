@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import '../providers/translation_provider.dart';
 import '../services/firebase_analytics_service.dart';
 import '../services/model_download_service.dart';
 import '../widgets/download_error_dialog.dart';
+import 'onboarding_screen.dart';
 import '../services/onnx_translation_service.dart';
 
 // ─── Language pack display data ───────────────────────────────────────────────
@@ -474,6 +476,8 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
 
               const SizedBox(height: 10),
               _feedbackSection(),
+              const SizedBox(height: 10),
+              if (!Platform.isIOS) _setupGuideSection(provider),
 
               const SizedBox(height: 32),
               _advancedSection(provider),
@@ -935,6 +939,27 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
             Icon(Icons.chevron_right_rounded, color: Colors.grey[400]),
           ],
         ),
+      ),
+    );
+  }
+
+  // ── Setup guide ──────────────────────────────────────────────────────────────
+
+  Widget _setupGuideSection(TranslationProvider provider) {
+    return Card(
+      margin: EdgeInsets.zero,
+      color: Colors.white,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0.5,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: ListTile(
+        key: const Key('open_setup_guide'),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        leading: const Icon(Icons.help_outline_rounded, color: Color(0xFF2563EB)),
+        title: Text(AppLocalizations.of(context)!.onboarding_reopen,
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.grey[800])),
+        trailing: Icon(Icons.chevron_right_rounded, color: Colors.grey[400]),
+        onTap: () => OnboardingScreen.open(context, provider),
       ),
     );
   }

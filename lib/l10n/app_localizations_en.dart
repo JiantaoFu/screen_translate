@@ -304,11 +304,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud sends recognized text to our server (translate.wtao.top), which passes it to Groq, an AI provider, for translation. Our server does not store the text. Groq does not store it or use it for training (Zero Data Retention), and receives no account or device identifiers. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Best quality for manga and games, no setup needed. Requires internet. Recognized text goes to our server, then to Groq, an AI provider, for translation. It is not stored or used for training.';
 
   @override
   String language_packs_header(String size) {
@@ -563,4 +563,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'The downloaded \"$pack\" pack could not be recognized by the translation engine. Retry the download or send feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Read any app in your language';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Translations appear right on top of games, manga and chats. Try it on this sample.';
+
+  @override
+  String get onboarding_try_sample => 'Translate this sample';
+
+  @override
+  String get onboarding_show_original => 'Show original';
+
+  @override
+  String get onboarding_sample_line1 => 'Wait! Don\'t open that door!';
+
+  @override
+  String get onboarding_sample_line2 => 'Too late... it\'s already open.';
+
+  @override
+  String get onboarding_sample_note =>
+      'A sample with a prepared translation. Works offline, no permission needed.';
+
+  @override
+  String get onboarding_continue => 'Continue';
+
+  @override
+  String get onboarding_skip => 'Skip for now';
+
+  @override
+  String get onboarding_overlay_title => 'Show translations over other apps';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Translations are drawn on top of the app you are reading, and Android needs your OK for that. Find $app in the list, turn it on, then come back here.';
+  }
+
+  @override
+  String get onboarding_granted => 'Allowed';
+
+  @override
+  String get onboarding_not_granted => 'Not allowed yet';
+
+  @override
+  String get onboarding_capture_body =>
+      'To translate, the app reads the text on your screen. Android asks for this each time you start, so there is nothing to turn on now. When it asks, choose the app you want to read or the entire screen. You can stop any time.';
+
+  @override
+  String get onboarding_mode_title => 'Choose how to translate';
+
+  @override
+  String get onboarding_recommended => 'Recommended';
+
+  @override
+  String get onboarding_use_cloud => 'Agree and use Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Use Quick';
+
+  @override
+  String get onboarding_reopen => 'Show the setup guide';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to our server, which passes it to Groq, an AI provider, for translation. It is not stored or used for training. You can stop any time.';
 }

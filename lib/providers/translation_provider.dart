@@ -264,7 +264,7 @@ class TranslationProvider with ChangeNotifier {
     OnnxTranslationService? onnxTranslationService,
     CloudTranslationService? cloudTranslationService,
     Future<void> Function(TranslationAdmission? liteAdmission)? onSessionSucceeded,
-  })  : _onSessionSucceeded = onSessionSucceeded ?? _recordReviewSuccess,
+  })  : _onSessionSucceeded = onSessionSucceeded ?? _recordLiveSuccess,
         _onnxTranslationService = onnxTranslationService ?? OnnxTranslationService(),
         _cloudTranslationService = cloudTranslationService ?? CloudTranslationService() {
     _onnxTranslationService.onSkipped = _logOnnxSkipped;
@@ -301,7 +301,7 @@ class TranslationProvider with ChangeNotifier {
     _onSessionSucceeded(_sessionAdmission);
   }
 
-  static Future<void> _recordReviewSuccess(TranslationAdmission? liteAdmission) async {
+  static Future<void> _recordLiveSuccess(TranslationAdmission? liteAdmission) async {
     // Lite flavor: one live session that drew a translation is one of the
     // day's free translations (no-op in the paid app).
     try {
@@ -310,6 +310,12 @@ class TranslationProvider with ChangeNotifier {
     } catch (e) {
       print('Lite quota not updated: $e');
     }
+    await recordReviewSuccess();
+  }
+
+  /// Counts a successful translation (live session or image, any mode)
+  /// towards the in-app review prompt.
+  static Future<void> recordReviewSuccess() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await ReviewPromptService(prefs).recordSuccessfulTranslation();
@@ -349,11 +355,17 @@ class TranslationProvider with ChangeNotifier {
       _sourceLanguage = savedSource;
       _targetLanguage = savedTarget;
     }
-    _translationMode = restoredTranslationMode(prefs.getString(_prefTranslationMode));
+    // A mode picked while this was loading wins. The setup guide's "use
+    // Cloud" button can be what creates this provider, and the restored
+    // default then put the user straight back on Quick.
+    if (!_modeChosen) {
+      _translationMode = restoredTranslationMode(prefs.getString(_prefTranslationMode));
+    }
     notifyListeners();
   }
 
   static const _prefTranslationMode = 'translationMode';
+  bool _modeChosen = false;
 
   /// The saved mode, or Quick when there is none or it is unknown. The mode
   /// used to reset to Quick on every launch, so someone who downloaded an AI
@@ -422,6 +434,7 @@ class TranslationProvider with ChangeNotifier {
   /// there re-enables it if it was auto-disabled after native crashes.
   void setTranslationMode(TranslationMode mode, {bool userInitiated = false}) {
     _translationMode = mode;
+    _modeChosen = true;
     if (userInitiated && mode == TranslationMode.onnx) _reEnableOnnx();
     SharedPreferences.getInstance().then((p) => p.setString(_prefTranslationMode, mode.name));
     notifyListeners();
@@ -488,7 +501,8 @@ class TranslationProvider with ChangeNotifier {
         // what it could be used for. See ScreenCaptureConsent.
         if (await ScreenCaptureConsent.shouldExplain()) {
           final ctx = _context;
-          final proceed = ctx != null && ctx.mounted && await ScreenCaptureConsent.explain(ctx);
+          final proceed = ctx != null && ctx.mounted &&
+              await ScreenCaptureConsent.explain(ctx, cloud: _translationMode == TranslationMode.cloud);
           // Backing out here is not a denied system dialog, and conflating
           // the two would hide which of the two prompts people refuse.
           activation.captureConsentPrompt(proceed);
@@ -529,6 +543,7 @@ class TranslationProvider with ChangeNotifier {
         return StartOutcome.started;
       } catch (e) {
         print('Error starting translation: $e');
+        ReviewPromptService.suppressForRun();
         activation.failure('start', e);
         activation.firstTranslationFailed(stage: 'start', error: e);
         await stopTranslation();
@@ -1038,6 +1053,7 @@ class TranslationProvider with ChangeNotifier {
         }
       } catch (e, stackTrace) {
         print('Error processing captured screen: $e');
+        ReviewPromptService.suppressForRun();
         print('Stack trace: $stackTrace');
         ActivationTracker.instance.failure('capture_tick', e);
         ActivationTracker.instance.firstTranslationFailed(

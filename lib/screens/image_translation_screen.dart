@@ -12,6 +12,7 @@ import 'package:screen_translate/l10n/app_localizations.dart';
 import '../services/firebase_analytics_service.dart';
 import '../lite/lite_gate.dart';
 import '../lite/paywall_screen.dart';
+import '../services/review_prompt_service.dart';
 
 class ImageTranslationScreen extends StatefulWidget {
   final File? imageFile;
@@ -22,8 +23,11 @@ class ImageTranslationScreen extends StatefulWidget {
   /// first finishes.
   final TranslationAdmission? liteAdmission;
 
+  /// Called once the first translation of this image is on screen.
+  final VoidCallback? onTranslated;
+
   const ImageTranslationScreen(
-      {Key? key, this.imageFile, this.memoryImage, this.liteAdmission})
+      {Key? key, this.imageFile, this.memoryImage, this.liteAdmission, this.onTranslated})
       : super(key: key);
 
   @override
@@ -35,6 +39,7 @@ class _ImageTranslationScreenState extends State<ImageTranslationScreen> {
   List<OCRResult> _ocrResults = [];
   List<String> _translatedTexts = [];
   Object? _reportedImageError;
+  bool _successCounted = false;
 
   /// Manual nudge per overlay box (by result index), for when the
   /// auto-placed position covers something the user wants to see — the
@@ -143,6 +148,13 @@ class _ImageTranslationScreenState extends State<ImageTranslationScreen> {
         translationType: 'image_${translationProvider.translationMode.name}',
       );
 
+      // One success per image, however often it is refreshed.
+      if (results.isNotEmpty && !_successCounted) {
+        _successCounted = true;
+        await TranslationProvider.recordReviewSuccess();
+        widget.onTranslated?.call();
+      }
+
       // Lite: an image that produced text is one free translation; if it was
       // the last one, show the paywall now, over the result.
       final gate = LiteGate.instance;
@@ -155,6 +167,7 @@ class _ImageTranslationScreenState extends State<ImageTranslationScreen> {
       }
     } catch (e, stack) {
       debugPrint('[ImageTranslation] ERROR processing image: $e\n$stack');
+      ReviewPromptService.suppressForRun();
       setState(() {
         _isProcessing = false;
       });

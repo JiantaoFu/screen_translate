@@ -305,11 +305,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud gửi văn bản nhận dạng được đến máy chủ của chúng tôi (translate.wtao.top), máy chủ này chuyển văn bản cho Groq, một nhà cung cấp AI, để dịch. Máy chủ của chúng tôi không lưu trữ văn bản. Groq không lưu trữ, không dùng văn bản để huấn luyện (Zero Data Retention, không lưu giữ dữ liệu) và không nhận mã định danh tài khoản hay thiết bị nào. Nhanh và Nâng cao bằng AI chạy hoàn toàn trên thiết bị của bạn, và nếu Cloud không khả dụng, ứng dụng sẽ chuyển sang Nhanh.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Chất lượng tốt nhất cho manga và trò chơi, không cần thiết lập. Cần có internet. Văn bản nhận dạng được gửi đến máy chủ của chúng tôi, rồi đến Groq, một nhà cung cấp AI, để dịch. Văn bản không được lưu trữ hay dùng để huấn luyện.';
 
   @override
   String language_packs_header(String size) {
@@ -567,4 +567,71 @@ class AppLocalizationsVi extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Công cụ dịch không nhận diện được gói “$pack” đã tải xuống. Hãy tải lại hoặc gửi phản hồi.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Đọc mọi ứng dụng bằng ngôn ngữ của bạn';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Bản dịch hiện ngay trên trò chơi, truyện tranh và tin nhắn. Hãy thử với mẫu này.';
+
+  @override
+  String get onboarding_try_sample => 'Dịch mẫu này';
+
+  @override
+  String get onboarding_show_original => 'Hiện bản gốc';
+
+  @override
+  String get onboarding_sample_line1 => 'Khoan! Đừng mở cánh cửa đó!';
+
+  @override
+  String get onboarding_sample_line2 => 'Muộn rồi... nó đã mở rồi.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Mẫu có bản dịch chuẩn bị sẵn. Hoạt động ngoại tuyến, không cần quyền.';
+
+  @override
+  String get onboarding_continue => 'Tiếp tục';
+
+  @override
+  String get onboarding_skip => 'Bỏ qua lúc này';
+
+  @override
+  String get onboarding_overlay_title => 'Hiện bản dịch trên ứng dụng khác';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Bản dịch hiện trên ứng dụng bạn đang đọc, nên Android cần bạn cho phép. Tìm $app trong danh sách, bật lên rồi quay lại đây.';
+  }
+
+  @override
+  String get onboarding_granted => 'Đã cho phép';
+
+  @override
+  String get onboarding_not_granted => 'Chưa cho phép';
+
+  @override
+  String get onboarding_capture_body =>
+      'Để dịch, ứng dụng đọc văn bản trên màn hình. Android sẽ hỏi mỗi lần bạn bắt đầu, nên bây giờ không cần bật gì. Khi được hỏi, hãy chọn ứng dụng muốn đọc hoặc toàn bộ màn hình. Bạn có thể dừng bất cứ lúc nào.';
+
+  @override
+  String get onboarding_mode_title => 'Chọn cách dịch';
+
+  @override
+  String get onboarding_recommended => 'Đề xuất';
+
+  @override
+  String get onboarding_use_cloud => 'Đồng ý và dùng Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Dùng chế độ Nhanh';
+
+  @override
+  String get onboarding_reopen => 'Xem hướng dẫn thiết lập';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Để dịch nội dung bạn thấy, ứng dụng cần đọc màn hình. Android sẽ hỏi tiếp theo và cảnh báo về mọi thứ trên màn hình, nhưng ứng dụng này chỉ đọc văn bản. Ở chế độ Cloud, văn bản nhận dạng được gửi đến máy chủ của chúng tôi, máy chủ này chuyển văn bản cho Groq, một nhà cung cấp AI, để dịch. Văn bản không được lưu trữ hay dùng để huấn luyện. Bạn có thể dừng bất cứ lúc nào.';
 }

@@ -21,6 +21,10 @@ class AppFlavorConfig {
   static AppFlavor get current => _current;
   static bool get isLite => _current == AppFlavor.lite;
 
+  /// The app's name in the launcher and in Android's settings lists
+  /// (`appLabel` in android/app/build.gradle); not localized there.
+  static String get launcherName => isLite ? 'Screen Translator Lite' : 'Screen Translate';
+
   static AppFlavor parse(String? value) =>
       value?.trim().toLowerCase() == 'lite' ? AppFlavor.lite : AppFlavor.paid;
 

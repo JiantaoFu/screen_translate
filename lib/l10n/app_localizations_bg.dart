@@ -305,11 +305,11 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud изпраща разпознатия текст до нашия сървър (translate.wtao.top), който го предава за превод на Groq, доставчик на ИИ. Нашият сървър не съхранява текста. Groq не го съхранява и не го използва за обучение (Zero Data Retention – без съхранение на данни) и не получава идентификатори на акаунт или устройство. „Бързо“ и „Подобрено с ИИ“ работят изцяло на вашето устройство, а ако Cloud не е достъпен, приложението преминава към „Бързо“.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Най-добро качество за манга и игри, без настройка. Изисква интернет. Разпознатият текст се изпраща до нашия сървър, а след това за превод до Groq, доставчик на ИИ. Не се съхранява и не се използва за обучение.';
 
   @override
   String language_packs_header(String size) {
@@ -568,4 +568,71 @@ class AppLocalizationsBg extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Преводачът не разпозна изтегления пакет „$pack“. Изтеглете отново или изпратете отзив.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Четете всяко приложение на своя език';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Преводите се появяват направо върху игри, манга и чатове. Пробвайте с този пример.';
+
+  @override
+  String get onboarding_try_sample => 'Преведи примера';
+
+  @override
+  String get onboarding_show_original => 'Покажи оригинала';
+
+  @override
+  String get onboarding_sample_line1 => 'Чакай! Не отваряй тази врата!';
+
+  @override
+  String get onboarding_sample_line2 => 'Късно е... вече е отворена.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Пример с подготвен превод. Работи офлайн, без разрешения.';
+
+  @override
+  String get onboarding_continue => 'Продължи';
+
+  @override
+  String get onboarding_skip => 'Пропусни засега';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Показване на преводи върху други приложения';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Преводите се показват върху приложението, което четете, и Android се нуждае от вашето съгласие. Намерете $app в списъка, включете го и се върнете тук.';
+  }
+
+  @override
+  String get onboarding_granted => 'Разрешено';
+
+  @override
+  String get onboarding_not_granted => 'Още не е разрешено';
+
+  @override
+  String get onboarding_capture_body =>
+      'За да превежда, приложението чете текста на екрана. Android пита при всяко стартиране, така че сега няма какво да включвате. Тогава изберете приложението, което искате да четете, или целия екран. Можете да спрете по всяко време.';
+
+  @override
+  String get onboarding_mode_title => 'Изберете начин на превод';
+
+  @override
+  String get onboarding_recommended => 'Препоръчано';
+
+  @override
+  String get onboarding_use_cloud => 'Съгласен съм, използвай Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Използвай „Бързо“';
+
+  @override
+  String get onboarding_reopen => 'Покажи ръководството за настройка';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'За да преведе това, което виждате, приложението трябва да чете екрана. Android ще поиска разрешение и ще предупреди за всичко на екрана, но това приложение чете само текст. В режим Cloud разпознатият текст се изпраща до нашия сървър, който го предава за превод на Groq, доставчик на ИИ. Не се съхранява и не се използва за обучение. Можете да спрете по всяко време.';
 }

@@ -305,11 +305,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud pošlje prepoznano besedilo na naš strežnik (translate.wtao.top), ki ga posreduje v prevod podjetju Groq, ponudniku UI. Naš strežnik besedila ne shranjuje. Groq ga ne shranjuje in ne uporablja za učenje (Zero Data Retention, brez hrambe podatkov) ter ne prejme identifikatorjev računa ali naprave. Načina Hitro in Izboljšano z UI delujeta v celoti v vaši napravi, če Cloud ni na voljo, pa aplikacija preklopi na Hitro.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najboljša kakovost za mange in igre, brez nastavljanja. Potreben je internet. Prepoznano besedilo se pošlje na naš strežnik in nato v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje.';
 
   @override
   String language_packs_header(String size) {
@@ -569,4 +569,72 @@ class AppLocalizationsSl extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Prevajalnik ni prepoznal prenesenega paketa »$pack«. Prenesite ga znova ali pošljite povratne informacije.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Berite katero koli aplikacijo v svojem jeziku';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Prevodi se prikažejo neposredno nad igrami, mango in klepeti. Preizkusite na tem primeru.';
+
+  @override
+  String get onboarding_try_sample => 'Prevedi primer';
+
+  @override
+  String get onboarding_show_original => 'Pokaži izvirnik';
+
+  @override
+  String get onboarding_sample_line1 => 'Počakaj! Ne odpiraj teh vrat!';
+
+  @override
+  String get onboarding_sample_line2 => 'Prepozno... so že odprta.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Primer s pripravljenim prevodom. Deluje brez povezave in brez dovoljenj.';
+
+  @override
+  String get onboarding_continue => 'Nadaljuj';
+
+  @override
+  String get onboarding_skip => 'Za zdaj preskoči';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Prikaz prevodov nad drugimi aplikacijami';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Prevodi so prikazani nad aplikacijo, ki jo berete, zato Android potrebuje vaše dovoljenje. Na seznamu poiščite $app, vklopite in se vrnite sem.';
+  }
+
+  @override
+  String get onboarding_granted => 'Dovoljeno';
+
+  @override
+  String get onboarding_not_granted => 'Še ni dovoljeno';
+
+  @override
+  String get onboarding_capture_body =>
+      'Za prevajanje aplikacija bere besedilo na zaslonu. Android to vpraša ob vsakem začetku, zato zdaj ni treba ničesar vklopiti. Ko vpraša, izberite aplikacijo, ki jo želite brati, ali celoten zaslon. Kadar koli lahko ustavite.';
+
+  @override
+  String get onboarding_mode_title => 'Izberite način prevajanja';
+
+  @override
+  String get onboarding_recommended => 'Priporočeno';
+
+  @override
+  String get onboarding_use_cloud => 'Strinjam se, uporabi Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Uporabi način Hitro';
+
+  @override
+  String get onboarding_reopen => 'Pokaži vodnik za nastavitev';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje na naš strežnik, ki ga posreduje v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje. Kadar koli lahko ustavite.';
 }

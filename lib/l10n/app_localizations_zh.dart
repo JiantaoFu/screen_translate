@@ -297,11 +297,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      '云端模式会把识别出的文字发送到开发者服务器（translate.wtao.top）翻译，文字不会被保存。快速和 AI 增强完全在手机上运行；云端不可用时会自动降级到快速模式。';
+      '云端模式会把识别出的文字发送到我们的服务器（translate.wtao.top），再由服务器转交给 AI 服务商 Groq 进行翻译。我们的服务器不会保存文字；Groq 不会保存文字，也不会将其用于训练（零数据保留，Zero Data Retention），并且不会收到任何账号或设备标识信息。快速和 AI 增强完全在手机上运行；云端不可用时会自动降级到快速模式。';
 
   @override
   String get translation_mode_cloud_description =>
-      '使用开发者提供的云端翻译服务，漫画和游戏效果最佳，无需设置。需要联网；识别文字会发送到服务器且不会保存。';
+      '漫画和游戏效果最佳，无需设置。需要联网。识别出的文字会先发送到我们的服务器，再转交给 AI 服务商 Groq 翻译，不会被保存，也不会用于训练。';
 
   @override
   String language_packs_header(String size) {
@@ -551,4 +551,68 @@ class AppLocalizationsZh extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return '翻译引擎无法识别已下载的“$pack”语言包。请重试下载或发送反馈。';
   }
+
+  @override
+  String get onboarding_welcome_title => '用你的语言看懂任何应用';
+
+  @override
+  String get onboarding_welcome_body => '译文直接显示在游戏、漫画和聊天画面上。先用这个示例试试。';
+
+  @override
+  String get onboarding_try_sample => '翻译这个示例';
+
+  @override
+  String get onboarding_show_original => '显示原文';
+
+  @override
+  String get onboarding_sample_line1 => '等等！别开那扇门！';
+
+  @override
+  String get onboarding_sample_line2 => '太迟了……门已经开了。';
+
+  @override
+  String get onboarding_sample_note => '这是预先准备好译文的示例，可离线使用，无需任何权限。';
+
+  @override
+  String get onboarding_continue => '继续';
+
+  @override
+  String get onboarding_skip => '暂时跳过';
+
+  @override
+  String get onboarding_overlay_title => '在其他应用上显示译文';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return '译文会显示在你正在看的应用上方，这需要你在 Android 中允许。请在列表中找到 $app，打开开关，然后返回这里。';
+  }
+
+  @override
+  String get onboarding_granted => '已允许';
+
+  @override
+  String get onboarding_not_granted => '尚未允许';
+
+  @override
+  String get onboarding_capture_body =>
+      '翻译时，应用会读取屏幕上的文字。Android 会在你每次开始翻译时询问，所以现在无需开启任何设置。询问时，请选择要阅读的应用或整个屏幕。你随时可以停止。';
+
+  @override
+  String get onboarding_mode_title => '选择翻译方式';
+
+  @override
+  String get onboarding_recommended => '推荐';
+
+  @override
+  String get onboarding_use_cloud => '同意并使用云端';
+
+  @override
+  String get onboarding_use_quick => '使用快速模式';
+
+  @override
+  String get onboarding_reopen => '查看设置引导';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      '要翻译你看到的内容，应用需要读取你的屏幕。接下来 Android 会请求授权，并对屏幕上的所有内容发出警告——但本应用只读取文字。在云端模式下，识别出的文字会发送到我们的服务器，再转交给 AI 服务商 Groq 进行翻译，不会被保存，也不会用于训练。你随时可以停止。';
 }

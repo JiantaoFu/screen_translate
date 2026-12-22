@@ -305,11 +305,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud trimite textul recunoscut la serverul nostru (translate.wtao.top), care îl transmite pentru traducere către Groq, un furnizor de AI. Serverul nostru nu stochează textul. Groq nu îl stochează și nu îl folosește pentru antrenare (Zero Data Retention, fără păstrarea datelor) și nu primește identificatori de cont sau de dispozitiv. Rapid și Îmbunătățit cu AI rulează integral pe dispozitivul tău, iar dacă Cloud nu este disponibil, aplicația trece la Rapid.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Cea mai bună calitate pentru manga și jocuri, fără configurare. Necesită internet. Textul recunoscut este trimis la serverul nostru, apoi pentru traducere la Groq, un furnizor de AI. Nu este stocat și nu este folosit pentru antrenare.';
 
   @override
   String language_packs_header(String size) {
@@ -569,4 +569,71 @@ class AppLocalizationsRo extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Motorul de traducere nu a recunoscut pachetul descărcat „$pack”. Descarcă-l din nou sau trimite feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Citește orice aplicație în limba ta';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Traducerile apar direct peste jocuri, manga și conversații. Încearcă pe acest exemplu.';
+
+  @override
+  String get onboarding_try_sample => 'Tradu exemplul';
+
+  @override
+  String get onboarding_show_original => 'Arată originalul';
+
+  @override
+  String get onboarding_sample_line1 => 'Stai! Nu deschide ușa aceea!';
+
+  @override
+  String get onboarding_sample_line2 => 'Prea târziu... e deja deschisă.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Un exemplu cu traducere pregătită. Funcționează offline, fără permisiuni.';
+
+  @override
+  String get onboarding_continue => 'Continuă';
+
+  @override
+  String get onboarding_skip => 'Omite deocamdată';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Afișează traducerile peste alte aplicații';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Traducerile sunt afișate peste aplicația pe care o citești, iar Android are nevoie de acordul tău. Găsește $app în listă, activeaz-o, apoi revino aici.';
+  }
+
+  @override
+  String get onboarding_granted => 'Permis';
+
+  @override
+  String get onboarding_not_granted => 'Nepermis încă';
+
+  @override
+  String get onboarding_capture_body =>
+      'Pentru a traduce, aplicația citește textul de pe ecran. Android întreabă de fiecare dată când începi, așa că acum nu ai nimic de activat. Când întreabă, alege aplicația pe care vrei să o citești sau tot ecranul. Poți opri oricând.';
+
+  @override
+  String get onboarding_mode_title => 'Alege cum traduci';
+
+  @override
+  String get onboarding_recommended => 'Recomandat';
+
+  @override
+  String get onboarding_use_cloud => 'Accept și folosesc Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Folosește Rapid';
+
+  @override
+  String get onboarding_reopen => 'Arată ghidul de configurare';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Pentru a traduce ce vezi, aplicația trebuie să citească ecranul. Android va cere permisiunea și va avertiza despre tot ce este pe ecran, dar această aplicație citește doar text. În modul Cloud, textul recunoscut este trimis la serverul nostru, care îl transmite pentru traducere către Groq, un furnizor de AI. Nu este stocat și nu este folosit pentru antrenare. Poți opri oricând.';
 }

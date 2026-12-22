@@ -569,4 +569,72 @@ class AppLocalizationsSl extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Prevajalnik ni prepoznal prenesenega paketa »$pack«. Prenesite ga znova ali pošljite povratne informacije.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Berite katero koli aplikacijo v svojem jeziku';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Prevodi se prikažejo neposredno nad igrami, mango in klepeti. Preizkusite na tem primeru.';
+
+  @override
+  String get onboarding_try_sample => 'Prevedi primer';
+
+  @override
+  String get onboarding_show_original => 'Pokaži izvirnik';
+
+  @override
+  String get onboarding_sample_line1 => 'Počakaj! Ne odpiraj teh vrat!';
+
+  @override
+  String get onboarding_sample_line2 => 'Prepozno... so že odprta.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Primer s pripravljenim prevodom. Deluje brez povezave in brez dovoljenj.';
+
+  @override
+  String get onboarding_continue => 'Nadaljuj';
+
+  @override
+  String get onboarding_skip => 'Za zdaj preskoči';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Prikaz prevodov nad drugimi aplikacijami';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Prevodi so prikazani nad aplikacijo, ki jo berete, zato Android potrebuje vaše dovoljenje. Na seznamu poiščite $app, vklopite in se vrnite sem.';
+  }
+
+  @override
+  String get onboarding_granted => 'Dovoljeno';
+
+  @override
+  String get onboarding_not_granted => 'Še ni dovoljeno';
+
+  @override
+  String get onboarding_capture_body =>
+      'Za prevajanje aplikacija bere besedilo na zaslonu. Android to vpraša ob vsakem začetku, zato zdaj ni treba ničesar vklopiti. Ko vpraša, izberite aplikacijo, ki jo želite brati, ali celoten zaslon. Kadar koli lahko ustavite.';
+
+  @override
+  String get onboarding_mode_title => 'Izberite način prevajanja';
+
+  @override
+  String get onboarding_recommended => 'Priporočeno';
+
+  @override
+  String get onboarding_use_cloud => 'Strinjam se, uporabi Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Uporabi način Hitro';
+
+  @override
+  String get onboarding_reopen => 'Pokaži vodnik za nastavitev';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje v prevod na strežnik razvijalca in se ne shrani. Kadar koli lahko ustavite.';
 }

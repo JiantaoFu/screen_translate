@@ -11,11 +11,10 @@ enum ResumePrompt { none, paywall, accessibilityExplainer, review }
 ///    has been used and would be stale by the next resume;
 /// 2. the accessibility explainer, shown at most once per install;
 /// 3. the review prompt, which gets every later resume and is rate-limited
-///    on its own (3 sessions, once per 90 days).
+///    on its own (see ReviewPromptService).
 ///
-/// Without this order the review prompt would take every resume — it is
-/// eligible on almost all of them — and the explainer, which has exactly one
-/// chance per install, would never be reached.
+/// Without this order the review prompt could take the resume the explainer,
+/// which has exactly one chance per install, was waiting for.
 ///
 /// Each step both decides and acts: the callbacks show their own prompt and
 /// report whether they did. [reviewIsDue] is the exception, because the

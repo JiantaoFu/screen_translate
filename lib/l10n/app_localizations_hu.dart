@@ -570,4 +570,72 @@ class AppLocalizationsHu extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'A fordítómotor nem ismerte fel a letöltött „$pack” csomagot. Töltsd le újra, vagy küldj visszajelzést.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Olvass bármilyen appot a saját nyelveden';
+
+  @override
+  String get onboarding_welcome_body =>
+      'A fordítások közvetlenül a játékok, mangák és csevegések fölött jelennek meg. Próbáld ki ezen a mintán.';
+
+  @override
+  String get onboarding_try_sample => 'Minta lefordítása';
+
+  @override
+  String get onboarding_show_original => 'Eredeti megjelenítése';
+
+  @override
+  String get onboarding_sample_line1 => 'Várj! Ne nyisd ki azt az ajtót!';
+
+  @override
+  String get onboarding_sample_line2 => 'Késő... már nyitva van.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Minta előkészített fordítással. Offline is működik, engedély nélkül.';
+
+  @override
+  String get onboarding_continue => 'Tovább';
+
+  @override
+  String get onboarding_skip => 'Kihagyás most';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Fordítások megjelenítése más appok fölött';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'A fordítások az éppen olvasott app fölött jelennek meg, ehhez az Androidnak az engedélyedre van szüksége. Keresd meg a listában: $app, kapcsold be, majd térj vissza ide.';
+  }
+
+  @override
+  String get onboarding_granted => 'Engedélyezve';
+
+  @override
+  String get onboarding_not_granted => 'Még nincs engedélyezve';
+
+  @override
+  String get onboarding_capture_body =>
+      'A fordításhoz az app elolvassa a képernyőn lévő szöveget. Az Android minden indításkor rákérdez, így most nincs mit bekapcsolni. Amikor kérdezi, válaszd ki az olvasni kívánt appot vagy a teljes képernyőt. Bármikor leállíthatod.';
+
+  @override
+  String get onboarding_mode_title => 'Válassz fordítási módot';
+
+  @override
+  String get onboarding_recommended => 'Ajánlott';
+
+  @override
+  String get onboarding_use_cloud => 'Elfogadom, a Cloudot használom';
+
+  @override
+  String get onboarding_use_quick => 'Gyors mód használata';
+
+  @override
+  String get onboarding_reopen => 'Beállítási útmutató megjelenítése';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Ahhoz, hogy lefordítsa, amit látsz, az appnak olvasnia kell a képernyődet. Az Android most engedélyt kér, és figyelmeztet mindenre, ami a képernyőn van, de ez az app csak szöveget olvas. Cloud módban a felismert szöveget fordításra elküldi a fejlesztő szerverére, ahol nem tároljuk. Bármikor leállíthatod.';
 }

@@ -68,6 +68,14 @@ void main() {
     expect(result, isTrue);
   });
 
+  testWidgets('in Cloud mode it says the text is uploaded', (tester) async {
+    await tester.pumpWidget(host((c) => ScreenCaptureConsent.explain(c, cloud: true)));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('sent to the developer'), findsOneWidget);
+    expect(find.textContaining('Nothing is uploaded'), findsNothing);
+  });
+
   testWidgets('offerRetry() returns what the user chose', (tester) async {
     bool? result;
     await tester.pumpWidget(host((c) async => result = await ScreenCaptureConsent.offerRetry(c)));

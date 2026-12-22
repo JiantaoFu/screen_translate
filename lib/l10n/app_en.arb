@@ -287,5 +287,26 @@
   "@screen_capture_permission_required_content": {
     "description": "Why the app needs screen capture, answering the system prompt's warning"
   },
-  "download_model_not_recognized": "The downloaded \"{pack}\" pack could not be recognized by the translation engine. Retry the download or send feedback."
+  "download_model_not_recognized": "The downloaded \"{pack}\" pack could not be recognized by the translation engine. Retry the download or send feedback.",
+  "onboarding_welcome_title": "Read any app in your language",
+  "onboarding_welcome_body": "Translations appear right on top of games, manga and chats. Try it on this sample.",
+  "onboarding_try_sample": "Translate this sample",
+  "onboarding_show_original": "Show original",
+  "onboarding_sample_line1": "Wait! Don't open that door!",
+  "onboarding_sample_line2": "Too late... it's already open.",
+  "onboarding_sample_note": "A sample with a prepared translation. Works offline, no permission needed.",
+  "onboarding_continue": "Continue",
+  "onboarding_skip": "Skip for now",
+  "onboarding_overlay_title": "Show translations over other apps",
+  "onboarding_overlay_body": "Translations are drawn on top of the app you are reading, and Android needs your OK for that. Find {app} in the list, turn it on, then come back here.",
+  "@onboarding_overlay_body": {"placeholders": {"app": {"type": "String"}}},
+  "onboarding_granted": "Allowed",
+  "onboarding_not_granted": "Not allowed yet",
+  "onboarding_capture_body": "To translate, the app reads the text on your screen. Android asks for this each time you start, so there is nothing to turn on now. When it asks, choose the app you want to read or the entire screen. You can stop any time.",
+  "onboarding_mode_title": "Choose how to translate",
+  "onboarding_recommended": "Recommended",
+  "onboarding_use_cloud": "Agree and use Cloud",
+  "onboarding_use_quick": "Use Quick",
+  "onboarding_reopen": "Show the setup guide",
+  "screen_capture_permission_required_content_cloud": "To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to the developer’s server for translation and is not stored. You can stop any time."
 }

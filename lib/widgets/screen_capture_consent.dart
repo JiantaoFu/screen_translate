@@ -15,7 +15,8 @@ import '../l10n/app_localizations.dart';
 /// Start, the only difference being whether anything had explained why.
 ///
 /// So this says why, and answers the system wording head on: only text, on
-/// device, nothing uploaded or kept, stop whenever.
+/// device, nothing uploaded or kept, stop whenever. In Cloud mode the text
+/// does leave the device, so it says that instead.
 ///
 /// Shown until a capture consent has actually been granted once. After that
 /// the user knows what the system dialog is for, and a second explanation is
@@ -45,13 +46,15 @@ class ScreenCaptureConsent {
   }
 
   /// The lead-in. True if the user wants to go on to the system dialog.
-  static Future<bool> explain(BuildContext context) async {
+  static Future<bool> explain(BuildContext context, {bool cloud = false}) async {
     final l = AppLocalizations.of(context)!;
     final proceed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l.screen_capture_permission_required),
-        content: Text(l.screen_capture_permission_required_content),
+        content: Text(cloud
+            ? l.screen_capture_permission_required_content_cloud
+            : l.screen_capture_permission_required_content),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),

@@ -567,4 +567,70 @@ class AppLocalizationsHi extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'अनुवाद इंजन डाउनलोड किए गए “$pack” पैक को पहचान नहीं सका। फिर से डाउनलोड करें या फ़ीडबैक भेजें।';
   }
+
+  @override
+  String get onboarding_welcome_title => 'कोई भी ऐप अपनी भाषा में पढ़ें';
+
+  @override
+  String get onboarding_welcome_body =>
+      'अनुवाद सीधे गेम, मंगा और चैट के ऊपर दिखते हैं। इस नमूने पर आज़माएँ।';
+
+  @override
+  String get onboarding_try_sample => 'इस नमूने का अनुवाद करें';
+
+  @override
+  String get onboarding_show_original => 'मूल दिखाएँ';
+
+  @override
+  String get onboarding_sample_line1 => 'रुको! वह दरवाज़ा मत खोलो!';
+
+  @override
+  String get onboarding_sample_line2 => 'बहुत देर हो गई... वह पहले से खुला है।';
+
+  @override
+  String get onboarding_sample_note =>
+      'पहले से तैयार अनुवाद वाला नमूना। ऑफ़लाइन चलता है, अनुमति की ज़रूरत नहीं।';
+
+  @override
+  String get onboarding_continue => 'जारी रखें';
+
+  @override
+  String get onboarding_skip => 'अभी छोड़ें';
+
+  @override
+  String get onboarding_overlay_title => 'अन्य ऐप के ऊपर अनुवाद दिखाएँ';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'अनुवाद उस ऐप के ऊपर दिखते हैं जिसे आप पढ़ रहे हैं, और इसके लिए Android को आपकी अनुमति चाहिए। सूची में $app ढूँढें, चालू करें और यहाँ लौटें।';
+  }
+
+  @override
+  String get onboarding_granted => 'अनुमति मिली';
+
+  @override
+  String get onboarding_not_granted => 'अभी अनुमति नहीं मिली';
+
+  @override
+  String get onboarding_capture_body =>
+      'अनुवाद के लिए ऐप आपकी स्क्रीन का टेक्स्ट पढ़ता है। Android हर बार शुरू करने पर पूछता है, इसलिए अभी कुछ चालू नहीं करना है। पूछे जाने पर वह ऐप चुनें जिसे पढ़ना है या पूरी स्क्रीन। आप कभी भी रोक सकते हैं।';
+
+  @override
+  String get onboarding_mode_title => 'अनुवाद का तरीका चुनें';
+
+  @override
+  String get onboarding_recommended => 'सुझाया गया';
+
+  @override
+  String get onboarding_use_cloud => 'सहमत हों और Cloud इस्तेमाल करें';
+
+  @override
+  String get onboarding_use_quick => 'त्वरित इस्तेमाल करें';
+
+  @override
+  String get onboarding_reopen => 'सेटअप गाइड दिखाएँ';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'जो आप देखते हैं उसका अनुवाद करने के लिए ऐप को आपकी स्क्रीन पढ़नी होती है। आगे Android अनुमति माँगेगा और स्क्रीन की हर चीज़ के बारे में चेतावनी देगा, लेकिन यह ऐप केवल टेक्स्ट पढ़ता है। Cloud मोड में पहचाना गया टेक्स्ट अनुवाद के लिए डेवलपर के सर्वर पर भेजा जाता है और सहेजा नहीं जाता। आप कभी भी रोक सकते हैं।';
 }

@@ -566,4 +566,70 @@ class AppLocalizationsDa extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Oversættelsesmotoren genkendte ikke den hentede pakke “$pack”. Hent den igen, eller send feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Læs enhver app på dit sprog';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Oversættelser vises direkte oven på spil, manga og chats. Prøv med dette eksempel.';
+
+  @override
+  String get onboarding_try_sample => 'Oversæt eksemplet';
+
+  @override
+  String get onboarding_show_original => 'Vis original';
+
+  @override
+  String get onboarding_sample_line1 => 'Vent! Åbn ikke den dør!';
+
+  @override
+  String get onboarding_sample_line2 => 'For sent... den er allerede åben.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Et eksempel med en forberedt oversættelse. Virker offline og uden tilladelser.';
+
+  @override
+  String get onboarding_continue => 'Fortsæt';
+
+  @override
+  String get onboarding_skip => 'Spring over for nu';
+
+  @override
+  String get onboarding_overlay_title => 'Vis oversættelser oven på andre apps';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Oversættelser vises oven på den app, du læser, og det kræver din tilladelse i Android. Find $app på listen, slå den til, og kom tilbage hertil.';
+  }
+
+  @override
+  String get onboarding_granted => 'Tilladt';
+
+  @override
+  String get onboarding_not_granted => 'Ikke tilladt endnu';
+
+  @override
+  String get onboarding_capture_body =>
+      'For at oversætte læser appen teksten på din skærm. Android spørger, hver gang du starter, så der er intet at slå til nu. Når den spørger, skal du vælge den app, du vil læse, eller hele skærmen. Du kan stoppe når som helst.';
+
+  @override
+  String get onboarding_mode_title => 'Vælg oversættelsesmetode';
+
+  @override
+  String get onboarding_recommended => 'Anbefalet';
+
+  @override
+  String get onboarding_use_cloud => 'Acceptér og brug Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Brug Hurtig';
+
+  @override
+  String get onboarding_reopen => 'Vis opsætningsguiden';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'For at oversætte det, du ser, skal appen læse din skærm. Android spørger om lidt og advarer om alt på skærmen, men denne app læser kun tekst. I Cloud-tilstand sendes den genkendte tekst til udviklerens server for at blive oversat, og den gemmes ikke. Du kan stoppe når som helst.';
 }

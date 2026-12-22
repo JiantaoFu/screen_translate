@@ -562,4 +562,70 @@ class AppLocalizationsTh extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'ระบบแปลภาษาไม่รู้จักแพ็ก “$pack” ที่ดาวน์โหลด โปรดดาวน์โหลดใหม่หรือส่งความคิดเห็น';
   }
+
+  @override
+  String get onboarding_welcome_title => 'อ่านทุกแอปในภาษาของคุณ';
+
+  @override
+  String get onboarding_welcome_body =>
+      'คำแปลจะแสดงทับบนเกม มังงะ และแชตโดยตรง ลองกับตัวอย่างนี้ได้เลย';
+
+  @override
+  String get onboarding_try_sample => 'แปลตัวอย่างนี้';
+
+  @override
+  String get onboarding_show_original => 'แสดงต้นฉบับ';
+
+  @override
+  String get onboarding_sample_line1 => 'เดี๋ยว! อย่าเปิดประตูนั้น!';
+
+  @override
+  String get onboarding_sample_line2 => 'สายไปแล้ว... มันเปิดอยู่แล้ว';
+
+  @override
+  String get onboarding_sample_note =>
+      'ตัวอย่างที่เตรียมคำแปลไว้แล้ว ใช้งานออฟไลน์ได้ ไม่ต้องขอสิทธิ์';
+
+  @override
+  String get onboarding_continue => 'ดำเนินการต่อ';
+
+  @override
+  String get onboarding_skip => 'ข้ามไปก่อน';
+
+  @override
+  String get onboarding_overlay_title => 'แสดงคำแปลทับแอปอื่น';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'คำแปลจะแสดงทับแอปที่คุณกำลังอ่าน ซึ่ง Android ต้องได้รับอนุญาตจากคุณ ค้นหา $app ในรายการ เปิดใช้งาน แล้วกลับมาที่นี่';
+  }
+
+  @override
+  String get onboarding_granted => 'อนุญาตแล้ว';
+
+  @override
+  String get onboarding_not_granted => 'ยังไม่ได้อนุญาต';
+
+  @override
+  String get onboarding_capture_body =>
+      'ในการแปล แอปจะอ่านข้อความบนหน้าจอ Android จะถามทุกครั้งที่คุณเริ่ม จึงไม่ต้องเปิดอะไรในตอนนี้ เมื่อมีการถาม ให้เลือกแอปที่ต้องการอ่านหรือทั้งหน้าจอ คุณหยุดได้ทุกเมื่อ';
+
+  @override
+  String get onboarding_mode_title => 'เลือกวิธีแปล';
+
+  @override
+  String get onboarding_recommended => 'แนะนำ';
+
+  @override
+  String get onboarding_use_cloud => 'ยอมรับและใช้ Cloud';
+
+  @override
+  String get onboarding_use_quick => 'ใช้โหมดด่วน';
+
+  @override
+  String get onboarding_reopen => 'ดูคู่มือการตั้งค่า';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'ในการแปลสิ่งที่คุณเห็น แอปต้องอ่านหน้าจอของคุณ ขั้นตอนถัดไป Android จะขออนุญาตและเตือนเกี่ยวกับทุกสิ่งบนหน้าจอ แต่แอปนี้อ่านเฉพาะข้อความเท่านั้น ในโหมด Cloud ข้อความที่รู้จำได้จะถูกส่งไปยังเซิร์ฟเวอร์ของผู้พัฒนาเพื่อแปลและจะไม่ถูกจัดเก็บ คุณหยุดได้ทุกเมื่อ';
 }

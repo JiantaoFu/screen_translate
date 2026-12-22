@@ -29,6 +29,7 @@ import '../lite/lite_gate.dart';
 import '../lite/paywall_screen.dart';
 import '../lite/lite_home_pro_row.dart';
 import '../app_flavor.dart';
+import 'onboarding_screen.dart';
 import '../widgets/screen_capture_consent.dart';
 
 class ModelStatusDropdown extends StatefulWidget {
@@ -392,8 +393,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Future<void> _promptOnResume(TranslationProvider provider) =>
       chooseResumePrompt(
         showPaywallIfPending: _maybeShowPendingPaywall,
-        explainAccessibility: () async =>
-            Platform.isAndroid && await AccessibilityFunnelReporter.instance.maybeExplain(),
+        explainAccessibility: () async {
+          final shown =
+              Platform.isAndroid && await AccessibilityFunnelReporter.instance.maybeExplain();
+          // Coming back from it is a resume too; don't ask for a review then.
+          if (shown) ReviewPromptService.suppressForRun();
+          return shown;
+        },
         // The explainer is a native activity, so the screen can be gone by
         // the time we are back here.
         reviewIsDue: () =>
@@ -413,7 +419,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     // chip, never via our Stop button; ask on return to the app too.
     // Never on the resume that ends a permission/consent screen: skipped
     // while Start is in progress and for a few seconds after it.
-    if (state == AppLifecycleState.resumed && mounted) {
+    // Nor over the setup guide, which sends the user to Settings and back.
+    if (state == AppLifecycleState.resumed && mounted && !OnboardingScreen.isOpen) {
       final provider = context.read<TranslationProvider>();
       _promptOnResume(provider);
     }
@@ -458,15 +465,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!lite.allowed || !mounted) return;
     // Provide translation provider so ImageTranslationScreen can use it
     final provider = Provider.of<TranslationProvider>(context, listen: false);
-    Navigator.push(
+    var translated = false;
+    await Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => ChangeNotifierProvider.value(
           value: provider,
-          child: ImageTranslationScreen(imageFile: file, liteAdmission: lite.admission),
+          child: ImageTranslationScreen(
+            imageFile: file,
+            liteAdmission: lite.admission,
+            onTranslated: () => translated = true,
+          ),
         ),
       ),
     );
+    // Back from a translated image: like Stop after a session that worked.
+    if (translated && mounted) await _trackTranslationAndPromptReview(context);
   }
 
   @override
@@ -537,8 +551,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 
-  /// Successes are counted by TranslationProvider (once per live session
-  /// that drew a translation); this only asks, while we are in front.
+  /// Successes are counted where they happen (once per live session that
+  /// drew a translation, once per translated image); this only asks, while
+  /// we are in front.
   Future<void> _trackTranslationAndPromptReview(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
     final review = ReviewPromptService(prefs);

@@ -15,89 +15,107 @@ void main() {
     service = ReviewPromptService(prefs, now: () => now);
   });
 
-  test('threshold is 3 successful sessions', () {
-    expect(ReviewPromptService.successThreshold, 3);
+  /// [n] successes, the first on an earlier day unless [days] is 1.
+  Future<void> succeed(int n, {int days = 2}) async {
+    for (var i = 0; i < n; i++) {
+      await service.recordSuccessfulTranslation();
+      if (i < days - 1) now = now.add(const Duration(days: 1));
+    }
+  }
+
+  void nextAppRun() => ReviewPromptService.resetSessionForTest();
+
+  test('5 successes on 2 days, every 90 days, 3 times at most', () {
+    expect(ReviewPromptService.successThreshold, 5);
+    expect(ReviewPromptService.successDaysThreshold, 2);
+    expect(ReviewPromptService.cooldown, const Duration(days: 90));
+    expect(ReviewPromptService.maxPrompts, 3);
   });
 
-  test('does not prompt before the 3rd success', () async {
-    await service.recordSuccessfulTranslation();
-    await service.recordSuccessfulTranslation();
+  test('first launch: nothing recorded, never prompts', () {
     expect(service.shouldPrompt(), isFalse);
   });
 
-  test('prompts on the 3rd success', () async {
-    for (var i = 0; i < 3; i++) {
-      await service.recordSuccessfulTranslation();
-    }
+  test('prompts on the 5th success, not the 4th', () async {
+    await succeed(4);
+    expect(service.shouldPrompt(), isFalse);
+    await service.recordSuccessfulTranslation();
     expect(service.shouldPrompt(), isTrue);
   });
 
-  test('success count persists across service instances (app restarts)', () async {
+  test('any number of successes on the first day is not enough', () async {
+    await succeed(20, days: 1);
+    expect(service.successDays, 1);
+    expect(service.shouldPrompt(), isFalse);
+    now = now.add(const Duration(days: 1));
     await service.recordSuccessfulTranslation();
-    await service.recordSuccessfulTranslation();
+    expect(service.successDays, 2);
+    expect(service.shouldPrompt(), isTrue);
+  });
+
+  test('counts persist, but each app run needs a success of its own', () async {
+    await succeed(5);
+    nextAppRun();
     final again = ReviewPromptService(prefs, now: () => now);
+    expect(again.successCount, 5);
+    expect(again.shouldPrompt(), isFalse, reason: 'cold start, nothing just worked');
     await again.recordSuccessfulTranslation();
-    expect(again.successCount, 3);
     expect(again.shouldPrompt(), isTrue);
   });
 
   test('legacy permanent error flag from <= 1.2.5 no longer blocks', () async {
     await prefs.setBool(ReviewPromptService.errorFlagKey, true);
-    for (var i = 0; i < 3; i++) {
-      await service.recordSuccessfulTranslation();
-    }
+    await succeed(5);
     expect(service.shouldPrompt(), isTrue);
   });
 
-  test('an error only blocks for the current app run', () async {
-    for (var i = 0; i < 3; i++) {
-      await service.recordSuccessfulTranslation();
-    }
+  test('an error blocks for the rest of the app run only', () async {
+    await succeed(5);
     await service.recordError();
+    await service.recordSuccessfulTranslation();
     expect(service.shouldPrompt(), isFalse);
-    ReviewPromptService.resetSessionForTest(); // next app run
-    expect(ReviewPromptService(prefs, now: () => now).shouldPrompt(), isTrue);
+    nextAppRun();
+    await service.recordSuccessfulTranslation();
+    expect(service.shouldPrompt(), isTrue);
   });
 
-  test('does not prompt after an error in this run', () async {
-    for (var i = 0; i < ReviewPromptService.successThreshold; i++) {
-      await service.recordSuccessfulTranslation();
-    }
-    await service.recordError();
+  test('paywall, setup guide or explainer in this run blocks', () async {
+    await succeed(5);
+    ReviewPromptService.suppressForRun();
     expect(service.shouldPrompt(), isFalse);
   });
 
   test('at most once per 90 days', () async {
-    for (var i = 0; i < ReviewPromptService.successThreshold; i++) {
-      await service.recordSuccessfulTranslation();
-    }
-    expect(service.shouldPrompt(), isTrue);
+    await succeed(5);
     await service.markPromptShown();
     expect(service.shouldPrompt(), isFalse);
-
     now = now.add(const Duration(days: 89));
     expect(service.shouldPrompt(), isFalse);
-
-    now = now.add(const Duration(days: 2));
+    now = now.add(const Duration(days: 1));
     expect(service.shouldPrompt(), isTrue);
   });
 
-  test('error recorded later also blocks a cooldown-eligible prompt', () async {
-    for (var i = 0; i < ReviewPromptService.successThreshold; i++) {
-      await service.recordSuccessfulTranslation();
+  test('3 prompts in a lifetime, whatever the cooldown', () async {
+    await succeed(5);
+    for (var i = 0; i < 3; i++) {
+      expect(service.shouldPrompt(), isTrue, reason: 'prompt ${i + 1}');
+      await service.markPromptShown();
+      now = now.add(const Duration(days: 91));
     }
-    await service.markPromptShown();
-    now = now.add(const Duration(days: 91));
-    await service.recordError();
+    expect(service.promptCount, 3);
     expect(service.shouldPrompt(), isFalse);
+  });
+
+  test('a prompt by an older version counts as one', () async {
+    await prefs.setInt(ReviewPromptService.lastPromptAtKey,
+        now.subtract(const Duration(days: 200)).millisecondsSinceEpoch);
+    expect(service.promptCount, 1);
+    await service.markPromptShown();
+    expect(service.promptCount, 2);
   });
 
   group('maybeRequestReview', () {
-    Future<void> reachThreshold() async {
-      for (var i = 0; i < ReviewPromptService.successThreshold; i++) {
-        await service.recordSuccessfulTranslation();
-      }
-    }
+    Future<void> reachThreshold() => succeed(5);
 
     test('review API unavailable: no request, silent, not marked as shown', () async {
       await reachThreshold();
@@ -157,6 +175,9 @@ void main() {
       );
       expect(outcome, ReviewPromptOutcome.failed);
       expect(service.lastPromptAt, isNull);
+      expect(service.promptCount, 0);
+      // Not tried again on every resume of the same run.
+      expect(service.shouldPrompt(), isFalse);
     });
 
     test('not due: availability is not even checked', () async {

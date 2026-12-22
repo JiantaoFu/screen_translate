@@ -573,4 +573,73 @@ class AppLocalizationsEl extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Η μηχανή μετάφρασης δεν αναγνώρισε το πακέτο «$pack» που κατεβάσατε. Κατεβάστε το ξανά ή στείλτε σχόλια.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Διαβάστε κάθε εφαρμογή στη γλώσσα σας';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Οι μεταφράσεις εμφανίζονται πάνω από παιχνίδια, manga και συνομιλίες. Δοκιμάστε το με αυτό το δείγμα.';
+
+  @override
+  String get onboarding_try_sample => 'Μετάφραση δείγματος';
+
+  @override
+  String get onboarding_show_original => 'Εμφάνιση πρωτοτύπου';
+
+  @override
+  String get onboarding_sample_line1 =>
+      'Περίμενε! Μην ανοίξεις αυτή την πόρτα!';
+
+  @override
+  String get onboarding_sample_line2 => 'Πολύ αργά... είναι ήδη ανοιχτή.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Δείγμα με έτοιμη μετάφραση. Λειτουργεί εκτός σύνδεσης, χωρίς άδειες.';
+
+  @override
+  String get onboarding_continue => 'Συνέχεια';
+
+  @override
+  String get onboarding_skip => 'Παράλειψη προς το παρόν';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Εμφάνιση μεταφράσεων πάνω από άλλες εφαρμογές';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Οι μεταφράσεις εμφανίζονται πάνω από την εφαρμογή που διαβάζετε και το Android χρειάζεται την άδειά σας. Βρείτε το $app στη λίστα, ενεργοποιήστε το και επιστρέψτε εδώ.';
+  }
+
+  @override
+  String get onboarding_granted => 'Επιτρέπεται';
+
+  @override
+  String get onboarding_not_granted => 'Δεν επιτρέπεται ακόμη';
+
+  @override
+  String get onboarding_capture_body =>
+      'Για τη μετάφραση, η εφαρμογή διαβάζει το κείμενο στην οθόνη. Το Android ρωτά κάθε φορά που ξεκινάτε, οπότε δεν χρειάζεται να ενεργοποιήσετε κάτι τώρα. Όταν ρωτήσει, επιλέξτε την εφαρμογή που θέλετε να διαβάσετε ή ολόκληρη την οθόνη. Μπορείτε να σταματήσετε ανά πάσα στιγμή.';
+
+  @override
+  String get onboarding_mode_title => 'Επιλέξτε τρόπο μετάφρασης';
+
+  @override
+  String get onboarding_recommended => 'Προτείνεται';
+
+  @override
+  String get onboarding_use_cloud => 'Αποδοχή και χρήση Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Χρήση: Γρήγορο';
+
+  @override
+  String get onboarding_reopen => 'Εμφάνιση οδηγού ρύθμισης';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Για να μεταφράσει αυτό που βλέπετε, η εφαρμογή πρέπει να διαβάσει την οθόνη σας. Το Android θα ζητήσει άδεια και θα προειδοποιήσει για όλα όσα υπάρχουν στην οθόνη, αλλά αυτή η εφαρμογή διαβάζει μόνο κείμενο. Στη λειτουργία Cloud, το αναγνωρισμένο κείμενο αποστέλλεται στον διακομιστή του προγραμματιστή για μετάφραση και δεν αποθηκεύεται. Μπορείτε να σταματήσετε ανά πάσα στιγμή.';
 }

@@ -565,4 +565,70 @@ class AppLocalizationsEt extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Tõlkemootor ei tundnud allalaaditud paketti „$pack“ ära. Laadi see uuesti alla või saada tagasisidet.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Loe iga rakendust oma keeles';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Tõlked ilmuvad otse mängude, manga ja vestluste peale. Proovi selle näitega.';
+
+  @override
+  String get onboarding_try_sample => 'Tõlgi näide';
+
+  @override
+  String get onboarding_show_original => 'Kuva originaal';
+
+  @override
+  String get onboarding_sample_line1 => 'Oota! Ära ava seda ust!';
+
+  @override
+  String get onboarding_sample_line2 => 'Liiga hilja... see on juba lahti.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Ettevalmistatud tõlkega näide. Töötab võrguühenduseta ja lubadeta.';
+
+  @override
+  String get onboarding_continue => 'Jätka';
+
+  @override
+  String get onboarding_skip => 'Jäta praegu vahele';
+
+  @override
+  String get onboarding_overlay_title => 'Kuva tõlked teiste rakenduste peal';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Tõlked kuvatakse loetava rakenduse peal ja Android vajab selleks sinu luba. Leia loendist $app, lülita see sisse ja tule siia tagasi.';
+  }
+
+  @override
+  String get onboarding_granted => 'Lubatud';
+
+  @override
+  String get onboarding_not_granted => 'Pole veel lubatud';
+
+  @override
+  String get onboarding_capture_body =>
+      'Tõlkimiseks loeb rakendus ekraanil olevat teksti. Android küsib seda iga kord, kui alustad, nii et praegu pole midagi vaja sisse lülitada. Kui küsitakse, vali rakendus, mida soovid lugeda, või kogu ekraan. Saad igal ajal peatada.';
+
+  @override
+  String get onboarding_mode_title => 'Vali tõlkimisviis';
+
+  @override
+  String get onboarding_recommended => 'Soovitatav';
+
+  @override
+  String get onboarding_use_cloud => 'Nõustu ja kasuta Cloudi';
+
+  @override
+  String get onboarding_use_quick => 'Kasuta režiimi Kiire';
+
+  @override
+  String get onboarding_reopen => 'Kuva seadistusjuhend';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Nähtu tõlkimiseks peab rakendus lugema sinu ekraani. Android küsib järgmisena luba ja hoiatab kõige ekraanil oleva eest, kuid see rakendus loeb ainult teksti. Cloud-režiimis saadetakse tuvastatud tekst tõlkimiseks arendaja serverisse ja seda ei salvestata. Saad igal ajal peatada.';
 }

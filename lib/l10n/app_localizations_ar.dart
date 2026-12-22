@@ -562,4 +562,70 @@ class AppLocalizationsAr extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'لم يتعرف محرك الترجمة على حزمة «$pack» التي تم تنزيلها. أعد التنزيل أو أرسل ملاحظات.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'اقرأ أي تطبيق بلغتك';
+
+  @override
+  String get onboarding_welcome_body =>
+      'تظهر الترجمات مباشرة فوق الألعاب والمانغا والمحادثات. جرّبها على هذا المثال.';
+
+  @override
+  String get onboarding_try_sample => 'ترجمة هذا المثال';
+
+  @override
+  String get onboarding_show_original => 'عرض النص الأصلي';
+
+  @override
+  String get onboarding_sample_line1 => 'انتظر! لا تفتح ذلك الباب!';
+
+  @override
+  String get onboarding_sample_line2 => 'فات الأوان... إنه مفتوح بالفعل.';
+
+  @override
+  String get onboarding_sample_note =>
+      'مثال بترجمة معدّة مسبقًا. يعمل دون اتصال ودون أي إذن.';
+
+  @override
+  String get onboarding_continue => 'متابعة';
+
+  @override
+  String get onboarding_skip => 'التخطي الآن';
+
+  @override
+  String get onboarding_overlay_title => 'عرض الترجمات فوق التطبيقات الأخرى';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'تُعرض الترجمات فوق التطبيق الذي تقرأه، ويحتاج Android إلى موافقتك على ذلك. ابحث عن $app في القائمة وفعّله ثم عُد إلى هنا.';
+  }
+
+  @override
+  String get onboarding_granted => 'مسموح';
+
+  @override
+  String get onboarding_not_granted => 'غير مسموح بعد';
+
+  @override
+  String get onboarding_capture_body =>
+      'للترجمة، يقرأ التطبيق النص الظاهر على شاشتك. يسألك Android في كل مرة تبدأ فيها، لذا لا يوجد ما تفعّله الآن. عندما يسألك، اختر التطبيق الذي تريد قراءته أو الشاشة بأكملها. يمكنك التوقف في أي وقت.';
+
+  @override
+  String get onboarding_mode_title => 'اختر طريقة الترجمة';
+
+  @override
+  String get onboarding_recommended => 'موصى به';
+
+  @override
+  String get onboarding_use_cloud => 'الموافقة واستخدام Cloud';
+
+  @override
+  String get onboarding_use_quick => 'استخدام الوضع السريع';
+
+  @override
+  String get onboarding_reopen => 'عرض دليل الإعداد';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيطلب Android الإذن بعد ذلك ويحذّر بشأن كل ما على الشاشة، لكن هذا التطبيق يقرأ النص فقط. في وضع Cloud، يُرسل النص الذي تم التعرف عليه إلى خادم المطوّر لترجمته ولا يُخزَّن. يمكنك التوقف في أي وقت.';
 }

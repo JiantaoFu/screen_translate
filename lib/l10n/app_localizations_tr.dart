@@ -567,4 +567,71 @@ class AppLocalizationsTr extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Çeviri motoru indirilen “$pack” paketini tanımadı. Yeniden indirin veya geri bildirim gönderin.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Her uygulamayı kendi dilinde oku';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Çeviriler oyunların, mangaların ve sohbetlerin üzerinde görünür. Bu örnekle dene.';
+
+  @override
+  String get onboarding_try_sample => 'Bu örneği çevir';
+
+  @override
+  String get onboarding_show_original => 'Orijinali göster';
+
+  @override
+  String get onboarding_sample_line1 => 'Dur! O kapıyı açma!';
+
+  @override
+  String get onboarding_sample_line2 => 'Çok geç... zaten açık.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Hazır çevirili bir örnek. Çevrimdışı çalışır, izin gerekmez.';
+
+  @override
+  String get onboarding_continue => 'Devam';
+
+  @override
+  String get onboarding_skip => 'Şimdilik atla';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Çevirileri diğer uygulamaların üzerinde göster';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Çeviriler okuduğun uygulamanın üzerinde gösterilir ve Android bunun için onayını ister. Listede $app uygulamasını bul, aç ve buraya dön.';
+  }
+
+  @override
+  String get onboarding_granted => 'İzin verildi';
+
+  @override
+  String get onboarding_not_granted => 'Henüz izin verilmedi';
+
+  @override
+  String get onboarding_capture_body =>
+      'Uygulama, çevirmek için ekranındaki metni okur. Android bunu her başlattığında sorar, bu yüzden şimdi açman gereken bir şey yok. Sorduğunda okumak istediğin uygulamayı veya tüm ekranı seç. İstediğin zaman durdurabilirsin.';
+
+  @override
+  String get onboarding_mode_title => 'Çeviri yöntemini seç';
+
+  @override
+  String get onboarding_recommended => 'Önerilen';
+
+  @override
+  String get onboarding_use_cloud => 'Kabul et ve Cloud\'u kullan';
+
+  @override
+  String get onboarding_use_quick => 'Hızlı\'yı kullan';
+
+  @override
+  String get onboarding_reopen => 'Kurulum rehberini göster';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Gördüklerini çevirmek için uygulamanın ekranını okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak, ancak bu uygulama yalnızca metni okur. Cloud modunda tanınan metin çeviri için geliştiricinin sunucusuna gönderilir ve saklanmaz. İstediğin zaman durdurabilirsin.';
 }

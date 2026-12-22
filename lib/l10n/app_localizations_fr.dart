@@ -574,4 +574,72 @@ class AppLocalizationsFr extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Le moteur de traduction n’a pas reconnu le pack téléchargé « $pack ». Téléchargez-le à nouveau ou envoyez un commentaire.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Lisez toutes vos applis dans votre langue';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Les traductions s\'affichent directement sur les jeux, mangas et discussions. Essayez avec cet exemple.';
+
+  @override
+  String get onboarding_try_sample => 'Traduire cet exemple';
+
+  @override
+  String get onboarding_show_original => 'Afficher l\'original';
+
+  @override
+  String get onboarding_sample_line1 => 'Attends ! N\'ouvre pas cette porte !';
+
+  @override
+  String get onboarding_sample_line2 => 'Trop tard... elle est déjà ouverte.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Exemple avec une traduction préparée. Fonctionne hors ligne, sans autorisation.';
+
+  @override
+  String get onboarding_continue => 'Continuer';
+
+  @override
+  String get onboarding_skip => 'Ignorer pour l\'instant';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Afficher les traductions sur les autres applis';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Les traductions s\'affichent par-dessus l\'appli que vous lisez, et Android a besoin de votre accord. Trouvez $app dans la liste, activez-la, puis revenez ici.';
+  }
+
+  @override
+  String get onboarding_granted => 'Autorisé';
+
+  @override
+  String get onboarding_not_granted => 'Pas encore autorisé';
+
+  @override
+  String get onboarding_capture_body =>
+      'Pour traduire, l\'appli lit le texte à l\'écran. Android le demande à chaque démarrage, il n\'y a donc rien à activer maintenant. Choisissez alors l\'appli à lire ou tout l\'écran. Vous pouvez arrêter à tout moment.';
+
+  @override
+  String get onboarding_mode_title => 'Choisissez le mode de traduction';
+
+  @override
+  String get onboarding_recommended => 'Recommandé';
+
+  @override
+  String get onboarding_use_cloud => 'Accepter et utiliser le cloud';
+
+  @override
+  String get onboarding_use_quick => 'Utiliser Rapide';
+
+  @override
+  String get onboarding_reopen => 'Afficher le guide de configuration';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Pour traduire ce que vous voyez, l\'appli doit lire votre écran. Android va le demander et avertir à propos de tout ce qui est affiché, mais cette appli ne lit que le texte. En mode Cloud, le texte reconnu est envoyé au serveur du développeur pour être traduit et n\'est pas conservé. Vous pouvez arrêter à tout moment.';
 }

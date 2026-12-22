@@ -569,4 +569,71 @@ class AppLocalizationsRo extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Motorul de traducere nu a recunoscut pachetul descărcat „$pack”. Descarcă-l din nou sau trimite feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Citește orice aplicație în limba ta';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Traducerile apar direct peste jocuri, manga și conversații. Încearcă pe acest exemplu.';
+
+  @override
+  String get onboarding_try_sample => 'Tradu exemplul';
+
+  @override
+  String get onboarding_show_original => 'Arată originalul';
+
+  @override
+  String get onboarding_sample_line1 => 'Stai! Nu deschide ușa aceea!';
+
+  @override
+  String get onboarding_sample_line2 => 'Prea târziu... e deja deschisă.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Un exemplu cu traducere pregătită. Funcționează offline, fără permisiuni.';
+
+  @override
+  String get onboarding_continue => 'Continuă';
+
+  @override
+  String get onboarding_skip => 'Omite deocamdată';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Afișează traducerile peste alte aplicații';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Traducerile sunt afișate peste aplicația pe care o citești, iar Android are nevoie de acordul tău. Găsește $app în listă, activeaz-o, apoi revino aici.';
+  }
+
+  @override
+  String get onboarding_granted => 'Permis';
+
+  @override
+  String get onboarding_not_granted => 'Nepermis încă';
+
+  @override
+  String get onboarding_capture_body =>
+      'Pentru a traduce, aplicația citește textul de pe ecran. Android întreabă de fiecare dată când începi, așa că acum nu ai nimic de activat. Când întreabă, alege aplicația pe care vrei să o citești sau tot ecranul. Poți opri oricând.';
+
+  @override
+  String get onboarding_mode_title => 'Alege cum traduci';
+
+  @override
+  String get onboarding_recommended => 'Recomandat';
+
+  @override
+  String get onboarding_use_cloud => 'Accept și folosesc Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Folosește Rapid';
+
+  @override
+  String get onboarding_reopen => 'Arată ghidul de configurare';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Pentru a traduce ce vezi, aplicația trebuie să citească ecranul. Android va cere permisiunea și va avertiza despre tot ce este pe ecran, dar această aplicație citește doar text. În modul Cloud, textul recunoscut este trimis la serverul dezvoltatorului pentru traducere și nu este stocat. Poți opri oricând.';
 }

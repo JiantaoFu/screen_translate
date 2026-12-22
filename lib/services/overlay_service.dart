@@ -51,7 +51,6 @@ class OverlayService {
 
   /// Some OEM builds report the overlay grant a moment after we resume, so
   /// poll a few times before giving up.
-  @visibleForTesting
   static Future<bool> recheckOverlayPermission(
     Future<bool> Function() check, {
     int attempts = 5,

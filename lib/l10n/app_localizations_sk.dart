@@ -564,4 +564,72 @@ class AppLocalizationsSk extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Prekladač nerozpoznal stiahnutý balík „$pack“. Stiahnite ho znova alebo odošlite spätnú väzbu.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Čítajte každú aplikáciu vo svojom jazyku';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Preklady sa zobrazujú priamo nad hrami, mangou a četmi. Vyskúšajte to na tejto ukážke.';
+
+  @override
+  String get onboarding_try_sample => 'Preložiť ukážku';
+
+  @override
+  String get onboarding_show_original => 'Zobraziť originál';
+
+  @override
+  String get onboarding_sample_line1 => 'Počkaj! Neotváraj tie dvere!';
+
+  @override
+  String get onboarding_sample_line2 => 'Neskoro... už sú otvorené.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Ukážka s pripraveným prekladom. Funguje offline a bez povolení.';
+
+  @override
+  String get onboarding_continue => 'Pokračovať';
+
+  @override
+  String get onboarding_skip => 'Zatiaľ preskočiť';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Zobrazovať preklady nad inými aplikáciami';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Preklady sa zobrazujú nad aplikáciou, ktorú čítate, a Android na to potrebuje váš súhlas. Nájdite v zozname $app, zapnite ju a vráťte sa sem.';
+  }
+
+  @override
+  String get onboarding_granted => 'Povolené';
+
+  @override
+  String get onboarding_not_granted => 'Zatiaľ nepovolené';
+
+  @override
+  String get onboarding_capture_body =>
+      'Pri preklade aplikácia číta text na obrazovke. Android sa pýta pri každom spustení, takže teraz netreba nič zapínať. Keď sa opýta, vyberte aplikáciu, ktorú chcete čítať, alebo celú obrazovku. Kedykoľvek môžete prestať.';
+
+  @override
+  String get onboarding_mode_title => 'Vyberte spôsob prekladu';
+
+  @override
+  String get onboarding_recommended => 'Odporúčané';
+
+  @override
+  String get onboarding_use_cloud => 'Súhlasiť a použiť cloud';
+
+  @override
+  String get onboarding_use_quick => 'Použiť rýchly režim';
+
+  @override
+  String get onboarding_reopen => 'Zobraziť sprievodcu nastavením';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Aby aplikácia preložila to, čo vidíte, musí čítať vašu obrazovku. Android teraz požiada o povolenie a upozorní na všetko na obrazovke, táto aplikácia však číta iba text. V režime Cloud sa rozpoznaný text odosiela na preklad na server vývojára a neukladá sa. Kedykoľvek môžete prestať.';
 }

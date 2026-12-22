@@ -568,4 +568,71 @@ class AppLocalizationsId extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Mesin terjemahan tidak mengenali paket “$pack” yang diunduh. Unduh ulang atau kirim masukan.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Baca aplikasi apa pun dalam bahasamu';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Terjemahan muncul langsung di atas game, manga, dan chat. Coba dengan contoh ini.';
+
+  @override
+  String get onboarding_try_sample => 'Terjemahkan contoh ini';
+
+  @override
+  String get onboarding_show_original => 'Tampilkan teks asli';
+
+  @override
+  String get onboarding_sample_line1 => 'Tunggu! Jangan buka pintu itu!';
+
+  @override
+  String get onboarding_sample_line2 => 'Terlambat... sudah terbuka.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Contoh dengan terjemahan yang sudah disiapkan. Bisa offline, tanpa izin.';
+
+  @override
+  String get onboarding_continue => 'Lanjutkan';
+
+  @override
+  String get onboarding_skip => 'Lewati dulu';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Tampilkan terjemahan di atas aplikasi lain';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Terjemahan ditampilkan di atas aplikasi yang sedang kamu baca, dan Android memerlukan izinmu. Cari $app di daftar, aktifkan, lalu kembali ke sini.';
+  }
+
+  @override
+  String get onboarding_granted => 'Diizinkan';
+
+  @override
+  String get onboarding_not_granted => 'Belum diizinkan';
+
+  @override
+  String get onboarding_capture_body =>
+      'Untuk menerjemahkan, aplikasi membaca teks di layar. Android menanyakannya setiap kali kamu mulai, jadi tidak ada yang perlu diaktifkan sekarang. Saat ditanya, pilih aplikasi yang ingin dibaca atau seluruh layar. Kamu bisa berhenti kapan saja.';
+
+  @override
+  String get onboarding_mode_title => 'Pilih cara menerjemahkan';
+
+  @override
+  String get onboarding_recommended => 'Disarankan';
+
+  @override
+  String get onboarding_use_cloud => 'Setuju dan gunakan Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Gunakan Cepat';
+
+  @override
+  String get onboarding_reopen => 'Tampilkan panduan penyiapan';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Untuk menerjemahkan yang kamu lihat, aplikasi harus membaca layar. Android akan meminta izin dan memperingatkan tentang semua yang ada di layar, tetapi aplikasi ini hanya membaca teks. Dalam mode Cloud, teks yang dikenali dikirim ke server pengembang untuk diterjemahkan dan tidak disimpan. Kamu bisa berhenti kapan saja.';
 }

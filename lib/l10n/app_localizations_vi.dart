@@ -567,4 +567,71 @@ class AppLocalizationsVi extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Công cụ dịch không nhận diện được gói “$pack” đã tải xuống. Hãy tải lại hoặc gửi phản hồi.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Đọc mọi ứng dụng bằng ngôn ngữ của bạn';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Bản dịch hiện ngay trên trò chơi, truyện tranh và tin nhắn. Hãy thử với mẫu này.';
+
+  @override
+  String get onboarding_try_sample => 'Dịch mẫu này';
+
+  @override
+  String get onboarding_show_original => 'Hiện bản gốc';
+
+  @override
+  String get onboarding_sample_line1 => 'Khoan! Đừng mở cánh cửa đó!';
+
+  @override
+  String get onboarding_sample_line2 => 'Muộn rồi... nó đã mở rồi.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Mẫu có bản dịch chuẩn bị sẵn. Hoạt động ngoại tuyến, không cần quyền.';
+
+  @override
+  String get onboarding_continue => 'Tiếp tục';
+
+  @override
+  String get onboarding_skip => 'Bỏ qua lúc này';
+
+  @override
+  String get onboarding_overlay_title => 'Hiện bản dịch trên ứng dụng khác';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Bản dịch hiện trên ứng dụng bạn đang đọc, nên Android cần bạn cho phép. Tìm $app trong danh sách, bật lên rồi quay lại đây.';
+  }
+
+  @override
+  String get onboarding_granted => 'Đã cho phép';
+
+  @override
+  String get onboarding_not_granted => 'Chưa cho phép';
+
+  @override
+  String get onboarding_capture_body =>
+      'Để dịch, ứng dụng đọc văn bản trên màn hình. Android sẽ hỏi mỗi lần bạn bắt đầu, nên bây giờ không cần bật gì. Khi được hỏi, hãy chọn ứng dụng muốn đọc hoặc toàn bộ màn hình. Bạn có thể dừng bất cứ lúc nào.';
+
+  @override
+  String get onboarding_mode_title => 'Chọn cách dịch';
+
+  @override
+  String get onboarding_recommended => 'Đề xuất';
+
+  @override
+  String get onboarding_use_cloud => 'Đồng ý và dùng Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Dùng chế độ Nhanh';
+
+  @override
+  String get onboarding_reopen => 'Xem hướng dẫn thiết lập';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Để dịch nội dung bạn thấy, ứng dụng cần đọc màn hình. Android sẽ hỏi tiếp theo và cảnh báo về mọi thứ trên màn hình, nhưng ứng dụng này chỉ đọc văn bản. Ở chế độ Cloud, văn bản nhận dạng được gửi đến máy chủ của nhà phát triển để dịch và không được lưu trữ. Bạn có thể dừng bất cứ lúc nào.';
 }

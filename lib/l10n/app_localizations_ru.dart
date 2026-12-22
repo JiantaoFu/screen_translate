@@ -568,4 +568,72 @@ class AppLocalizationsRu extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Система перевода не распознала загруженный пакет «$pack». Загрузите его снова или отправьте отзыв.';
   }
+
+  @override
+  String get onboarding_welcome_title =>
+      'Читайте любые приложения на своём языке';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Перевод появляется прямо поверх игр, манги и чатов. Попробуйте на этом примере.';
+
+  @override
+  String get onboarding_try_sample => 'Перевести пример';
+
+  @override
+  String get onboarding_show_original => 'Показать оригинал';
+
+  @override
+  String get onboarding_sample_line1 => 'Стой! Не открывай эту дверь!';
+
+  @override
+  String get onboarding_sample_line2 => 'Поздно... она уже открыта.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Пример с готовым переводом. Работает офлайн, разрешения не нужны.';
+
+  @override
+  String get onboarding_continue => 'Продолжить';
+
+  @override
+  String get onboarding_skip => 'Пока пропустить';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Показывать перевод поверх других приложений';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Перевод отображается поверх приложения, которое вы читаете, и для этого Android нужно ваше разрешение. Найдите $app в списке, включите и вернитесь сюда.';
+  }
+
+  @override
+  String get onboarding_granted => 'Разрешено';
+
+  @override
+  String get onboarding_not_granted => 'Пока не разрешено';
+
+  @override
+  String get onboarding_capture_body =>
+      'Для перевода приложение читает текст на экране. Android спрашивает об этом при каждом запуске, поэтому сейчас включать ничего не нужно. Когда появится запрос, выберите нужное приложение или весь экран. Остановить можно в любой момент.';
+
+  @override
+  String get onboarding_mode_title => 'Выберите способ перевода';
+
+  @override
+  String get onboarding_recommended => 'Рекомендуется';
+
+  @override
+  String get onboarding_use_cloud => 'Согласиться и использовать Cloud';
+
+  @override
+  String get onboarding_use_quick => 'Использовать быстрый режим';
+
+  @override
+  String get onboarding_reopen => 'Показать руководство по настройке';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Чтобы перевести то, что вы видите, приложению нужно читать экран. Сейчас Android запросит разрешение и предупредит обо всём, что есть на экране, но приложение читает только текст. В режиме Cloud распознанный текст отправляется на сервер разработчика для перевода и не сохраняется. Остановить можно в любой момент.';
 }

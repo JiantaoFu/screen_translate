@@ -1171,6 +1171,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The downloaded \"{pack}\" pack could not be recognized by the translation engine. Retry the download or send feedback.'**
   String download_model_not_recognized(Object pack);
+
+  /// No description provided for @onboarding_welcome_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Read any app in your language'**
+  String get onboarding_welcome_title;
+
+  /// No description provided for @onboarding_welcome_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations appear right on top of games, manga and chats. Try it on this sample.'**
+  String get onboarding_welcome_body;
+
+  /// No description provided for @onboarding_try_sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate this sample'**
+  String get onboarding_try_sample;
+
+  /// No description provided for @onboarding_show_original.
+  ///
+  /// In en, this message translates to:
+  /// **'Show original'**
+  String get onboarding_show_original;
+
+  /// No description provided for @onboarding_sample_line1.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait! Don\'t open that door!'**
+  String get onboarding_sample_line1;
+
+  /// No description provided for @onboarding_sample_line2.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late... it\'s already open.'**
+  String get onboarding_sample_line2;
+
+  /// No description provided for @onboarding_sample_note.
+  ///
+  /// In en, this message translates to:
+  /// **'A sample with a prepared translation. Works offline, no permission needed.'**
+  String get onboarding_sample_note;
+
+  /// No description provided for @onboarding_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboarding_continue;
+
+  /// No description provided for @onboarding_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboarding_skip;
+
+  /// No description provided for @onboarding_overlay_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Show translations over other apps'**
+  String get onboarding_overlay_title;
+
+  /// No description provided for @onboarding_overlay_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations are drawn on top of the app you are reading, and Android needs your OK for that. Find {app} in the list, turn it on, then come back here.'**
+  String onboarding_overlay_body(String app);
+
+  /// No description provided for @onboarding_granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get onboarding_granted;
+
+  /// No description provided for @onboarding_not_granted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed yet'**
+  String get onboarding_not_granted;
+
+  /// No description provided for @onboarding_capture_body.
+  ///
+  /// In en, this message translates to:
+  /// **'To translate, the app reads the text on your screen. Android asks for this each time you start, so there is nothing to turn on now. When it asks, choose the app you want to read or the entire screen. You can stop any time.'**
+  String get onboarding_capture_body;
+
+  /// No description provided for @onboarding_mode_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to translate'**
+  String get onboarding_mode_title;
+
+  /// No description provided for @onboarding_recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get onboarding_recommended;
+
+  /// No description provided for @onboarding_use_cloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree and use Cloud'**
+  String get onboarding_use_cloud;
+
+  /// No description provided for @onboarding_use_quick.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Quick'**
+  String get onboarding_use_quick;
+
+  /// No description provided for @onboarding_reopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the setup guide'**
+  String get onboarding_reopen;
+
+  /// No description provided for @screen_capture_permission_required_content_cloud.
+  ///
+  /// In en, this message translates to:
+  /// **'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to the developer’s server for translation and is not stored. You can stop any time.'**
+  String get screen_capture_permission_required_content_cloud;
 }
 
 class _AppLocalizationsDelegate

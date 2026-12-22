@@ -562,4 +562,70 @@ class AppLocalizationsHe extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'מנוע התרגום לא זיהה את החבילה שהורדה ״$pack״. יש להוריד שוב או לשלוח משוב.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'קראו כל אפליקציה בשפה שלכם';
+
+  @override
+  String get onboarding_welcome_body =>
+      'התרגומים מופיעים ישירות מעל משחקים, מנגה וצ\'אטים. נסו עם הדוגמה הזאת.';
+
+  @override
+  String get onboarding_try_sample => 'תרגום הדוגמה';
+
+  @override
+  String get onboarding_show_original => 'הצגת המקור';
+
+  @override
+  String get onboarding_sample_line1 => 'חכה! אל תפתח את הדלת הזאת!';
+
+  @override
+  String get onboarding_sample_line2 => 'מאוחר מדי... היא כבר פתוחה.';
+
+  @override
+  String get onboarding_sample_note =>
+      'דוגמה עם תרגום מוכן מראש. פועלת ללא חיבור וללא הרשאות.';
+
+  @override
+  String get onboarding_continue => 'המשך';
+
+  @override
+  String get onboarding_skip => 'דילוג בינתיים';
+
+  @override
+  String get onboarding_overlay_title => 'הצגת תרגומים מעל אפליקציות אחרות';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'התרגומים מוצגים מעל האפליקציה שאתם קוראים, ו-Android צריך את אישורכם לכך. מצאו את $app ברשימה, הפעילו וחזרו לכאן.';
+  }
+
+  @override
+  String get onboarding_granted => 'מותר';
+
+  @override
+  String get onboarding_not_granted => 'עדיין לא מותר';
+
+  @override
+  String get onboarding_capture_body =>
+      'כדי לתרגם, האפליקציה קוראת את הטקסט שעל המסך. Android שואל על כך בכל התחלה, ולכן אין מה להפעיל עכשיו. כשתישאלו, בחרו את האפליקציה לקריאה או את כל המסך. אפשר לעצור בכל רגע.';
+
+  @override
+  String get onboarding_mode_title => 'בחירת אופן התרגום';
+
+  @override
+  String get onboarding_recommended => 'מומלץ';
+
+  @override
+  String get onboarding_use_cloud => 'אישור ושימוש ב-Cloud';
+
+  @override
+  String get onboarding_use_quick => 'שימוש במצב מהיר';
+
+  @override
+  String get onboarding_reopen => 'הצגת מדריך ההגדרה';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'כדי לתרגם את מה שאתם רואים, האפליקציה צריכה לקרוא את המסך. Android יבקש אישור ויזהיר לגבי כל מה שעל המסך, אבל האפליקציה הזאת קוראת רק טקסט. במצב Cloud, הטקסט שזוהה נשלח לשרת של המפתח לצורך תרגום ואינו נשמר. אפשר לעצור בכל רגע.';
 }

@@ -577,4 +577,71 @@ class AppLocalizationsDe extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'Die Übersetzungsengine hat das heruntergeladene Paket „$pack“ nicht erkannt. Lade es erneut herunter oder sende Feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Jede App in deiner Sprache lesen';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Übersetzungen erscheinen direkt über Spielen, Mangas und Chats. Probiere es mit diesem Beispiel aus.';
+
+  @override
+  String get onboarding_try_sample => 'Beispiel übersetzen';
+
+  @override
+  String get onboarding_show_original => 'Original anzeigen';
+
+  @override
+  String get onboarding_sample_line1 => 'Warte! Öffne diese Tür nicht!';
+
+  @override
+  String get onboarding_sample_line2 => 'Zu spät ... sie ist schon offen.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Ein Beispiel mit vorbereiteter Übersetzung. Funktioniert offline und ohne Berechtigung.';
+
+  @override
+  String get onboarding_continue => 'Weiter';
+
+  @override
+  String get onboarding_skip => 'Vorerst überspringen';
+
+  @override
+  String get onboarding_overlay_title =>
+      'Übersetzungen über anderen Apps anzeigen';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Übersetzungen werden über der App angezeigt, die du gerade liest. Dafür braucht Android deine Zustimmung. Suche $app in der Liste, schalte sie ein und komm hierher zurück.';
+  }
+
+  @override
+  String get onboarding_granted => 'Erlaubt';
+
+  @override
+  String get onboarding_not_granted => 'Noch nicht erlaubt';
+
+  @override
+  String get onboarding_capture_body =>
+      'Zum Übersetzen liest die App den Text auf deinem Bildschirm. Android fragt bei jedem Start danach, du musst jetzt also nichts einschalten. Wähle dann die App, die du lesen möchtest, oder den gesamten Bildschirm. Du kannst jederzeit stoppen.';
+
+  @override
+  String get onboarding_mode_title => 'Übersetzungsart wählen';
+
+  @override
+  String get onboarding_recommended => 'Empfohlen';
+
+  @override
+  String get onboarding_use_cloud => 'Zustimmen und Cloud nutzen';
+
+  @override
+  String get onboarding_use_quick => 'Schnell nutzen';
+
+  @override
+  String get onboarding_reopen => 'Einrichtungsanleitung anzeigen';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Um zu übersetzen, was du siehst, muss die App deinen Bildschirm lesen. Android fragt gleich danach und warnt vor allem, was auf dem Bildschirm ist – diese App liest aber nur Text. Im Cloud-Modus wird der erkannte Text zur Übersetzung an den Server des Entwicklers gesendet und nicht gespeichert. Du kannst jederzeit stoppen.';
 }

@@ -567,4 +567,70 @@ class AppLocalizationsNl extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return 'De vertaalengine herkende het gedownloade pakket “$pack” niet. Download het opnieuw of stuur feedback.';
   }
+
+  @override
+  String get onboarding_welcome_title => 'Lees elke app in je eigen taal';
+
+  @override
+  String get onboarding_welcome_body =>
+      'Vertalingen verschijnen direct boven op games, manga en chats. Probeer het met dit voorbeeld.';
+
+  @override
+  String get onboarding_try_sample => 'Voorbeeld vertalen';
+
+  @override
+  String get onboarding_show_original => 'Origineel tonen';
+
+  @override
+  String get onboarding_sample_line1 => 'Wacht! Doe die deur niet open!';
+
+  @override
+  String get onboarding_sample_line2 => 'Te laat... hij is al open.';
+
+  @override
+  String get onboarding_sample_note =>
+      'Een voorbeeld met een voorbereide vertaling. Werkt offline, zonder toestemming.';
+
+  @override
+  String get onboarding_continue => 'Doorgaan';
+
+  @override
+  String get onboarding_skip => 'Nu overslaan';
+
+  @override
+  String get onboarding_overlay_title => 'Vertalingen boven andere apps tonen';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return 'Vertalingen worden boven de app getoond die je leest, en Android heeft daarvoor je toestemming nodig. Zoek $app in de lijst, zet hem aan en kom hier terug.';
+  }
+
+  @override
+  String get onboarding_granted => 'Toegestaan';
+
+  @override
+  String get onboarding_not_granted => 'Nog niet toegestaan';
+
+  @override
+  String get onboarding_capture_body =>
+      'Om te vertalen leest de app de tekst op je scherm. Android vraagt dit elke keer dat je start, dus je hoeft nu niets aan te zetten. Kies dan de app die je wilt lezen of het hele scherm. Je kunt altijd stoppen.';
+
+  @override
+  String get onboarding_mode_title => 'Kies hoe je vertaalt';
+
+  @override
+  String get onboarding_recommended => 'Aanbevolen';
+
+  @override
+  String get onboarding_use_cloud => 'Akkoord en Cloud gebruiken';
+
+  @override
+  String get onboarding_use_quick => 'Snel gebruiken';
+
+  @override
+  String get onboarding_reopen => 'Installatiegids tonen';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      'Om te vertalen wat je ziet, moet de app je scherm lezen. Android vraagt dit zo en waarschuwt voor alles op het scherm, maar deze app leest alleen tekst. In de Cloud-modus wordt de herkende tekst voor vertaling naar de server van de ontwikkelaar gestuurd en niet opgeslagen. Je kunt altijd stoppen.';
 }

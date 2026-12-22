@@ -558,4 +558,70 @@ class AppLocalizationsKo extends AppLocalizations {
   String download_model_not_recognized(Object pack) {
     return '번역 엔진이 다운로드한 “$pack” 팩을 인식하지 못했습니다. 다시 다운로드하거나 의견을 보내 주세요.';
   }
+
+  @override
+  String get onboarding_welcome_title => '어떤 앱이든 내 언어로 읽기';
+
+  @override
+  String get onboarding_welcome_body =>
+      '번역이 게임, 만화, 채팅 화면 위에 바로 표시됩니다. 이 샘플로 시험해 보세요.';
+
+  @override
+  String get onboarding_try_sample => '샘플 번역하기';
+
+  @override
+  String get onboarding_show_original => '원문 보기';
+
+  @override
+  String get onboarding_sample_line1 => '잠깐! 그 문 열지 마!';
+
+  @override
+  String get onboarding_sample_line2 => '늦었어... 벌써 열렸어.';
+
+  @override
+  String get onboarding_sample_note =>
+      '미리 준비된 번역 샘플입니다. 오프라인에서 작동하며 권한이 필요 없습니다.';
+
+  @override
+  String get onboarding_continue => '계속';
+
+  @override
+  String get onboarding_skip => '지금은 건너뛰기';
+
+  @override
+  String get onboarding_overlay_title => '다른 앱 위에 번역 표시';
+
+  @override
+  String onboarding_overlay_body(String app) {
+    return '번역은 읽고 있는 앱 위에 표시되므로 Android에서 허용해야 합니다. 목록에서 $app을(를) 찾아 켠 다음 여기로 돌아오세요.';
+  }
+
+  @override
+  String get onboarding_granted => '허용됨';
+
+  @override
+  String get onboarding_not_granted => '아직 허용되지 않음';
+
+  @override
+  String get onboarding_capture_body =>
+      '번역할 때 앱은 화면의 텍스트를 읽습니다. Android가 시작할 때마다 물어보므로 지금 켤 것은 없습니다. 물어보면 읽을 앱이나 전체 화면을 선택하세요. 언제든지 중지할 수 있습니다.';
+
+  @override
+  String get onboarding_mode_title => '번역 방식 선택';
+
+  @override
+  String get onboarding_recommended => '추천';
+
+  @override
+  String get onboarding_use_cloud => '동의하고 클라우드 사용';
+
+  @override
+  String get onboarding_use_quick => '빠름 모드 사용';
+
+  @override
+  String get onboarding_reopen => '설정 가이드 보기';
+
+  @override
+  String get screen_capture_permission_required_content_cloud =>
+      '보이는 내용을 번역하려면 앱이 화면을 읽어야 합니다. 다음으로 Android가 권한을 요청하며 화면의 모든 내용에 대해 경고하지만, 이 앱은 텍스트만 읽습니다. 클라우드 모드에서는 인식된 텍스트가 번역을 위해 개발자 서버로 전송되며 저장되지 않습니다. 언제든지 중지할 수 있습니다.';
 }

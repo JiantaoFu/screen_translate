@@ -1,0 +1,3 @@
+New: a short setup guide for first-time users. Try a sample translation before granting anything, then set up the permission and choose a translation mode step by step. Every step can be skipped, and you can open the guide again from Settings.
+
+Also: before screen capture starts, Cloud mode now clearly says that recognized text is sent to our server. After several successful translations, the app may ask for a Google Play review.

@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "يرسل Cloud النص الذي تم التعرف عليه إلى خادمنا (translate.wtao.top)، الذي يمرّره إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. لا يخزّن خادمنا النص. ولا يخزّنه Groq ولا يستخدمه للتدريب (Zero Data Retention، أي عدم الاحتفاظ بالبيانات)، ولا يتلقى أي معرّفات للحساب أو الجهاز. يعمل الوضعان «سريع» و«محسّن بالذكاء الاصطناعي» بالكامل على جهازك، وإذا لم يكن Cloud متاحًا ينتقل التطبيق إلى «سريع».",
+  "translation_mode_cloud_description": "أفضل جودة للمانغا والألعاب، دون أي إعداد. يتطلب الإنترنت. يُرسل النص الذي تم التعرف عليه إلى خادمنا ثم إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. ولا يُخزَّن ولا يُستخدم للتدريب.",
   "language_packs_header": "حزم اللغات  ·  ~{size} لكل حزمة",
   "pack_downloading_progress": "جارٍ التنزيل… {percent}%",
   "pack_ready_to_use": "جاهز للاستخدام",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "الموافقة واستخدام Cloud",
   "onboarding_use_quick": "استخدام الوضع السريع",
   "onboarding_reopen": "عرض دليل الإعداد",
-  "screen_capture_permission_required_content_cloud": "لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيطلب Android الإذن بعد ذلك ويحذّر بشأن كل ما على الشاشة، لكن هذا التطبيق يقرأ النص فقط. في وضع Cloud، يُرسل النص الذي تم التعرف عليه إلى خادم المطوّر لترجمته ولا يُخزَّن. يمكنك التوقف في أي وقت."
+  "screen_capture_permission_required_content_cloud": "لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيطلب Android الإذن بعد ذلك ويحذّر بشأن كل ما على الشاشة، لكن هذا التطبيق يقرأ النص فقط. في وضع Cloud، يُرسل النص الذي تم التعرف عليه إلى خادمنا، الذي يمرّره إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. ولا يُخزَّن ولا يُستخدم للتدريب. يمكنك التوقف في أي وقت."
 }

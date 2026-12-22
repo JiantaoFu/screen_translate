@@ -305,11 +305,11 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud siunčia atpažintą tekstą į mūsų serverį (translate.wtao.top), o šis perduoda jį išversti DI paslaugų teikėjui „Groq“. Mūsų serveris teksto nesaugo. „Groq“ jo nesaugo ir nenaudoja mokymui (Zero Data Retention, t. y. duomenys nesaugomi) ir negauna jokių paskyros ar įrenginio identifikatorių. „Greitas“ ir „Patobulintas DI“ veikia tik jūsų įrenginyje, o jei Cloud nepasiekiamas, programa persijungia į „Greitas“.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Geriausia kokybė mangai ir žaidimams, nieko nereikia nustatyti. Reikalingas internetas. Atpažintas tekstas siunčiamas į mūsų serverį, o tada išversti DI paslaugų teikėjui „Groq“. Jis nėra saugomas ar naudojamas mokymui.';
 
   @override
   String language_packs_header(String size) {
@@ -633,5 +633,5 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Kad išverstų tai, ką matote, programa turi skaityti ekraną. „Android“ paprašys leidimo ir įspės apie viską ekrane, tačiau ši programa skaito tik tekstą. Cloud režimu atpažintas tekstas siunčiamas į kūrėjo serverį išversti ir nėra saugomas. Galite bet kada sustabdyti.';
+      'Kad išverstų tai, ką matote, programa turi skaityti ekraną. „Android“ paprašys leidimo ir įspės apie viską ekrane, tačiau ši programa skaito tik tekstą. Cloud režimu atpažintas tekstas siunčiamas į mūsų serverį, o šis perduoda jį išversti DI paslaugų teikėjui „Groq“. Jis nėra saugomas ar naudojamas mokymui. Galite bet kada sustabdyti.';
 }

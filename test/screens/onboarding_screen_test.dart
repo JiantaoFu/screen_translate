@@ -173,7 +173,7 @@ void main() {
     await firstRun(tester);
     await toModeStep(tester);
     // The disclosure is in view next to the choice.
-    expect(find.textContaining('Cloud sends recognized text to the developer'), findsOneWidget);
+    expect(find.textContaining('Cloud sends recognized text to our server (translate.wtao.top), which passes it to Groq'), findsOneWidget);
     expect(provider.translationMode, TranslationMode.onDevice);
     await tap(tester, primarySays('Agree and use Cloud'));
     expect(provider.translationMode, TranslationMode.cloud);

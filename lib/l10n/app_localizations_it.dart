@@ -305,11 +305,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud invia il testo riconosciuto al nostro server (translate.wtao.top), che lo passa a Groq, un fornitore di IA, per la traduzione. Il nostro server non conserva il testo. Groq non lo conserva, non lo usa per l\'addestramento (Zero Data Retention, nessuna conservazione dei dati) e non riceve identificativi dell\'account o del dispositivo. Rapido e Migliorato con IA funzionano interamente sul tuo dispositivo e, se Cloud non è disponibile, l\'app passa a Rapido.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'La qualità migliore per manga e giochi, senza configurazione. Richiede Internet. Il testo riconosciuto viene inviato al nostro server e poi a Groq, un fornitore di IA, per la traduzione. Non viene conservato né usato per l\'addestramento.';
 
   @override
   String language_packs_header(String size) {
@@ -638,5 +638,5 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Per tradurre ciò che vedi, l\'app deve leggere lo schermo. Android lo chiederà tra poco e avviserà su tutto ciò che è visualizzato, ma questa app legge solo il testo. In modalità Cloud il testo riconosciuto viene inviato al server dello sviluppatore per la traduzione e non viene conservato. Puoi interrompere in qualsiasi momento.';
+      'Per tradurre ciò che vedi, l\'app deve leggere lo schermo. Android lo chiederà tra poco e avviserà su tutto ciò che è visualizzato, ma questa app legge solo il testo. In modalità Cloud il testo riconosciuto viene inviato al nostro server, che lo passa a Groq, un fornitore di IA, per la traduzione. Non viene conservato né usato per l\'addestramento. Puoi interrompere in qualsiasi momento.';
 }

@@ -305,11 +305,11 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud saadab tuvastatud teksti meie serverisse (translate.wtao.top), mis edastab selle tõlkimiseks tehisintellekti pakkujale Groq. Meie server teksti ei salvesta. Groq ei salvesta seda ega kasuta seda treenimiseks (Zero Data Retention ehk andmeid ei säilitata) ega saa konto- ega seadmetunnuseid. Kiire ja AI-täiustatud töötavad täielikult sinu seadmes ning kui Cloud pole saadaval, lülitub rakendus režiimile Kiire.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Parim kvaliteet manga ja mängude jaoks, seadistamist pole vaja. Vajab internetti. Tuvastatud tekst saadetakse tõlkimiseks meie serverisse ja sealt tehisintellekti pakkujale Groq. Seda ei salvestata ega kasutata treenimiseks.';
 
   @override
   String language_packs_header(String size) {
@@ -630,5 +630,5 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Nähtu tõlkimiseks peab rakendus lugema sinu ekraani. Android küsib järgmisena luba ja hoiatab kõige ekraanil oleva eest, kuid see rakendus loeb ainult teksti. Cloud-režiimis saadetakse tuvastatud tekst tõlkimiseks arendaja serverisse ja seda ei salvestata. Saad igal ajal peatada.';
+      'Nähtu tõlkimiseks peab rakendus lugema sinu ekraani. Android küsib järgmisena luba ja hoiatab kõige ekraanil oleva eest, kuid see rakendus loeb ainult teksti. Cloud-režiimis saadetakse tuvastatud tekst meie serverisse, mis edastab selle tõlkimiseks tehisintellekti pakkujale Groq. Seda ei salvestata ega kasutata treenimiseks. Saad igal ajal peatada.';
 }

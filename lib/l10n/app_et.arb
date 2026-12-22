@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud saadab tuvastatud teksti meie serverisse (translate.wtao.top), mis edastab selle tõlkimiseks tehisintellekti pakkujale Groq. Meie server teksti ei salvesta. Groq ei salvesta seda ega kasuta seda treenimiseks (Zero Data Retention ehk andmeid ei säilitata) ega saa konto- ega seadmetunnuseid. Kiire ja AI-täiustatud töötavad täielikult sinu seadmes ning kui Cloud pole saadaval, lülitub rakendus režiimile Kiire.",
+  "translation_mode_cloud_description": "Parim kvaliteet manga ja mängude jaoks, seadistamist pole vaja. Vajab internetti. Tuvastatud tekst saadetakse tõlkimiseks meie serverisse ja sealt tehisintellekti pakkujale Groq. Seda ei salvestata ega kasutata treenimiseks.",
   "language_packs_header": "Keelepaketid  ·  igaüks ~{size}",
   "pack_downloading_progress": "Allalaadimine… {percent}%",
   "pack_ready_to_use": "Kasutamiseks valmis",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Nõustu ja kasuta Cloudi",
   "onboarding_use_quick": "Kasuta režiimi Kiire",
   "onboarding_reopen": "Kuva seadistusjuhend",
-  "screen_capture_permission_required_content_cloud": "Nähtu tõlkimiseks peab rakendus lugema sinu ekraani. Android küsib järgmisena luba ja hoiatab kõige ekraanil oleva eest, kuid see rakendus loeb ainult teksti. Cloud-režiimis saadetakse tuvastatud tekst tõlkimiseks arendaja serverisse ja seda ei salvestata. Saad igal ajal peatada."
+  "screen_capture_permission_required_content_cloud": "Nähtu tõlkimiseks peab rakendus lugema sinu ekraani. Android küsib järgmisena luba ja hoiatab kõige ekraanil oleva eest, kuid see rakendus loeb ainult teksti. Cloud-režiimis saadetakse tuvastatud tekst meie serverisse, mis edastab selle tõlkimiseks tehisintellekti pakkujale Groq. Seda ei salvestata ega kasutata treenimiseks. Saad igal ajal peatada."
 }

@@ -305,11 +305,11 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud trimite textul recunoscut la serverul nostru (translate.wtao.top), care îl transmite pentru traducere către Groq, un furnizor de AI. Serverul nostru nu stochează textul. Groq nu îl stochează și nu îl folosește pentru antrenare (Zero Data Retention, fără păstrarea datelor) și nu primește identificatori de cont sau de dispozitiv. Rapid și Îmbunătățit cu AI rulează integral pe dispozitivul tău, iar dacă Cloud nu este disponibil, aplicația trece la Rapid.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Cea mai bună calitate pentru manga și jocuri, fără configurare. Necesită internet. Textul recunoscut este trimis la serverul nostru, apoi pentru traducere la Groq, un furnizor de AI. Nu este stocat și nu este folosit pentru antrenare.';
 
   @override
   String language_packs_header(String size) {
@@ -635,5 +635,5 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Pentru a traduce ce vezi, aplicația trebuie să citească ecranul. Android va cere permisiunea și va avertiza despre tot ce este pe ecran, dar această aplicație citește doar text. În modul Cloud, textul recunoscut este trimis la serverul dezvoltatorului pentru traducere și nu este stocat. Poți opri oricând.';
+      'Pentru a traduce ce vezi, aplicația trebuie să citească ecranul. Android va cere permisiunea și va avertiza despre tot ce este pe ecran, dar această aplicație citește doar text. În modul Cloud, textul recunoscut este trimis la serverul nostru, care îl transmite pentru traducere către Groq, un furnizor de AI. Nu este stocat și nu este folosit pentru antrenare. Poți opri oricând.';
 }

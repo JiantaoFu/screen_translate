@@ -305,11 +305,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud पहचाना गया टेक्स्ट हमारे सर्वर (translate.wtao.top) पर भेजता है, जो उसे अनुवाद के लिए AI प्रदाता Groq को देता है। हमारा सर्वर टेक्स्ट सहेजता नहीं है। Groq उसे न सहेजता है, न ट्रेनिंग में इस्तेमाल करता है (Zero Data Retention, यानी कोई डेटा नहीं रखा जाता), और उसे खाते या डिवाइस की कोई पहचान नहीं मिलती। त्वरित और AI-संवर्धित पूरी तरह आपके डिवाइस पर चलते हैं, और Cloud उपलब्ध न होने पर ऐप त्वरित पर चला जाता है।';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'मांगा और गेम के लिए सबसे अच्छी गुणवत्ता, कोई सेटअप नहीं। इंटरनेट ज़रूरी है। पहचाना गया टेक्स्ट अनुवाद के लिए हमारे सर्वर पर और फिर AI प्रदाता Groq को भेजा जाता है। उसे न सहेजा जाता है, न ट्रेनिंग में इस्तेमाल किया जाता है।';
 
   @override
   String language_packs_header(String size) {
@@ -632,5 +632,5 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'जो आप देखते हैं उसका अनुवाद करने के लिए ऐप को आपकी स्क्रीन पढ़नी होती है। आगे Android अनुमति माँगेगा और स्क्रीन की हर चीज़ के बारे में चेतावनी देगा, लेकिन यह ऐप केवल टेक्स्ट पढ़ता है। Cloud मोड में पहचाना गया टेक्स्ट अनुवाद के लिए डेवलपर के सर्वर पर भेजा जाता है और सहेजा नहीं जाता। आप कभी भी रोक सकते हैं।';
+      'जो आप देखते हैं उसका अनुवाद करने के लिए ऐप को आपकी स्क्रीन पढ़नी होती है। आगे Android अनुमति माँगेगा और स्क्रीन की हर चीज़ के बारे में चेतावनी देगा, लेकिन यह ऐप केवल टेक्स्ट पढ़ता है। Cloud मोड में पहचाना गया टेक्स्ट हमारे सर्वर पर भेजा जाता है, जो उसे अनुवाद के लिए AI प्रदाता Groq को देता है। उसे न सहेजा जाता है, न ट्रेनिंग में इस्तेमाल किया जाता है। आप कभी भी रोक सकते हैं।';
 }

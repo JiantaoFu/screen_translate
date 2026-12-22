@@ -305,11 +305,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud gửi văn bản nhận dạng được đến máy chủ của chúng tôi (translate.wtao.top), máy chủ này chuyển văn bản cho Groq, một nhà cung cấp AI, để dịch. Máy chủ của chúng tôi không lưu trữ văn bản. Groq không lưu trữ, không dùng văn bản để huấn luyện (Zero Data Retention, không lưu giữ dữ liệu) và không nhận mã định danh tài khoản hay thiết bị nào. Nhanh và Nâng cao bằng AI chạy hoàn toàn trên thiết bị của bạn, và nếu Cloud không khả dụng, ứng dụng sẽ chuyển sang Nhanh.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Chất lượng tốt nhất cho manga và trò chơi, không cần thiết lập. Cần có internet. Văn bản nhận dạng được gửi đến máy chủ của chúng tôi, rồi đến Groq, một nhà cung cấp AI, để dịch. Văn bản không được lưu trữ hay dùng để huấn luyện.';
 
   @override
   String language_packs_header(String size) {
@@ -633,5 +633,5 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Để dịch nội dung bạn thấy, ứng dụng cần đọc màn hình. Android sẽ hỏi tiếp theo và cảnh báo về mọi thứ trên màn hình, nhưng ứng dụng này chỉ đọc văn bản. Ở chế độ Cloud, văn bản nhận dạng được gửi đến máy chủ của nhà phát triển để dịch và không được lưu trữ. Bạn có thể dừng bất cứ lúc nào.';
+      'Để dịch nội dung bạn thấy, ứng dụng cần đọc màn hình. Android sẽ hỏi tiếp theo và cảnh báo về mọi thứ trên màn hình, nhưng ứng dụng này chỉ đọc văn bản. Ở chế độ Cloud, văn bản nhận dạng được gửi đến máy chủ của chúng tôi, máy chủ này chuyển văn bản cho Groq, một nhà cung cấp AI, để dịch. Văn bản không được lưu trữ hay dùng để huấn luyện. Bạn có thể dừng bất cứ lúc nào.';
 }

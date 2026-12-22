@@ -306,11 +306,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud متن شناسایی‌شده را به سرور ما (translate.wtao.top) می‌فرستد و سرور آن را برای ترجمه به Groq، یک ارائه‌دهنده هوش مصنوعی، می‌دهد. سرور ما متن را ذخیره نمی‌کند. Groq آن را ذخیره نمی‌کند و برای آموزش مدل به کار نمی‌برد (Zero Data Retention، یعنی عدم نگهداری داده) و هیچ شناسه حساب یا دستگاهی دریافت نمی‌کند. «سریع» و «بهبودیافته با هوش مصنوعی» کاملاً روی دستگاه شما اجرا می‌شوند و اگر Cloud در دسترس نباشد، برنامه به «سریع» برمی‌گردد.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'بهترین کیفیت برای مانگا و بازی، بدون نیاز به تنظیم. به اینترنت نیاز دارد. متن شناسایی‌شده برای ترجمه به سرور ما و سپس به Groq، یک ارائه‌دهنده هوش مصنوعی، ارسال می‌شود. ذخیره نمی‌شود و برای آموزش مدل به کار نمی‌رود.';
 
   @override
   String language_packs_header(String size) {
@@ -631,5 +631,5 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'برای ترجمه آنچه می‌بینید، برنامه باید صفحه شما را بخواند. Android در مرحله بعد اجازه می‌خواهد و درباره همه چیزهای روی صفحه هشدار می‌دهد، اما این برنامه فقط متن را می‌خواند. در حالت Cloud، متن شناسایی‌شده برای ترجمه به سرور توسعه‌دهنده ارسال می‌شود و ذخیره نمی‌شود. هر زمان می‌توانید متوقف کنید.';
+      'برای ترجمه آنچه می‌بینید، برنامه باید صفحه شما را بخواند. Android در مرحله بعد اجازه می‌خواهد و درباره همه چیزهای روی صفحه هشدار می‌دهد، اما این برنامه فقط متن را می‌خواند. در حالت Cloud، متن شناسایی‌شده به سرور ما ارسال می‌شود و سرور آن را برای ترجمه به Groq، یک ارائه‌دهنده هوش مصنوعی، می‌دهد. ذخیره نمی‌شود و برای آموزش مدل به کار نمی‌رود. هر زمان می‌توانید متوقف کنید.';
 }

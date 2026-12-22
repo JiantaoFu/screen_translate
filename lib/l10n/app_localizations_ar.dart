@@ -303,11 +303,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'يرسل Cloud النص الذي تم التعرف عليه إلى خادمنا (translate.wtao.top)، الذي يمرّره إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. لا يخزّن خادمنا النص. ولا يخزّنه Groq ولا يستخدمه للتدريب (Zero Data Retention، أي عدم الاحتفاظ بالبيانات)، ولا يتلقى أي معرّفات للحساب أو الجهاز. يعمل الوضعان «سريع» و«محسّن بالذكاء الاصطناعي» بالكامل على جهازك، وإذا لم يكن Cloud متاحًا ينتقل التطبيق إلى «سريع».';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'أفضل جودة للمانغا والألعاب، دون أي إعداد. يتطلب الإنترنت. يُرسل النص الذي تم التعرف عليه إلى خادمنا ثم إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. ولا يُخزَّن ولا يُستخدم للتدريب.';
 
   @override
   String language_packs_header(String size) {
@@ -627,5 +627,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيطلب Android الإذن بعد ذلك ويحذّر بشأن كل ما على الشاشة، لكن هذا التطبيق يقرأ النص فقط. في وضع Cloud، يُرسل النص الذي تم التعرف عليه إلى خادم المطوّر لترجمته ولا يُخزَّن. يمكنك التوقف في أي وقت.';
+      'لترجمة ما تراه، يحتاج التطبيق إلى قراءة شاشتك. سيطلب Android الإذن بعد ذلك ويحذّر بشأن كل ما على الشاشة، لكن هذا التطبيق يقرأ النص فقط. في وضع Cloud، يُرسل النص الذي تم التعرف عليه إلى خادمنا، الذي يمرّره إلى Groq، وهو مزوّد ذكاء اصطناعي، لترجمته. ولا يُخزَّن ولا يُستخدم للتدريب. يمكنك التوقف في أي وقت.';
 }

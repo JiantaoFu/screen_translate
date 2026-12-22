@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud, tanınan metni sunucumuza (translate.wtao.top) gönderir; sunucumuz da çeviri için bir yapay zeka sağlayıcısı olan Groq'a iletir. Sunucumuz metni saklamaz. Groq metni saklamaz, eğitim için kullanmaz (Zero Data Retention, sıfır veri saklama) ve hesap veya cihaz tanımlayıcısı almaz. Hızlı ve Yapay Zeka ile Geliştirilmiş tamamen cihazında çalışır; Cloud kullanılamıyorsa uygulama Hızlı moduna geçer.",
+  "translation_mode_cloud_description": "Manga ve oyunlar için en iyi kalite, kurulum gerekmez. İnternet gerekir. Tanınan metin çeviri için önce sunucumuza, ardından bir yapay zeka sağlayıcısı olan Groq'a gönderilir. Saklanmaz ve eğitim için kullanılmaz.",
   "language_packs_header": "Dil Paketleri  ·  her biri ~{size}",
   "pack_downloading_progress": "İndiriliyor… {percent}%",
   "pack_ready_to_use": "Kullanıma hazır",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Kabul et ve Cloud'u kullan",
   "onboarding_use_quick": "Hızlı'yı kullan",
   "onboarding_reopen": "Kurulum rehberini göster",
-  "screen_capture_permission_required_content_cloud": "Gördüklerini çevirmek için uygulamanın ekranını okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak, ancak bu uygulama yalnızca metni okur. Cloud modunda tanınan metin çeviri için geliştiricinin sunucusuna gönderilir ve saklanmaz. İstediğin zaman durdurabilirsin."
+  "screen_capture_permission_required_content_cloud": "Gördüklerini çevirmek için uygulamanın ekranını okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak, ancak bu uygulama yalnızca metni okur. Cloud modunda tanınan metin sunucumuza gönderilir; sunucumuz da çeviri için bir yapay zeka sağlayıcısı olan Groq'a iletir. Saklanmaz ve eğitim için kullanılmaz. İstediğin zaman durdurabilirsin."
 }

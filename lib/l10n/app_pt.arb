@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "O Cloud envia o texto reconhecido ao nosso servidor (translate.wtao.top), que o repassa à Groq, um provedor de IA, para tradução. Nosso servidor não armazena o texto. A Groq não o armazena nem o usa para treinamento (Zero Data Retention, sem retenção de dados) e não recebe identificadores de conta ou dispositivo. Rápido e Aprimorado por IA funcionam inteiramente no seu dispositivo e, se o Cloud não estiver disponível, o app passa para o Rápido.",
+  "translation_mode_cloud_description": "Melhor qualidade para mangás e jogos, sem configuração. Requer internet. O texto reconhecido é enviado ao nosso servidor e depois à Groq, um provedor de IA, para tradução. Ele não é armazenado nem usado para treinamento.",
   "language_packs_header": "Pacotes de idioma  ·  ~{size} cada",
   "pack_downloading_progress": "Baixando… {percent}%",
   "pack_ready_to_use": "Pronto para usar",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Concordar e usar Cloud",
   "onboarding_use_quick": "Usar Rápido",
   "onboarding_reopen": "Ver o guia de configuração",
-  "screen_capture_permission_required_content_cloud": "Para traduzir o que você vê, o app precisa ler sua tela. O Android vai pedir permissão a seguir e avisar sobre tudo o que está na tela, mas este app só lê texto. No modo Cloud, o texto reconhecido é enviado ao servidor do desenvolvedor para tradução e não é armazenado. Você pode parar quando quiser."
+  "screen_capture_permission_required_content_cloud": "Para traduzir o que você vê, o app precisa ler sua tela. O Android vai pedir permissão a seguir e avisar sobre tudo o que está na tela, mas este app só lê texto. No modo Cloud, o texto reconhecido é enviado ao nosso servidor, que o repassa à Groq, um provedor de IA, para tradução. Ele não é armazenado nem usado para treinamento. Você pode parar quando quiser."
 }

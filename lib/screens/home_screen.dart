@@ -1138,6 +1138,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
+                          scrollable: true,
                           title: Text(localizations.translation_mode_title),
                           content: Column(
                             mainAxisSize: MainAxisSize.min,

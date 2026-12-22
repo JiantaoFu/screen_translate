@@ -305,11 +305,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'O Cloud envia o texto reconhecido ao nosso servidor (translate.wtao.top), que o repassa à Groq, um provedor de IA, para tradução. Nosso servidor não armazena o texto. A Groq não o armazena nem o usa para treinamento (Zero Data Retention, sem retenção de dados) e não recebe identificadores de conta ou dispositivo. Rápido e Aprimorado por IA funcionam inteiramente no seu dispositivo e, se o Cloud não estiver disponível, o app passa para o Rápido.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Melhor qualidade para mangás e jogos, sem configuração. Requer internet. O texto reconhecido é enviado ao nosso servidor e depois à Groq, um provedor de IA, para tradução. Ele não é armazenado nem usado para treinamento.';
 
   @override
   String language_packs_header(String size) {
@@ -631,5 +631,5 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Para traduzir o que você vê, o app precisa ler sua tela. O Android vai pedir permissão a seguir e avisar sobre tudo o que está na tela, mas este app só lê texto. No modo Cloud, o texto reconhecido é enviado ao servidor do desenvolvedor para tradução e não é armazenado. Você pode parar quando quiser.';
+      'Para traduzir o que você vê, o app precisa ler sua tela. O Android vai pedir permissão a seguir e avisar sobre tudo o que está na tela, mas este app só lê texto. No modo Cloud, o texto reconhecido é enviado ao nosso servidor, que o repassa à Groq, um provedor de IA, para tradução. Ele não é armazenado nem usado para treinamento. Você pode parar quando quiser.';
 }

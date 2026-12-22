@@ -305,11 +305,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud sender genkendt tekst til vores server (translate.wtao.top), som sender den videre til Groq, en AI-udbyder, for at blive oversat. Vores server gemmer ikke teksten. Groq gemmer den ikke og bruger den ikke til træning (Zero Data Retention, ingen dataopbevaring) og modtager ingen konto- eller enheds-id\'er. Hurtig og AI-forbedret kører udelukkende på din enhed, og hvis Cloud ikke er tilgængelig, skifter appen til Hurtig.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Bedste kvalitet til manga og spil, ingen opsætning. Kræver internet. Genkendt tekst sendes til vores server og derefter til Groq, en AI-udbyder, for at blive oversat. Den gemmes ikke og bruges ikke til træning.';
 
   @override
   String language_packs_header(String size) {
@@ -631,5 +631,5 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'For at oversætte det, du ser, skal appen læse din skærm. Android spørger om lidt og advarer om alt på skærmen, men denne app læser kun tekst. I Cloud-tilstand sendes den genkendte tekst til udviklerens server for at blive oversat, og den gemmes ikke. Du kan stoppe når som helst.';
+      'For at oversætte det, du ser, skal appen læse din skærm. Android spørger om lidt og advarer om alt på skærmen, men denne app læser kun tekst. I Cloud-tilstand sendes den genkendte tekst til vores server, som sender den videre til Groq, en AI-udbyder, for at blive oversat. Den gemmes ikke og bruges ikke til træning. Du kan stoppe når som helst.';
 }

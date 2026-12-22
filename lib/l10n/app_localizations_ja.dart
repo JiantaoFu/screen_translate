@@ -300,11 +300,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'クラウドは認識したテキストを開発者のサーバー（translate.wtao.top）に送信して翻訳します。テキストは保存されません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
+      'クラウドは認識したテキストを当社のサーバー（translate.wtao.top）に送信し、サーバーがAIプロバイダーのGroqに渡して翻訳します。当社のサーバーはテキストを保存しません。Groqはテキストを保存せず、学習にも使用しません（Zero Data Retention：データ保持なし）。アカウントやデバイスの識別子がGroqに渡ることもありません。クイックとAI強化は完全にデバイス上で動作し、クラウドが使えない場合はクイックに自動で切り替わります。';
 
   @override
   String get translation_mode_cloud_description =>
-      '開発者のクラウド翻訳サービスを使います。漫画やゲームに最適で、設定は不要です。インターネット接続が必要で、認識したテキストはサーバーに送信されますが保存されません。';
+      '漫画やゲームに最適で、設定は不要です。インターネット接続が必要です。認識したテキストは当社のサーバーを経由してAIプロバイダーのGroqに送られ、翻訳されます。保存や学習への使用はされません。';
 
   @override
   String language_packs_header(String size) {
@@ -622,5 +622,5 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      '表示内容を翻訳するには、アプリが画面を読み取る必要があります。次に Android が許可を求め、画面上のすべてについて警告しますが、このアプリが読み取るのは文字だけです。クラウドモードでは、認識した文字が翻訳のため開発者のサーバーに送信され、保存はされません。いつでも停止できます。';
+      '表示内容を翻訳するには、アプリが画面を読み取る必要があります。次に Android が許可を求め、画面上のすべてについて警告しますが、このアプリが読み取るのは文字だけです。クラウドモードでは、認識した文字が当社のサーバーに送信され、AIプロバイダーのGroqに渡されて翻訳されます。保存や学習への使用はされません。いつでも停止できます。';
 }

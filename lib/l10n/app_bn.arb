@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud শনাক্ত করা লেখা আমাদের সার্ভারে (translate.wtao.top) পাঠায়, আর সার্ভার তা অনুবাদের জন্য AI পরিষেবা প্রদানকারী Groq-এর কাছে পাঠায়। আমাদের সার্ভার লেখা সংরক্ষণ করে না। Groq এটি সংরক্ষণ করে না বা প্রশিক্ষণে ব্যবহার করে না (Zero Data Retention, অর্থাৎ কোনো ডেটা রাখা হয় না), এবং অ্যাকাউন্ট বা ডিভাইসের কোনো শনাক্তকারী পায় না। ‘দ্রুত’ ও ‘এআই উন্নত’ সম্পূর্ণভাবে আপনার ডিভাইসে চলে, আর Cloud পাওয়া না গেলে অ্যাপ ‘দ্রুত’ মোডে চলে যায়।",
+  "translation_mode_cloud_description": "মাঙ্গা ও গেমের জন্য সেরা মান, কোনো সেটআপ লাগে না। ইন্টারনেট প্রয়োজন। শনাক্ত করা লেখা অনুবাদের জন্য আমাদের সার্ভারে, তারপর AI পরিষেবা প্রদানকারী Groq-এর কাছে যায়। এটি সংরক্ষণ করা হয় না বা প্রশিক্ষণে ব্যবহার করা হয় না।",
   "language_packs_header": "ভাষা প্যাক  ·  প্রতিটি ~{size}",
   "pack_downloading_progress": "ডাউনলোড হচ্ছে… {percent}%",
   "pack_ready_to_use": "ব্যবহারের জন্য প্রস্তুত",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "সম্মত হয়ে Cloud ব্যবহার করুন",
   "onboarding_use_quick": "দ্রুত মোড ব্যবহার করুন",
   "onboarding_reopen": "সেটআপ নির্দেশিকা দেখান",
-  "screen_capture_permission_required_content_cloud": "আপনি যা দেখছেন তা অনুবাদ করতে অ্যাপটিকে স্ক্রিন পড়তে হয়। এরপর Android অনুমতি চাইবে এবং স্ক্রিনের সবকিছু নিয়ে সতর্ক করবে, তবে এই অ্যাপ শুধু লেখা পড়ে। Cloud মোডে শনাক্ত করা লেখা অনুবাদের জন্য ডেভেলপারের সার্ভারে পাঠানো হয় এবং সংরক্ষণ করা হয় না। যেকোনো সময় থামাতে পারেন।"
+  "screen_capture_permission_required_content_cloud": "আপনি যা দেখছেন তা অনুবাদ করতে অ্যাপটিকে স্ক্রিন পড়তে হয়। এরপর Android অনুমতি চাইবে এবং স্ক্রিনের সবকিছু নিয়ে সতর্ক করবে, তবে এই অ্যাপ শুধু লেখা পড়ে। Cloud মোডে শনাক্ত করা লেখা আমাদের সার্ভারে পাঠানো হয়, আর সার্ভার তা অনুবাদের জন্য AI পরিষেবা প্রদানকারী Groq-এর কাছে পাঠায়। এটি সংরক্ষণ করা হয় না বা প্রশিক্ষণে ব্যবহার করা হয় না। যেকোনো সময় থামাতে পারেন।"
 }

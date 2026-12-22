@@ -297,11 +297,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      '云端模式会把识别出的文字发送到开发者服务器（translate.wtao.top）翻译，文字不会被保存。快速和 AI 增强完全在手机上运行；云端不可用时会自动降级到快速模式。';
+      '云端模式会把识别出的文字发送到我们的服务器（translate.wtao.top），再由服务器转交给 AI 服务商 Groq 进行翻译。我们的服务器不会保存文字；Groq 不会保存文字，也不会将其用于训练（零数据保留，Zero Data Retention），并且不会收到任何账号或设备标识信息。快速和 AI 增强完全在手机上运行；云端不可用时会自动降级到快速模式。';
 
   @override
   String get translation_mode_cloud_description =>
-      '使用开发者提供的云端翻译服务，漫画和游戏效果最佳，无需设置。需要联网；识别文字会发送到服务器且不会保存。';
+      '漫画和游戏效果最佳，无需设置。需要联网。识别出的文字会先发送到我们的服务器，再转交给 AI 服务商 Groq 翻译，不会被保存，也不会用于训练。';
 
   @override
   String language_packs_header(String size) {
@@ -614,5 +614,5 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      '要翻译你看到的内容，应用需要读取你的屏幕。接下来 Android 会请求授权，并对屏幕上的所有内容发出警告——但本应用只读取文字。在云端模式下，识别出的文字会发送到开发者的服务器进行翻译，且不会被保存。你随时可以停止。';
+      '要翻译你看到的内容，应用需要读取你的屏幕。接下来 Android 会请求授权，并对屏幕上的所有内容发出警告——但本应用只读取文字。在云端模式下，识别出的文字会发送到我们的服务器，再转交给 AI 服务商 Groq 进行翻译，不会被保存，也不会用于训练。你随时可以停止。';
 }

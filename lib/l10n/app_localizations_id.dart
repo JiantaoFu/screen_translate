@@ -305,11 +305,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud mengirim teks yang dikenali ke server kami (translate.wtao.top), yang meneruskannya ke Groq, penyedia AI, untuk diterjemahkan. Server kami tidak menyimpan teks. Groq tidak menyimpannya atau menggunakannya untuk pelatihan (Zero Data Retention, tanpa penyimpanan data), dan tidak menerima pengenal akun atau perangkat. Cepat dan Ditingkatkan AI berjalan sepenuhnya di perangkatmu, dan jika Cloud tidak tersedia, aplikasi beralih ke Cepat.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Kualitas terbaik untuk manga dan game, tanpa pengaturan. Memerlukan internet. Teks yang dikenali dikirim ke server kami, lalu ke Groq, penyedia AI, untuk diterjemahkan. Teks tidak disimpan atau digunakan untuk pelatihan.';
 
   @override
   String language_packs_header(String size) {
@@ -634,5 +634,5 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Untuk menerjemahkan yang kamu lihat, aplikasi harus membaca layar. Android akan meminta izin dan memperingatkan tentang semua yang ada di layar, tetapi aplikasi ini hanya membaca teks. Dalam mode Cloud, teks yang dikenali dikirim ke server pengembang untuk diterjemahkan dan tidak disimpan. Kamu bisa berhenti kapan saja.';
+      'Untuk menerjemahkan yang kamu lihat, aplikasi harus membaca layar. Android akan meminta izin dan memperingatkan tentang semua yang ada di layar, tetapi aplikasi ini hanya membaca teks. Dalam mode Cloud, teks yang dikenali dikirim ke server kami, yang meneruskannya ke Groq, penyedia AI, untuk diterjemahkan. Teks tidak disimpan atau digunakan untuk pelatihan. Kamu bisa berhenti kapan saja.';
 }

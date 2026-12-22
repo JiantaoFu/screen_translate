@@ -51,6 +51,8 @@ class ScreenCaptureConsent {
     final proceed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        // The Cloud text is long: on a small phone it must scroll, not clip.
+        scrollable: true,
         title: Text(l.screen_capture_permission_required),
         content: Text(cloud
             ? l.screen_capture_permission_required_content_cloud

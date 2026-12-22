@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud sender gjenkjent tekst til serveren vår (translate.wtao.top), som sender den videre til Groq, en AI-leverandør, for oversettelse. Serveren vår lagrer ikke teksten. Groq lagrer den ikke og bruker den ikke til trening (Zero Data Retention, ingen datalagring), og mottar ingen konto- eller enhets-ID-er. Rask og AI-forbedret kjører helt og holdent på enheten din, og hvis Cloud ikke er tilgjengelig, bytter appen til Rask.",
+  "translation_mode_cloud_description": "Best kvalitet for manga og spill, uten oppsett. Krever internett. Gjenkjent tekst sendes til serveren vår og deretter til Groq, en AI-leverandør, for oversettelse. Den lagres ikke og brukes ikke til trening.",
   "language_packs_header": "Språkpakker  ·  ~{size} hver",
   "pack_downloading_progress": "Laster ned… {percent}%",
   "pack_ready_to_use": "Klar til bruk",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Godta og bruk Cloud",
   "onboarding_use_quick": "Bruk Rask",
   "onboarding_reopen": "Vis oppsettsveiledningen",
-  "screen_capture_permission_required_content_cloud": "For å oversette det du ser, må appen lese skjermen din. Android spør snart og advarer om alt på skjermen, men denne appen leser bare tekst. I Cloud-modus sendes den gjenkjente teksten til utviklerens server for oversettelse og lagres ikke. Du kan stoppe når som helst."
+  "screen_capture_permission_required_content_cloud": "For å oversette det du ser, må appen lese skjermen din. Android spør snart og advarer om alt på skjermen, men denne appen leser bare tekst. I Cloud-modus sendes den gjenkjente teksten til serveren vår, som sender den videre til Groq, en AI-leverandør, for oversettelse. Den lagres ikke og brukes ikke til trening. Du kan stoppe når som helst."
 }

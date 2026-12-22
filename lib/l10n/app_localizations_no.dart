@@ -305,11 +305,11 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud sender gjenkjent tekst til serveren vår (translate.wtao.top), som sender den videre til Groq, en AI-leverandør, for oversettelse. Serveren vår lagrer ikke teksten. Groq lagrer den ikke og bruker den ikke til trening (Zero Data Retention, ingen datalagring), og mottar ingen konto- eller enhets-ID-er. Rask og AI-forbedret kjører helt og holdent på enheten din, og hvis Cloud ikke er tilgjengelig, bytter appen til Rask.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Best kvalitet for manga og spill, uten oppsett. Krever internett. Gjenkjent tekst sendes til serveren vår og deretter til Groq, en AI-leverandør, for oversettelse. Den lagres ikke og brukes ikke til trening.';
 
   @override
   String language_packs_header(String size) {
@@ -632,5 +632,5 @@ class AppLocalizationsNo extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'For å oversette det du ser, må appen lese skjermen din. Android spør snart og advarer om alt på skjermen, men denne appen leser bare tekst. I Cloud-modus sendes den gjenkjente teksten til utviklerens server for oversettelse og lagres ikke. Du kan stoppe når som helst.';
+      'For å oversette det du ser, må appen lese skjermen din. Android spør snart og advarer om alt på skjermen, men denne appen leser bare tekst. I Cloud-modus sendes den gjenkjente teksten til serveren vår, som sender den videre til Groq, en AI-leverandør, for oversettelse. Den lagres ikke og brukes ikke til trening. Du kan stoppe når som helst.';
 }

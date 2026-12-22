@@ -737,13 +737,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_cloud_data_notice.
   ///
   /// In en, this message translates to:
-  /// **'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.'**
+  /// **'Cloud sends recognized text to our server (translate.wtao.top), which passes it to Groq, an AI provider, for translation. Our server does not store the text. Groq does not store it or use it for training (Zero Data Retention), and receives no account or device identifiers. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.'**
   String get mode_cloud_data_notice;
 
   /// No description provided for @translation_mode_cloud_description.
   ///
   /// In en, this message translates to:
-  /// **'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.'**
+  /// **'Best quality for manga and games, no setup needed. Requires internet. Recognized text goes to our server, then to Groq, an AI provider, for translation. It is not stored or used for training.'**
   String get translation_mode_cloud_description;
 
   /// No description provided for @language_packs_header.
@@ -1289,7 +1289,7 @@ abstract class AppLocalizations {
   /// No description provided for @screen_capture_permission_required_content_cloud.
   ///
   /// In en, this message translates to:
-  /// **'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to the developer’s server for translation and is not stored. You can stop any time.'**
+  /// **'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to our server, which passes it to Groq, an AI provider, for translation. It is not stored or used for training. You can stop any time.'**
   String get screen_capture_permission_required_content_cloud;
 }
 

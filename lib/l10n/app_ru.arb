@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud отправляет распознанный текст на наш сервер (translate.wtao.top), который передаёт его для перевода компании Groq, поставщику ИИ. Наш сервер не сохраняет текст. Groq не сохраняет его, не использует для обучения (Zero Data Retention, без хранения данных) и не получает идентификаторов аккаунта или устройства. «Быстрый» и «Улучшено ИИ» работают полностью на вашем устройстве, а если Cloud недоступен, приложение переходит на «Быстрый».",
+  "translation_mode_cloud_description": "Лучшее качество для манги и игр, без настройки. Нужен интернет. Распознанный текст отправляется на наш сервер, а затем для перевода компании Groq, поставщику ИИ. Он не сохраняется и не используется для обучения.",
   "language_packs_header": "Языковые пакеты  ·  по ~{size}",
   "pack_downloading_progress": "Загрузка… {percent}%",
   "pack_ready_to_use": "Готово к использованию",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Согласиться и использовать Cloud",
   "onboarding_use_quick": "Использовать быстрый режим",
   "onboarding_reopen": "Показать руководство по настройке",
-  "screen_capture_permission_required_content_cloud": "Чтобы перевести то, что вы видите, приложению нужно читать экран. Сейчас Android запросит разрешение и предупредит обо всём, что есть на экране, но приложение читает только текст. В режиме Cloud распознанный текст отправляется на сервер разработчика для перевода и не сохраняется. Остановить можно в любой момент."
+  "screen_capture_permission_required_content_cloud": "Чтобы перевести то, что вы видите, приложению нужно читать экран. Сейчас Android запросит разрешение и предупредит обо всём, что есть на экране, но приложение читает только текст. В режиме Cloud распознанный текст отправляется на наш сервер, который передаёт его для перевода компании Groq, поставщику ИИ. Он не сохраняется и не используется для обучения. Остановить можно в любой момент."
 }

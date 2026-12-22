@@ -306,11 +306,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Το Cloud στέλνει το αναγνωρισμένο κείμενο στον διακομιστή μας (translate.wtao.top), ο οποίος το προωθεί για μετάφραση στην Groq, πάροχο AI. Ο διακομιστής μας δεν αποθηκεύει το κείμενο. Η Groq δεν το αποθηκεύει ούτε το χρησιμοποιεί για εκπαίδευση (Zero Data Retention, μηδενική διατήρηση δεδομένων) και δεν λαμβάνει αναγνωριστικά λογαριασμού ή συσκευής. Οι λειτουργίες «Γρήγορο» και «Βελτιωμένο με AI» εκτελούνται εξ ολοκλήρου στη συσκευή σας και, αν το Cloud δεν είναι διαθέσιμο, η εφαρμογή μεταβαίνει στο «Γρήγορο».';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Η καλύτερη ποιότητα για manga και παιχνίδια, χωρίς ρύθμιση. Απαιτεί internet. Το αναγνωρισμένο κείμενο αποστέλλεται στον διακομιστή μας και έπειτα για μετάφραση στην Groq, πάροχο AI. Δεν αποθηκεύεται ούτε χρησιμοποιείται για εκπαίδευση.';
 
   @override
   String language_packs_header(String size) {
@@ -641,5 +641,5 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Για να μεταφράσει αυτό που βλέπετε, η εφαρμογή πρέπει να διαβάσει την οθόνη σας. Το Android θα ζητήσει άδεια και θα προειδοποιήσει για όλα όσα υπάρχουν στην οθόνη, αλλά αυτή η εφαρμογή διαβάζει μόνο κείμενο. Στη λειτουργία Cloud, το αναγνωρισμένο κείμενο αποστέλλεται στον διακομιστή του προγραμματιστή για μετάφραση και δεν αποθηκεύεται. Μπορείτε να σταματήσετε ανά πάσα στιγμή.';
+      'Για να μεταφράσει αυτό που βλέπετε, η εφαρμογή πρέπει να διαβάσει την οθόνη σας. Το Android θα ζητήσει άδεια και θα προειδοποιήσει για όλα όσα υπάρχουν στην οθόνη, αλλά αυτή η εφαρμογή διαβάζει μόνο κείμενο. Στη λειτουργία Cloud, το αναγνωρισμένο κείμενο αποστέλλεται στον διακομιστή μας, ο οποίος το προωθεί για μετάφραση στην Groq, πάροχο AI. Δεν αποθηκεύεται ούτε χρησιμοποιείται για εκπαίδευση. Μπορείτε να σταματήσετε ανά πάσα στιγμή.';
 }

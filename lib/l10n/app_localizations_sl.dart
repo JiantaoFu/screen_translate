@@ -305,11 +305,11 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud pošlje prepoznano besedilo na naš strežnik (translate.wtao.top), ki ga posreduje v prevod podjetju Groq, ponudniku UI. Naš strežnik besedila ne shranjuje. Groq ga ne shranjuje in ne uporablja za učenje (Zero Data Retention, brez hrambe podatkov) ter ne prejme identifikatorjev računa ali naprave. Načina Hitro in Izboljšano z UI delujeta v celoti v vaši napravi, če Cloud ni na voljo, pa aplikacija preklopi na Hitro.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najboljša kakovost za mange in igre, brez nastavljanja. Potreben je internet. Prepoznano besedilo se pošlje na naš strežnik in nato v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje.';
 
   @override
   String language_packs_header(String size) {
@@ -636,5 +636,5 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje v prevod na strežnik razvijalca in se ne shrani. Kadar koli lahko ustavite.';
+      'Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje na naš strežnik, ki ga posreduje v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje. Kadar koli lahko ustavite.';
 }

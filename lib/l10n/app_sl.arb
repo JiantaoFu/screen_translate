@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud pošlje prepoznano besedilo na naš strežnik (translate.wtao.top), ki ga posreduje v prevod podjetju Groq, ponudniku UI. Naš strežnik besedila ne shranjuje. Groq ga ne shranjuje in ne uporablja za učenje (Zero Data Retention, brez hrambe podatkov) ter ne prejme identifikatorjev računa ali naprave. Načina Hitro in Izboljšano z UI delujeta v celoti v vaši napravi, če Cloud ni na voljo, pa aplikacija preklopi na Hitro.",
+  "translation_mode_cloud_description": "Najboljša kakovost za mange in igre, brez nastavljanja. Potreben je internet. Prepoznano besedilo se pošlje na naš strežnik in nato v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje.",
   "language_packs_header": "Jezikovni paketi  ·  ~{size} vsak",
   "pack_downloading_progress": "Prenašanje… {percent}%",
   "pack_ready_to_use": "Pripravljeno za uporabo",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Strinjam se, uporabi Cloud",
   "onboarding_use_quick": "Uporabi način Hitro",
   "onboarding_reopen": "Pokaži vodnik za nastavitev",
-  "screen_capture_permission_required_content_cloud": "Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje v prevod na strežnik razvijalca in se ne shrani. Kadar koli lahko ustavite."
+  "screen_capture_permission_required_content_cloud": "Za prevod tega, kar vidite, mora aplikacija brati vaš zaslon. Android bo zdaj zahteval dovoljenje in opozoril na vse na zaslonu, vendar ta aplikacija bere samo besedilo. V načinu Cloud se prepoznano besedilo pošlje na naš strežnik, ki ga posreduje v prevod podjetju Groq, ponudniku UI. Ne shranjuje se in se ne uporablja za učenje. Kadar koli lahko ustavite."
 }

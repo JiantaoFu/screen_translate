@@ -305,11 +305,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud wysyła rozpoznany tekst na nasz serwer (translate.wtao.top), który przekazuje go do tłumaczenia firmie Groq, dostawcy AI. Nasz serwer nie przechowuje tekstu. Groq go nie przechowuje ani nie używa do trenowania (Zero Data Retention, brak przechowywania danych) i nie otrzymuje identyfikatorów konta ani urządzenia. Tryby Szybkie i Ulepszone przez AI działają w całości na Twoim urządzeniu, a gdy Cloud jest niedostępny, aplikacja przełącza się na Szybkie.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najlepsza jakość dla mangi i gier, bez konfiguracji. Wymaga internetu. Rozpoznany tekst trafia na nasz serwer, a następnie do tłumaczenia do firmy Groq, dostawcy AI. Nie jest przechowywany ani używany do trenowania.';
 
   @override
   String language_packs_header(String size) {
@@ -639,5 +639,5 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Aby przetłumaczyć to, co widzisz, aplikacja musi odczytać ekran. Android zaraz o to zapyta i ostrzeże o wszystkim, co jest na ekranie, ale ta aplikacja odczytuje tylko tekst. W trybie Cloud rozpoznany tekst jest wysyłany na serwer dewelopera w celu przetłumaczenia i nie jest przechowywany. Możesz zatrzymać w każdej chwili.';
+      'Aby przetłumaczyć to, co widzisz, aplikacja musi odczytać ekran. Android zaraz o to zapyta i ostrzeże o wszystkim, co jest na ekranie, ale ta aplikacja odczytuje tylko tekst. W trybie Cloud rozpoznany tekst jest wysyłany na nasz serwer, który przekazuje go do tłumaczenia firmie Groq, dostawcy AI. Nie jest przechowywany ani używany do trenowania. Możesz zatrzymać w każdej chwili.';
 }

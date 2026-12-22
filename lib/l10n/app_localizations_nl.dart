@@ -305,11 +305,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud stuurt herkende tekst naar onze server (translate.wtao.top), die de tekst voor vertaling doorgeeft aan Groq, een AI-aanbieder. Onze server slaat de tekst niet op. Groq slaat de tekst niet op, gebruikt die niet voor training (Zero Data Retention, geen gegevensopslag) en ontvangt geen account- of apparaat-ID\'s. Snel en AI-verbeterd werken volledig op je apparaat, en als Cloud niet beschikbaar is, schakelt de app over naar Snel.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Beste kwaliteit voor manga en games, geen configuratie nodig. Internet vereist. Herkende tekst gaat naar onze server en daarna voor vertaling naar Groq, een AI-aanbieder. De tekst wordt niet opgeslagen en niet voor training gebruikt.';
 
   @override
   String language_packs_header(String size) {
@@ -632,5 +632,5 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Om te vertalen wat je ziet, moet de app je scherm lezen. Android vraagt dit zo en waarschuwt voor alles op het scherm, maar deze app leest alleen tekst. In de Cloud-modus wordt de herkende tekst voor vertaling naar de server van de ontwikkelaar gestuurd en niet opgeslagen. Je kunt altijd stoppen.';
+      'Om te vertalen wat je ziet, moet de app je scherm lezen. Android vraagt dit zo en waarschuwt voor alles op het scherm, maar deze app leest alleen tekst. In de Cloud-modus wordt de herkende tekst naar onze server gestuurd, die de tekst voor vertaling doorgeeft aan Groq, een AI-aanbieder. De tekst wordt niet opgeslagen en niet voor training gebruikt. Je kunt altijd stoppen.';
 }

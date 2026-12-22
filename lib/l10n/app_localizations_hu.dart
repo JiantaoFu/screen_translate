@@ -306,11 +306,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'A Cloud a felismert szöveget a szerverünkre (translate.wtao.top) küldi, amely fordításra továbbítja a Groq nevű AI-szolgáltatónak. A szerverünk nem tárolja a szöveget. A Groq nem tárolja, nem használja tanításra (Zero Data Retention, azaz nincs adatmegőrzés), és nem kap fiók- vagy eszközazonosítót. A Gyors és az AI-fejlesztett mód teljes egészében az eszközödön fut, és ha a Cloud nem érhető el, az app a Gyors módra vált.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'A legjobb minőség mangához és játékokhoz, beállítás nélkül. Internet szükséges. A felismert szöveg a szerverünkre, majd fordításra a Groq nevű AI-szolgáltatóhoz kerül. Nem tároljuk, és nem használják tanításra.';
 
   @override
   String language_packs_header(String size) {
@@ -637,5 +637,5 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Ahhoz, hogy lefordítsa, amit látsz, az appnak olvasnia kell a képernyődet. Az Android most engedélyt kér, és figyelmeztet mindenre, ami a képernyőn van, de ez az app csak szöveget olvas. Cloud módban a felismert szöveget fordításra elküldi a fejlesztő szerverére, ahol nem tároljuk. Bármikor leállíthatod.';
+      'Ahhoz, hogy lefordítsa, amit látsz, az appnak olvasnia kell a képernyődet. Az Android most engedélyt kér, és figyelmeztet mindenre, ami a képernyőn van, de ez az app csak szöveget olvas. Cloud módban a felismert szöveget a szerverünkre küldjük, amely fordításra továbbítja a Groq nevű AI-szolgáltatónak. A szöveget egyikük sem tárolja, és nem használja tanításra. Bármikor leállíthatod.';
 }

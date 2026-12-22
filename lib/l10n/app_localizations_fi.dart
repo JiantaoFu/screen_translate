@@ -305,11 +305,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud lähettää tunnistetun tekstin palvelimellemme (translate.wtao.top), joka välittää sen käännettäväksi tekoälypalveluntarjoaja Groqille. Palvelimemme ei tallenna tekstiä. Groq ei tallenna sitä eikä käytä sitä koulutukseen (Zero Data Retention eli tietoja ei säilytetä) eikä saa tilin tai laitteen tunnisteita. Nopea ja Tekoälyllä parannettu toimivat kokonaan laitteellasi, ja jos Cloud ei ole käytettävissä, sovellus siirtyy Nopea-tilaan.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Paras laatu mangalle ja peleille, ei vaadi asetuksia. Vaatii internetin. Tunnistettu teksti lähetetään palvelimellemme ja sieltä käännettäväksi tekoälypalveluntarjoaja Groqille. Sitä ei tallenneta eikä käytetä koulutukseen.';
 
   @override
   String language_packs_header(String size) {
@@ -634,5 +634,5 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Jotta sovellus voi kääntää näkemäsi, sen on luettava näyttöäsi. Android kysyy seuraavaksi lupaa ja varoittaa kaikesta näytöllä olevasta, mutta tämä sovellus lukee vain tekstiä. Cloud-tilassa tunnistettu teksti lähetetään kehittäjän palvelimelle käännettäväksi, eikä sitä tallenneta. Voit lopettaa milloin tahansa.';
+      'Jotta sovellus voi kääntää näkemäsi, sen on luettava näyttöäsi. Android kysyy seuraavaksi lupaa ja varoittaa kaikesta näytöllä olevasta, mutta tämä sovellus lukee vain tekstiä. Cloud-tilassa tunnistettu teksti lähetetään palvelimellemme, joka välittää sen käännettäväksi tekoälypalveluntarjoaja Groqille. Sitä ei tallenneta eikä käytetä koulutukseen. Voit lopettaa milloin tahansa.';
 }

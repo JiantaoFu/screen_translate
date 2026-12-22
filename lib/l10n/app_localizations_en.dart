@@ -304,11 +304,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud sends recognized text to our server (translate.wtao.top), which passes it to Groq, an AI provider, for translation. Our server does not store the text. Groq does not store it or use it for training (Zero Data Retention), and receives no account or device identifiers. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Best quality for manga and games, no setup needed. Requires internet. Recognized text goes to our server, then to Groq, an AI provider, for translation. It is not stored or used for training.';
 
   @override
   String language_packs_header(String size) {
@@ -628,5 +628,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to the developer’s server for translation and is not stored. You can stop any time.';
+      'To translate what you see, the app has to read your screen. Android will ask next and warns about everything on screen — this app only reads text. In Cloud mode the recognized text is sent to our server, which passes it to Groq, an AI provider, for translation. It is not stored or used for training. You can stop any time.';
 }

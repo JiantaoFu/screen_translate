@@ -305,11 +305,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud odosiela rozpoznaný text na náš server (translate.wtao.top), ktorý ho odovzdá na preklad spoločnosti Groq, poskytovateľovi AI. Náš server text neukladá. Groq ho neukladá ani nepoužíva na trénovanie (Zero Data Retention, teda nulové uchovávanie údajov) a nedostáva žiadne identifikátory účtu ani zariadenia. Režimy Rýchly a Vylepšené AI bežia úplne vo vašom zariadení, a ak Cloud nie je dostupný, aplikácia prejde na Rýchly.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najlepšia kvalita pre mangu a hry, bez nastavovania. Vyžaduje internet. Rozpoznaný text sa odosiela na náš server a potom na preklad spoločnosti Groq, poskytovateľovi AI. Neukladá sa ani sa nepoužíva na trénovanie.';
 
   @override
   String language_packs_header(String size) {
@@ -631,5 +631,5 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Aby aplikácia preložila to, čo vidíte, musí čítať vašu obrazovku. Android teraz požiada o povolenie a upozorní na všetko na obrazovke, táto aplikácia však číta iba text. V režime Cloud sa rozpoznaný text odosiela na preklad na server vývojára a neukladá sa. Kedykoľvek môžete prestať.';
+      'Aby aplikácia preložila to, čo vidíte, musí čítať vašu obrazovku. Android teraz požiada o povolenie a upozorní na všetko na obrazovke, táto aplikácia však číta iba text. V režime Cloud sa rozpoznaný text odosiela na náš server, ktorý ho odovzdá na preklad spoločnosti Groq, poskytovateľovi AI. Neukladá sa ani sa nepoužíva na trénovanie. Kedykoľvek môžete prestať.';
 }

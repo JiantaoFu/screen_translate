@@ -305,11 +305,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud odesílá rozpoznaný text na náš server (translate.wtao.top), který ho předá k překladu společnosti Groq, poskytovateli AI. Náš server text neukládá. Groq ho neukládá ani nepoužívá k trénování (Zero Data Retention, tedy nulové uchovávání dat) a nedostává žádné identifikátory účtu ani zařízení. Režimy Rychlý a Vylepšeno AI běží zcela ve vašem zařízení, a když Cloud není dostupný, aplikace přejde na Rychlý.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Nejlepší kvalita pro mangu a hry, bez nastavování. Vyžaduje internet. Rozpoznaný text se odesílá na náš server a poté k překladu společnosti Groq, poskytovateli AI. Neukládá se ani se nepoužívá k trénování.';
 
   @override
   String language_packs_header(String size) {
@@ -632,5 +632,5 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Aby aplikace přeložila, co vidíte, musí číst vaši obrazovku. Android se nyní zeptá a upozorní na vše na obrazovce, tato aplikace ale čte jen text. V režimu Cloud se rozpoznaný text odesílá k překladu na server vývojáře a neukládá se. Kdykoli můžete přestat.';
+      'Aby aplikace přeložila, co vidíte, musí číst vaši obrazovku. Android se nyní zeptá a upozorní na vše na obrazovce, tato aplikace ale čte jen text. V režimu Cloud se rozpoznaný text odesílá na náš server, který ho předá k překladu společnosti Groq, poskytovateli AI. Neukládá se ani se nepoužívá k trénování. Kdykoli můžete přestat.';
 }

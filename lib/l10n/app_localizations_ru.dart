@@ -305,11 +305,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud отправляет распознанный текст на наш сервер (translate.wtao.top), который передаёт его для перевода компании Groq, поставщику ИИ. Наш сервер не сохраняет текст. Groq не сохраняет его, не использует для обучения (Zero Data Retention, без хранения данных) и не получает идентификаторов аккаунта или устройства. «Быстрый» и «Улучшено ИИ» работают полностью на вашем устройстве, а если Cloud недоступен, приложение переходит на «Быстрый».';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Лучшее качество для манги и игр, без настройки. Нужен интернет. Распознанный текст отправляется на наш сервер, а затем для перевода компании Groq, поставщику ИИ. Он не сохраняется и не используется для обучения.';
 
   @override
   String language_packs_header(String size) {
@@ -635,5 +635,5 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Чтобы перевести то, что вы видите, приложению нужно читать экран. Сейчас Android запросит разрешение и предупредит обо всём, что есть на экране, но приложение читает только текст. В режиме Cloud распознанный текст отправляется на сервер разработчика для перевода и не сохраняется. Остановить можно в любой момент.';
+      'Чтобы перевести то, что вы видите, приложению нужно читать экран. Сейчас Android запросит разрешение и предупредит обо всём, что есть на экране, но приложение читает только текст. В режиме Cloud распознанный текст отправляется на наш сервер, который передаёт его для перевода компании Groq, поставщику ИИ. Он не сохраняется и не используется для обучения. Остановить можно в любой момент.';
 }

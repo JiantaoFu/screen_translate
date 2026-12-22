@@ -305,11 +305,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud šalje prepoznati tekst na naš poslužitelj (translate.wtao.top), koji ga radi prevođenja prosljeđuje Groqu, pružatelju AI usluga. Naš poslužitelj ne pohranjuje tekst. Groq ga ne pohranjuje i ne koristi za treniranje (Zero Data Retention, bez zadržavanja podataka) te ne prima identifikatore računa ni uređaja. Brzo i Poboljšano AI-jem rade u potpunosti na vašem uređaju, a ako Cloud nije dostupan, aplikacija prelazi na Brzo.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Najbolja kvaliteta za mange i igre, bez postavljanja. Potreban je internet. Prepoznati tekst šalje se na naš poslužitelj, a zatim radi prevođenja Groqu, pružatelju AI usluga. Ne pohranjuje se i ne koristi za treniranje.';
 
   @override
   String language_packs_header(String size) {
@@ -635,5 +635,5 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Da bi prevela ono što vidite, aplikacija mora čitati vaš zaslon. Android će sada zatražiti dopuštenje i upozoriti na sve na zaslonu, ali ova aplikacija čita samo tekst. U načinu rada Cloud prepoznati tekst šalje se na poslužitelj razvojnog programera radi prevođenja i ne pohranjuje se. Možete zaustaviti u bilo kojem trenutku.';
+      'Da bi prevela ono što vidite, aplikacija mora čitati vaš zaslon. Android će sada zatražiti dopuštenje i upozoriti na sve na zaslonu, ali ova aplikacija čita samo tekst. U načinu rada Cloud prepoznati tekst šalje se na naš poslužitelj, koji ga radi prevođenja prosljeđuje Groqu, pružatelju AI usluga. Ne pohranjuje se i ne koristi za treniranje. Možete zaustaviti u bilo kojem trenutku.';
 }

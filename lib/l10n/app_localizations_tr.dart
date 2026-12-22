@@ -305,11 +305,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud, tanınan metni sunucumuza (translate.wtao.top) gönderir; sunucumuz da çeviri için bir yapay zeka sağlayıcısı olan Groq\'a iletir. Sunucumuz metni saklamaz. Groq metni saklamaz, eğitim için kullanmaz (Zero Data Retention, sıfır veri saklama) ve hesap veya cihaz tanımlayıcısı almaz. Hızlı ve Yapay Zeka ile Geliştirilmiş tamamen cihazında çalışır; Cloud kullanılamıyorsa uygulama Hızlı moduna geçer.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Manga ve oyunlar için en iyi kalite, kurulum gerekmez. İnternet gerekir. Tanınan metin çeviri için önce sunucumuza, ardından bir yapay zeka sağlayıcısı olan Groq\'a gönderilir. Saklanmaz ve eğitim için kullanılmaz.';
 
   @override
   String language_packs_header(String size) {
@@ -633,5 +633,5 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'Gördüklerini çevirmek için uygulamanın ekranını okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak, ancak bu uygulama yalnızca metni okur. Cloud modunda tanınan metin çeviri için geliştiricinin sunucusuna gönderilir ve saklanmaz. İstediğin zaman durdurabilirsin.';
+      'Gördüklerini çevirmek için uygulamanın ekranını okuması gerekir. Android birazdan izin isteyecek ve ekrandaki her şey hakkında uyaracak, ancak bu uygulama yalnızca metni okur. Cloud modunda tanınan metin sunucumuza gönderilir; sunucumuz da çeviri için bir yapay zeka sağlayıcısı olan Groq\'a iletir. Saklanmaz ve eğitim için kullanılmaz. İstediğin zaman durdurabilirsin.';
 }

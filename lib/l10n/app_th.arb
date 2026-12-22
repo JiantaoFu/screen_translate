@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud จะส่งข้อความที่รู้จำได้ไปยังเซิร์ฟเวอร์ของเรา (translate.wtao.top) ซึ่งจะส่งต่อให้ Groq ผู้ให้บริการ AI เพื่อแปล เซิร์ฟเวอร์ของเราไม่จัดเก็บข้อความ Groq ไม่จัดเก็บข้อความและไม่นำไปใช้ฝึกโมเดล (Zero Data Retention หรือไม่เก็บรักษาข้อมูล) และไม่ได้รับตัวระบุบัญชีหรืออุปกรณ์ใดๆ โหมดด่วนและปรับปรุงด้วย AI ทำงานบนอุปกรณ์ของคุณทั้งหมด และหาก Cloud ใช้งานไม่ได้ แอปจะเปลี่ยนไปใช้โหมดด่วน",
+  "translation_mode_cloud_description": "คุณภาพดีที่สุดสำหรับมังงะและเกม ไม่ต้องตั้งค่า ต้องใช้อินเทอร์เน็ต ข้อความที่รู้จำได้จะถูกส่งไปยังเซิร์ฟเวอร์ของเรา แล้วส่งต่อให้ Groq ผู้ให้บริการ AI เพื่อแปล โดยไม่ถูกจัดเก็บหรือนำไปใช้ฝึกโมเดล",
   "language_packs_header": "แพ็กภาษา  ·  แพ็กละ ~{size}",
   "pack_downloading_progress": "กำลังดาวน์โหลด… {percent}%",
   "pack_ready_to_use": "พร้อมใช้งาน",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "ยอมรับและใช้ Cloud",
   "onboarding_use_quick": "ใช้โหมดด่วน",
   "onboarding_reopen": "ดูคู่มือการตั้งค่า",
-  "screen_capture_permission_required_content_cloud": "ในการแปลสิ่งที่คุณเห็น แอปต้องอ่านหน้าจอของคุณ ขั้นตอนถัดไป Android จะขออนุญาตและเตือนเกี่ยวกับทุกสิ่งบนหน้าจอ แต่แอปนี้อ่านเฉพาะข้อความเท่านั้น ในโหมด Cloud ข้อความที่รู้จำได้จะถูกส่งไปยังเซิร์ฟเวอร์ของผู้พัฒนาเพื่อแปลและจะไม่ถูกจัดเก็บ คุณหยุดได้ทุกเมื่อ"
+  "screen_capture_permission_required_content_cloud": "ในการแปลสิ่งที่คุณเห็น แอปต้องอ่านหน้าจอของคุณ ขั้นตอนถัดไป Android จะขออนุญาตและเตือนเกี่ยวกับทุกสิ่งบนหน้าจอ แต่แอปนี้อ่านเฉพาะข้อความเท่านั้น ในโหมด Cloud ข้อความที่รู้จำได้จะถูกส่งไปยังเซิร์ฟเวอร์ของเรา ซึ่งจะส่งต่อให้ Groq ผู้ให้บริการ AI เพื่อแปล โดยไม่ถูกจัดเก็บหรือนำไปใช้ฝึกโมเดล คุณหยุดได้ทุกเมื่อ"
 }

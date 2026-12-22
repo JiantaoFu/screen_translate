@@ -95,8 +95,8 @@
   "mode_cloud_title": "Cloud",
   "mode_cloud_subtitle": "Best quality · Requires internet · No setup needed",
   "mode_cloud_ready": "Ready to use — no API key needed",
-  "mode_cloud_data_notice": "Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.",
-  "translation_mode_cloud_description": "Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.",
+  "mode_cloud_data_notice": "Cloud stuurt herkende tekst naar onze server (translate.wtao.top), die de tekst voor vertaling doorgeeft aan Groq, een AI-aanbieder. Onze server slaat de tekst niet op. Groq slaat de tekst niet op, gebruikt die niet voor training (Zero Data Retention, geen gegevensopslag) en ontvangt geen account- of apparaat-ID's. Snel en AI-verbeterd werken volledig op je apparaat, en als Cloud niet beschikbaar is, schakelt de app over naar Snel.",
+  "translation_mode_cloud_description": "Beste kwaliteit voor manga en games, geen configuratie nodig. Internet vereist. Herkende tekst gaat naar onze server en daarna voor vertaling naar Groq, een AI-aanbieder. De tekst wordt niet opgeslagen en niet voor training gebruikt.",
   "language_packs_header": "Taalpakketten  ·  elk ~{size}",
   "pack_downloading_progress": "Downloaden… {percent}%",
   "pack_ready_to_use": "Klaar voor gebruik",
@@ -187,5 +187,5 @@
   "onboarding_use_cloud": "Akkoord en Cloud gebruiken",
   "onboarding_use_quick": "Snel gebruiken",
   "onboarding_reopen": "Installatiegids tonen",
-  "screen_capture_permission_required_content_cloud": "Om te vertalen wat je ziet, moet de app je scherm lezen. Android vraagt dit zo en waarschuwt voor alles op het scherm, maar deze app leest alleen tekst. In de Cloud-modus wordt de herkende tekst voor vertaling naar de server van de ontwikkelaar gestuurd en niet opgeslagen. Je kunt altijd stoppen."
+  "screen_capture_permission_required_content_cloud": "Om te vertalen wat je ziet, moet de app je scherm lezen. Android vraagt dit zo en waarschuwt voor alles op het scherm, maar deze app leest alleen tekst. In de Cloud-modus wordt de herkende tekst naar onze server gestuurd, die de tekst voor vertaling doorgeeft aan Groq, een AI-aanbieder. De tekst wordt niet opgeslagen en niet voor training gebruikt. Je kunt altijd stoppen."
 }

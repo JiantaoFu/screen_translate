@@ -305,11 +305,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get mode_cloud_data_notice =>
-      'Cloud sends recognized text to the developer’s server (translate.wtao.top) for translation. Text is not stored. Quick and AI Enhanced run entirely on your device, and if Cloud is unavailable the app falls back to Quick.';
+      'Cloud skickar igenkänd text till vår server (translate.wtao.top), som skickar den vidare till Groq, en AI-leverantör, för översättning. Vår server lagrar inte texten. Groq lagrar den inte och använder den inte för träning (Zero Data Retention, ingen datalagring) och får inga konto- eller enhets-ID:n. Snabb och AI-förbättrad körs helt på din enhet, och om Cloud inte är tillgängligt växlar appen till Snabb.';
 
   @override
   String get translation_mode_cloud_description =>
-      'Uses the developer’s cloud translation service. Best quality for manga and games, no setup needed. Requires internet; recognized text is sent to the server and not stored.';
+      'Bäst kvalitet för manga och spel, ingen konfiguration behövs. Kräver internet. Igenkänd text skickas till vår server och sedan till Groq, en AI-leverantör, för översättning. Den lagras inte och används inte för träning.';
 
   @override
   String language_packs_header(String size) {
@@ -636,5 +636,5 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get screen_capture_permission_required_content_cloud =>
-      'För att översätta det du ser måste appen läsa din skärm. Android frågar härnäst och varnar för allt på skärmen, men den här appen läser bara text. I Cloud-läget skickas den igenkända texten till utvecklarens server för översättning och lagras inte. Du kan stoppa när som helst.';
+      'För att översätta det du ser måste appen läsa din skärm. Android frågar härnäst och varnar för allt på skärmen, men den här appen läser bara text. I Cloud-läget skickas den igenkända texten till vår server, som skickar den vidare till Groq, en AI-leverantör, för översättning. Den lagras inte och används inte för träning. Du kan stoppa när som helst.';
 }

@@ -1,6 +1,8 @@
 import 'dart:io';
 import 'dart:ui';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'services/onnx_translation_service.dart';
 import 'package:provider/provider.dart';
 import 'screens/home_screen.dart';
 import 'providers/translation_provider.dart';
@@ -32,6 +34,12 @@ Future<void> main() async {
     print('${record.loggerName}: ${record.level.name}: ${record.time}: ${record.message}');
   });
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+    yield const LicenseEntryWithLineBreaks(
+      ['QuickMT (quickmt-en-th, quickmt-ko-en)'],
+      kQuickMtAttributionText,
+    );
+  });
   // paid or lite (a local method call, no network).
   await AppFlavorConfig.resolve();
 

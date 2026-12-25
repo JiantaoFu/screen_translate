@@ -528,6 +528,45 @@ class ModelDownloadService {
     } catch (_) {}
   }
 
+  /// Resolves the Hugging Face base URL and remote->local file map for [langPairKey].
+  @visibleForTesting
+  static ({String baseUrl, Map<String, String> filesToDownload}) onnxDownloadPlan(
+      String langPairKey) {
+    final pair = kSupportedOnnxPairs.firstWhere(
+      (p) => p.key == langPairKey,
+      orElse: () => const OnnxLangPair(
+        key: '', sourceBcp: '', targetBcp: '', displayName: ''),
+    );
+
+    final String baseUrl;
+    final Map<String, String> filesToDownload;
+    if (pair.customRepo != null) {
+      baseUrl = 'https://huggingface.co/${pair.customRepo}/resolve/main/$langPairKey';
+      filesToDownload = {
+        'encoder_model_quantized.onnx': 'encoder_model.onnx',
+        'decoder_model_quantized.onnx': 'decoder_model.onnx',
+        'decoder_with_past_model_quantized.onnx': 'decoder_with_past_model.onnx',
+        'source.spm': 'source.spm',
+        'vocab.json': 'vocab.json',
+        if (pair.hasTargetVocab) 'target_vocab.json': 'target_vocab.json',
+        if (pair.hasConfigJson) 'config.json': 'config.json',
+      };
+    } else {
+      baseUrl = 'https://huggingface.co/onnx-community/$langPairKey/resolve/main';
+      final suffix = pair.useFp16 ? 'fp16' : 'quantized';
+      filesToDownload = {
+        'onnx/encoder_model_$suffix.onnx': 'encoder_model.onnx',
+        'onnx/decoder_model_$suffix.onnx': 'decoder_model.onnx',
+        'onnx/decoder_with_past_model_$suffix.onnx': 'decoder_with_past_model.onnx',
+        'source.spm': 'source.spm',
+        'vocab.json': 'vocab.json',
+        if (pair.hasTargetVocab) 'target_vocab.json': 'target_vocab.json',
+        if (pair.hasConfigJson) 'config.json': 'config.json',
+      };
+    }
+    return (baseUrl: baseUrl, filesToDownload: filesToDownload);
+  }
+
   Future<void> _downloadOnnxModelOnce(
     String langPairKey, {
     DownloadProgressCallback? onProgress,
@@ -540,38 +579,7 @@ class ModelDownloadService {
     // sockets a few seconds after it's backgrounded, and a slow connection
     // needs several minutes for one ~180 MB decoder file.
 
-    // Look up the pair to decide which ONNX variant to download
-    final pair = kSupportedOnnxPairs.firstWhere(
-      (p) => p.key == langPairKey,
-      orElse: () => const OnnxLangPair(
-        key: '', sourceBcp: '', targetBcp: '', displayName: ''),
-    );
-
-    // Self-hosted pairs (not pre-converted on onnx-community) live in a
-    // subfolder of a single shared repo, flat (no "onnx/" prefix), and are
-    // always quantized — we don't produce fp16 variants ourselves.
-    final String baseUrl;
-    final Map<String, String> filesToDownload;
-    if (pair.customRepo != null) {
-      baseUrl = 'https://huggingface.co/${pair.customRepo}/resolve/main/$langPairKey';
-      filesToDownload = {
-        'encoder_model_quantized.onnx': 'encoder_model.onnx',
-        'decoder_model_quantized.onnx': 'decoder_model.onnx',
-        'decoder_with_past_model_quantized.onnx': 'decoder_with_past_model.onnx',
-        'source.spm': 'source.spm',
-        'vocab.json': 'vocab.json',
-      };
-    } else {
-      baseUrl = 'https://huggingface.co/onnx-community/$langPairKey/resolve/main';
-      final suffix = pair.useFp16 ? 'fp16' : 'quantized';
-      filesToDownload = {
-        'onnx/encoder_model_$suffix.onnx': 'encoder_model.onnx',
-        'onnx/decoder_model_$suffix.onnx': 'decoder_model.onnx',
-        'onnx/decoder_with_past_model_$suffix.onnx': 'decoder_with_past_model.onnx',
-        'source.spm': 'source.spm',
-        'vocab.json': 'vocab.json',
-      };
-    }
+    final (:baseUrl, :filesToDownload) = onnxDownloadPlan(langPairKey);
     debugPrint('OnnxDownload: Downloading "$langPairKey" from $baseUrl...');
 
     final client = http.Client();

@@ -32,6 +32,16 @@ class OnnxLangPair {
   /// pre-converted on onnx-community). Files are expected flat (no "onnx/"
   /// subfolder) and always use the "_quantized" suffix.
   final String? customRepo;
+  /// True when source and target use separate vocabularies (`vocab.json` for
+  /// source, `target_vocab.json` for target), as in QuickMT (EOLE) models.
+  final bool hasTargetVocab;
+  /// True when the pack includes a `config.json` specifying special token IDs
+  /// (e.g. `decoder_start_token_id`, `add_source_eos`, `moses_tokenize`).
+  final bool hasConfigJson;
+  /// True for packs used exclusively as a hop inside [kSupportedOnnxPivotPairs]
+  /// (e.g. `quickmt-ko-en` for `ko → en → th`) so they do not duplicate or
+  /// replace an existing direct pair in pickers or backward-compatible lookups.
+  final bool pivotOnly;
 
   const OnnxLangPair({
     required this.key,
@@ -40,6 +50,9 @@ class OnnxLangPair {
     required this.displayName,
     this.useFp16 = false,
     this.customRepo,
+    this.hasTargetVocab = false,
+    this.hasConfigJson = false,
+    this.pivotOnly = false,
   });
 
   @override
@@ -156,12 +169,43 @@ const List<OnnxLangPair> kSupportedOnnxPairs = [
     displayName: 'English → Portuguese',
     customRepo: 'fuji246/small-translation',
   ),
+  // ── QuickMT (CC-BY-4.0, self-hosted INT8 ONNX with KV cache) ────────────
+  OnnxLangPair(
+    key: 'quickmt-en-th',
+    sourceBcp: 'en',
+    targetBcp: 'th',
+    displayName: 'English → Thai',
+    customRepo: 'fuji246/small-translation',
+    hasTargetVocab: true,
+    hasConfigJson: true,
+  ),
+  // First hop for the ko → en → th pivot. Kept pivotOnly so existing
+  // opus-mt-ko-en packs continue working without duplicate ko → en entries.
+  OnnxLangPair(
+    key: 'quickmt-ko-en',
+    sourceBcp: 'ko',
+    targetBcp: 'en',
+    displayName: 'Korean → English',
+    customRepo: 'fuji246/small-translation',
+    hasTargetVocab: true,
+    hasConfigJson: true,
+    pivotOnly: true,
+  ),
 ];
+
+/// In-app CC BY 4.0 attribution notice required by QuickMT models.
+const String kQuickMtAttributionTitle = 'Offline Model Attribution (CC BY 4.0)';
+const String kQuickMtAttributionText =
+    'Thai offline translation packs (English → Thai, Korean → Thai) use QuickMT '
+    '(quickmt/quickmt-en-th and quickmt/quickmt-ko-en), converted to INT8 ONNX '
+    'with KV cache for on-device inference, licensed under CC BY 4.0 '
+    '(https://creativecommons.org/licenses/by/4.0/).';
 
 OnnxLangPair? findOnnxPair(String source, String target) {
   try {
-    return kSupportedOnnxPairs
-        .firstWhere((pair) => pair.sourceBcp == source && pair.targetBcp == target);
+    return kSupportedOnnxPairs.firstWhere(
+      (pair) => !pair.pivotOnly && pair.sourceBcp == source && pair.targetBcp == target,
+    );
   } catch (_) {
     return null;
   }
@@ -192,6 +236,8 @@ const Map<String, int> kOnnxPackDownloadMb = {
   'opus-mt-en-es': 238,
   'opus-mt-ja-pt': 237,
   'opus-mt-tc-big-en-pt': 553,
+  'quickmt-en-th': 260,
+  'quickmt-ko-en': 260,
 };
 
 class OnnxPivotPair {
@@ -230,6 +276,13 @@ const List<OnnxPivotPair> kSupportedOnnxPivotPairs = [
     firstHopKey: 'opus-mt-zh-en',
     secondHopKey: 'opus-mt-tc-big-en-pt',
   ),
+  OnnxPivotPair(
+    sourceBcp: 'ko',
+    targetBcp: 'th',
+    displayName: 'Korean → Thai',
+    firstHopKey: 'quickmt-ko-en',
+    secondHopKey: 'quickmt-en-th',
+  ),
 ];
 
 OnnxPivotPair? findOnnxPivotPair(String source, String target) {
@@ -243,6 +296,73 @@ OnnxPivotPair? findOnnxPivotPair(String source, String target) {
 
 // ─── Loaded model bundle ─────────────────────────────────────────────────────
 
+/// Parsed runtime configuration for an ONNX translation model.
+///
+/// Defaults match the legacy MarianMT / OPUS-MT convention so existing packs
+/// without a `config.json` behave identically.
+@visibleForTesting
+class OnnxModelConfig {
+  final int unkId;
+  final int eosId;
+  final int padId;
+  final int? bosId;
+  final int decoderStartTokenId;
+  final bool addSourceEos;
+  final bool mosesTokenize;
+  final double minNewTokensFraction;
+  final double repetitionPenalty;
+
+  const OnnxModelConfig({
+    required this.unkId,
+    required this.eosId,
+    required this.padId,
+    this.bosId,
+    required this.decoderStartTokenId,
+    required this.addSourceEos,
+    required this.mosesTokenize,
+    required this.minNewTokensFraction,
+    required this.repetitionPenalty,
+  });
+
+  factory OnnxModelConfig.fromVocabAndJson({
+    required Map<String, int> sourceVocab,
+    Map<String, dynamic>? configJson,
+    required bool defaultMosesTokenize,
+  }) {
+    int? readInt(String key) => (configJson?[key] as num?)?.toInt();
+    bool? readBool(String key) => configJson?[key] as bool?;
+    double? readDouble(String key) => (configJson?[key] as num?)?.toDouble();
+
+    final unkId = readInt('unk_token_id') ?? sourceVocab['<unk>'] ?? 1;
+    final eosId = readInt('eos_token_id') ?? sourceVocab['</s>'] ?? 0;
+    final padId = readInt('pad_token_id') ??
+        sourceVocab['<pad>'] ??
+        sourceVocab['<blank>'] ??
+        (sourceVocab.length - 1);
+    final bosId = readInt('bos_token_id');
+    // Marian convention: decoder_start_token_id == pad_token_id.
+    // QuickMT (EOLE) explicitly sets decoder_start_token_id = 2 ("<s>").
+    final decoderStartTokenId = readInt('decoder_start_token_id') ?? padId;
+    final addSourceEos = readBool('add_source_eos') ?? true;
+    final mosesTokenize = readBool('moses_tokenize') ?? defaultMosesTokenize;
+    final minNewTokensFraction =
+        readDouble('min_new_tokens_fraction') ?? _kMinLengthFraction;
+    final repetitionPenalty = readDouble('repetition_penalty') ?? 1.3;
+
+    return OnnxModelConfig(
+      unkId: unkId,
+      eosId: eosId,
+      padId: padId,
+      bosId: bosId,
+      decoderStartTokenId: decoderStartTokenId,
+      addSourceEos: addSourceEos,
+      mosesTokenize: mosesTokenize,
+      minNewTokensFraction: minNewTokensFraction,
+      repetitionPenalty: repetitionPenalty,
+    );
+  }
+}
+
 class _OnnxModelBundle {
   final OrtSession encoder;
   final OrtSession decoder;
@@ -253,22 +373,20 @@ class _OnnxModelBundle {
   /// still be mapped through [vocab] to get the model's actual token IDs.
   final SentencePieceTokenizer sourceTokenizer;
 
-  /// Piece string -> model token ID. MarianMT models have a combined
-  /// vocabulary (from `vocab.json`) that is DIFFERENT from — and usually much
-  /// larger than — the internal piece IDs baked into `source.spm`/
-  /// `target.spm`. Both encoding and decoding must go through this map.
+  /// Source piece string -> model token ID (from `vocab.json`).
   final Map<String, int> vocab;
 
-  /// Inverse of [vocab], for decoding generated token IDs back to pieces.
+  /// Inverse of target vocabulary (`target_vocab.json` when present, otherwise
+  /// `vocab.json`), for decoding generated token IDs back to pieces.
   final Map<int, String> idToPiece;
 
-  final int unkId;
-  final int eosId;
+  final OnnxModelConfig config;
 
-  /// Also serves as the decoder's start token (Marian convention:
-  /// decoder_start_token_id == pad_token_id). Varies per language pair —
-  /// must never be hardcoded.
-  final int padId;
+  int get unkId => config.unkId;
+  int get eosId => config.eosId;
+  int get padId => config.padId;
+  int? get bosId => config.bosId;
+  int get decoderStartTokenId => config.decoderStartTokenId;
 
   const _OnnxModelBundle({
     required this.encoder,
@@ -277,9 +395,7 @@ class _OnnxModelBundle {
     required this.sourceTokenizer,
     required this.vocab,
     required this.idToPiece,
-    required this.unkId,
-    required this.eosId,
-    required this.padId,
+    required this.config,
   });
 
   Future<void> dispose() async {
@@ -481,18 +597,26 @@ class OnnxTranslationService {
     return Directory(p.join(appSupport.path, 'onnx_models', langPairKey));
   }
 
-  /// Returns true when all required model files are present on disk.
-  Future<bool> isModelReady(String langPairKey) async {
-    final dir = await _modelDir(langPairKey);
-    if (!await dir.exists()) return false;
-    const required = [
+  /// Required local filenames for [langPairKey] on disk.
+  @visibleForTesting
+  static List<String> requiredFilesFor(String langPairKey) {
+    final pair = kSupportedOnnxPairs.where((p) => p.key == langPairKey).firstOrNull;
+    return [
       'encoder_model.onnx',
       'decoder_model.onnx',
       'decoder_with_past_model.onnx',
       'source.spm',
       'vocab.json',
+      if (pair?.hasTargetVocab ?? false) 'target_vocab.json',
+      if (pair?.hasConfigJson ?? false) 'config.json',
     ];
-    for (final f in required) {
+  }
+
+  /// Returns true when all required model files are present on disk.
+  Future<bool> isModelReady(String langPairKey) async {
+    final dir = await _modelDir(langPairKey);
+    if (!await dir.exists()) return false;
+    for (final f in requiredFilesFor(langPairKey)) {
       if (!await File(p.join(dir.path, f)).exists()) return false;
     }
     return true;
@@ -581,14 +705,34 @@ class OnnxTranslationService {
     final vocab = <String, int>{
       for (final entry in vocabJson.entries) entry.key: (entry.value as num).toInt(),
     };
-    final idToPiece = <int, String>{
-      for (final entry in vocab.entries) entry.value: entry.key,
-    };
-    final unkId = vocab['<unk>'] ?? 1;
-    final eosId = vocab['</s>'] ?? 0;
-    // Marian convention: decoder_start_token_id == pad_token_id. This differs
-    // per language pair (vocab sizes range ~54k-65k) — never hardcode it.
-    final padId = vocab['<pad>'] ?? (vocab.length - 1);
+
+    final targetVocabFile = File(p.join(dir.path, 'target_vocab.json'));
+    final Map<int, String> idToPiece;
+    if (await targetVocabFile.exists()) {
+      final targetVocabJson =
+          jsonDecode(await targetVocabFile.readAsString()) as Map<String, dynamic>;
+      idToPiece = <int, String>{
+        for (final entry in targetVocabJson.entries)
+          (entry.value as num).toInt(): entry.key,
+      };
+    } else {
+      idToPiece = <int, String>{
+        for (final entry in vocab.entries) entry.value: entry.key,
+      };
+    }
+
+    final configFile = File(p.join(dir.path, 'config.json'));
+    Map<String, dynamic>? configJson;
+    if (await configFile.exists()) {
+      configJson =
+          jsonDecode(await configFile.readAsString()) as Map<String, dynamic>;
+    }
+    final pair = kSupportedOnnxPairs.where((p) => p.key == langPairKey).firstOrNull;
+    final config = OnnxModelConfig.fromVocabAndJson(
+      sourceVocab: vocab,
+      configJson: configJson,
+      defaultMosesTokenize: pair?.sourceBcp == 'en',
+    );
 
     final bundle = _OnnxModelBundle(
       encoder: encoder,
@@ -597,9 +741,7 @@ class OnnxTranslationService {
       sourceTokenizer: sourceTokenizer,
       vocab: vocab,
       idToPiece: idToPiece,
-      unkId: unkId,
-      eosId: eosId,
-      padId: padId,
+      config: config,
     );
     await _modelCache.put(langPairKey, bundle);
     debugPrint('OnnxTranslation: "$langPairKey" loaded.');
@@ -633,11 +775,13 @@ class OnnxTranslationService {
         throw UnsupportedError(
             'OnnxTranslation: No model for $sourceLanguage → $targetLanguage');
       }
-      final intermediate = await _translate(
-          text, pivot.firstHop.sourceBcp, pivot.firstHop.targetBcp);
-      return _translate(
-          intermediate, pivot.secondHop.sourceBcp, pivot.secondHop.targetBcp);
+      final intermediate = await _translateWithPair(text, pivot.firstHop);
+      return _translateWithPair(intermediate, pivot.secondHop);
     }
+    return _translateWithPair(text, pair);
+  }
+
+  Future<String> _translateWithPair(String text, OnnxLangPair pair) async {
     if (!await isModelReady(pair.key)) {
       throw OnnxModelNotReadyException(pair.key);
     }
@@ -674,23 +818,20 @@ class OnnxTranslationService {
     // screenshots do constantly) feeds the model an input outside its
     // training distribution and silently degrades translation quality with
     // no visible error.
-    final preprocessed = isEnglishSource ? _mosesTokenizeEnglish(sourceText) : sourceText;
-    debugPrint('[ONNX] Moses pre-tokenized: "$preprocessed"');
+    final preprocessed =
+        (isEnglishSource && bundle.config.mosesTokenize) ? _mosesTokenizeEnglish(sourceText) : sourceText;
+    debugPrint('[ONNX] Pre-tokenized: "$preprocessed"');
 
     final pieces = bundle.sourceTokenizer.tokenize(preprocessed);
     debugPrint('[ONNX] SPM pieces (${pieces.length}): $pieces');
     if (pieces.isEmpty) return '';
 
-    // Map pieces through the model's real vocab (vocab.json), NOT the
-    // .spm file's internal piece IDs — those are different vocabularies.
-    var inputIds = [for (final piece in pieces) bundle.vocab[piece] ?? bundle.unkId];
-
-    // Prepend language-direction prefix if required (e.g. >>cmn_Hans<< = 5)
-    if (langPrefixId != null) {
-      inputIds = [langPrefixId, ...inputIds];
-      debugPrint('[ONNX] With lang prefix $langPrefixId: $inputIds');
-    }
-    inputIds = [...inputIds, bundle.eosId];
+    final inputIds = encodePiecesToIds(
+      pieces,
+      vocab: bundle.vocab,
+      config: bundle.config,
+      langPrefixId: langPrefixId,
+    );
     debugPrint('[ONNX] Vocab-mapped tokens: $inputIds');
     final attnMask = List<int>.filled(inputIds.length, 1);
 
@@ -698,8 +839,10 @@ class OnnxTranslationService {
     // translating the "easy" tail of a longer/compound sentence, silently
     // dropping earlier clauses (verified: forcing a minimum length recovers
     // the dropped content without needing full beam search). Block EOS until
-    // at least half the source length has been generated.
-    final minNewTokens = _minNewTokensFor(inputIds.length);
+    // minNewTokensFraction of source length has been generated (0 for QuickMT).
+    final minNewTokens = bundle.config.minNewTokensFraction <= 0
+        ? 0
+        : (inputIds.length * bundle.config.minNewTokensFraction).floor();
     final maxNewTokens = _maxNewTokensFor(inputIds.length);
 
     final inputIdsTensor = await OrtValue.fromList(
@@ -707,7 +850,7 @@ class OnnxTranslationService {
     final attnMaskTensor = await OrtValue.fromList(
         Int64List.fromList(attnMask), [1, attnMask.length]);
     final decStartTensor = await OrtValue.fromList(
-        Int64List.fromList([bundle.padId]), [1, 1]);
+        Int64List.fromList([bundle.decoderStartTokenId]), [1, 1]);
 
     // All OrtValues that must be freed at the end
     final toRelease = <OrtValue>[inputIdsTensor, attnMaskTensor, decStartTensor];
@@ -765,7 +908,10 @@ class OnnxTranslationService {
 
     final List<int> generated = [];
     final firstToken = await _argmaxLast(logits0, generated,
-        eosId: bundle.eosId, padId: bundle.padId, minNewTokens: minNewTokens);
+        eosId: bundle.eosId,
+        padId: bundle.padId,
+        minNewTokens: minNewTokens,
+        repetitionPenalty: bundle.config.repetitionPenalty);
     generated.add(firstToken);
     debugPrint('[ONNX] Step 0 -> token $firstToken');
 
@@ -827,7 +973,10 @@ class OnnxTranslationService {
       }
 
       final nextToken = await _argmaxLast(stepLogits, generated,
-          eosId: bundle.eosId, padId: bundle.padId, minNewTokens: minNewTokens);
+          eosId: bundle.eosId,
+          padId: bundle.padId,
+          minNewTokens: minNewTokens,
+          repetitionPenalty: bundle.config.repetitionPenalty);
       generated.add(nextToken);
       debugPrint('[ONNX] Step $step -> token $nextToken');
 
@@ -856,19 +1005,55 @@ class OnnxTranslationService {
     for (final v in pastKV.values) { v.dispose(); }
 
     // ── 6. Decode output token IDs ─────────────────────────────────────────────
-    // Map generated IDs back to pieces via vocab.json (inverse), NOT via a
-    // target.spm-based tokenizer — same vocabulary mismatch as encoding.
-    final specialIds = {bundle.eosId, bundle.padId, bundle.unkId};
+    // Map generated IDs back to pieces via target_vocab.json (or vocab.json for
+    // shared-vocab MarianMT models), NOT via target.spm internal piece IDs.
+    final result = decodeIdsToText(
+      generated,
+      idToPiece: bundle.idToPiece,
+      config: bundle.config,
+    );
+    debugPrint('[ONNX] Done in ${sw.elapsedMilliseconds}ms -> "$result"');
+    return result;
+  }
+
+  /// Maps SentencePiece pieces to model input token IDs according to [config].
+  @visibleForTesting
+  static List<int> encodePiecesToIds(
+    List<String> pieces, {
+    required Map<String, int> vocab,
+    required OnnxModelConfig config,
+    int? langPrefixId,
+  }) {
+    var inputIds = [for (final piece in pieces) vocab[piece] ?? config.unkId];
+    if (langPrefixId != null) {
+      inputIds = [langPrefixId, ...inputIds];
+    }
+    if (config.addSourceEos) {
+      inputIds = [...inputIds, config.eosId];
+    }
+    return inputIds;
+  }
+
+  /// Decodes generated token IDs into clean output text using [idToPiece].
+  @visibleForTesting
+  static String decodeIdsToText(
+    List<int> generated, {
+    required Map<int, String> idToPiece,
+    required OnnxModelConfig config,
+  }) {
+    final specialIds = <int>{
+      config.eosId,
+      config.padId,
+      config.unkId,
+      if (config.bosId != null) config.bosId!,
+    };
     final cleanIds = generated.where((id) => !specialIds.contains(id)).toList();
-    debugPrint('[ONNX] Generated ${generated.length} tokens, clean: $cleanIds');
     if (cleanIds.isEmpty) return '';
-    final result = cleanIds
-        .map((id) => bundle.idToPiece[id] ?? '')
+    return cleanIds
+        .map((id) => idToPiece[id] ?? '')
         .join()
         .replaceAll('▁', ' ')
         .trim();
-    debugPrint('[ONNX] Done in ${sw.elapsedMilliseconds}ms -> "$result"');
-    return result;
   }
 
   /// Greedy argmax at the last token position of logits with repetition
@@ -890,6 +1075,7 @@ class OnnxTranslationService {
     required int eosId,
     required int padId,
     required int minNewTokens,
+    double repetitionPenalty = 1.3,
   }) async {
     final rawData = await logits.asFlattenedList();
     final vocabSize = logits.shape[2];
@@ -904,9 +1090,8 @@ class OnnxTranslationService {
       if (i == padId) continue;
       if (i == eosId && suppressEos) continue;
       double val = (rawData[offset + i] as num).toDouble();
-      // Apply repetition penalty (1.3) to prevent loops
-      if (generatedSet.contains(i)) {
-        val = val < 0 ? val * 1.3 : val / 1.3;
+      if (repetitionPenalty > 1.0 && generatedSet.contains(i)) {
+        val = val < 0 ? val * repetitionPenalty : val / repetitionPenalty;
       }
       if (val > bestVal) { bestVal = val; best = i; }
     }

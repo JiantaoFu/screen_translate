@@ -771,7 +771,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   /// selection.
   List<(String source, String target, String displayName)> _allOnnxPairs() {
     return [
-      for (final p in kSupportedOnnxPairs) (p.sourceBcp, p.targetBcp, p.displayName),
+      for (final p in kSupportedOnnxPairs)
+        if (!p.pivotOnly) (p.sourceBcp, p.targetBcp, p.displayName),
       for (final piv in kSupportedOnnxPivotPairs) (piv.sourceBcp, piv.targetBcp, piv.displayName),
     ];
   }
@@ -1197,6 +1198,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     final svc = ModelDownloadService();
                     var anyReady = false;
                     for (final pair in kSupportedOnnxPairs) {
+                      if (pair.pivotOnly) continue;
                       if (await svc.getOnnxModelStatus(pair.key) ==
                           OnnxModelStatus.ready) {
                         anyReady = true;

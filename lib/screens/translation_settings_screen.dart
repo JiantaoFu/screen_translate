@@ -102,6 +102,26 @@ const _kLanguagePacks = [
       secondHopKey: 'opus-mt-tc-big-en-pt',
     ),
   ),
+  _LanguagePack(
+    pair: OnnxLangPair(
+      key: 'quickmt-en-th',
+      sourceBcp: 'en',
+      targetBcp: 'th',
+      displayName: 'English → Thai',
+      customRepo: 'fuji246/small-translation',
+      hasTargetVocab: true,
+      hasConfigJson: true,
+    ),
+  ),
+  _LanguagePack.pivot(
+    pivot: OnnxPivotPair(
+      sourceBcp: 'ko',
+      targetBcp: 'th',
+      displayName: 'Korean → Thai',
+      firstHopKey: 'quickmt-ko-en',
+      secondHopKey: 'quickmt-en-th',
+    ),
+  ),
 ];
 
 // ─── Screen ───────────────────────────────────────────────────────────────────
@@ -602,7 +622,32 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
             ),
           ),
           ..._kLanguagePacks.map(_buildPackTile),
-          const SizedBox(height: 8),
+          Padding(
+            key: const Key('quickmt_cc_by_attribution'),
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  kQuickMtAttributionTitle,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: indigo.withOpacity(0.85),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  kQuickMtAttributionText,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.grey[700],
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

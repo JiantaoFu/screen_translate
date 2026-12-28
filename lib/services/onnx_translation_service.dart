@@ -262,6 +262,13 @@ class OnnxPivotPair {
 }
 
 const List<OnnxPivotPair> kSupportedOnnxPivotPairs = [
+  // ── Into Spanish, via en→es ──────────────────────────────────────────────
+  // Every X→en pack the app already ships chains with opus-mt-en-es to serve
+  // X→es, so Spanish is no longer limited to two direct packs (ja→es, en→es)
+  // plus zh→es. Asked for in Play feedback (2026-12-28): "más paquetes de
+  // idiomas al español, como por ejemplo coreano a español". Someone who
+  // already downloaded an X→en pack only needs en→es (238 MB) on top of it.
+  // Each entry below costs nothing to host: both hops already exist.
   OnnxPivotPair(
     sourceBcp: 'zh',
     targetBcp: 'es',
@@ -269,6 +276,60 @@ const List<OnnxPivotPair> kSupportedOnnxPivotPairs = [
     firstHopKey: 'opus-mt-zh-en',
     secondHopKey: 'opus-mt-en-es',
   ),
+  // opus-mt-ko-en, not quickmt-ko-en: the opus pack is the one the direct
+  // ko→en entry uses, so a user who already downloaded Korean gets ko→es
+  // without a second Korean pack, and the CC-BY QuickMT notice keeps
+  // covering Thai alone.
+  OnnxPivotPair(
+    sourceBcp: 'ko',
+    targetBcp: 'es',
+    displayName: 'Korean → Spanish',
+    firstHopKey: 'opus-mt-ko-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'th',
+    targetBcp: 'es',
+    displayName: 'Thai → Spanish',
+    firstHopKey: 'opus-mt-th-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'vi',
+    targetBcp: 'es',
+    displayName: 'Vietnamese → Spanish',
+    firstHopKey: 'opus-mt-vi-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'id',
+    targetBcp: 'es',
+    displayName: 'Indonesian → Spanish',
+    firstHopKey: 'opus-mt-id-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'de',
+    targetBcp: 'es',
+    displayName: 'German → Spanish',
+    firstHopKey: 'opus-mt-de-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'fr',
+    targetBcp: 'es',
+    displayName: 'French → Spanish',
+    firstHopKey: 'opus-mt-fr-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'ru',
+    targetBcp: 'es',
+    displayName: 'Russian → Spanish',
+    firstHopKey: 'opus-mt-ru-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  // ── Other targets ────────────────────────────────────────────────────────
   OnnxPivotPair(
     sourceBcp: 'zh',
     targetBcp: 'pt',

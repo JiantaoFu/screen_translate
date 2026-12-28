@@ -68,60 +68,21 @@ String _packSizeRange() {
   return '${round10(sizes.reduce(min))}–${round10(sizes.reduce(max))} MB';
 }
 
-const _kLanguagePacks = [
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-en-zh', sourceBcp: 'en', targetBcp: 'zh', displayName: 'English → Chinese')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-zh-en', sourceBcp: 'zh', targetBcp: 'en', displayName: 'Chinese → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-ja-en', sourceBcp: 'ja', targetBcp: 'en', displayName: 'Japanese → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-ko-en', sourceBcp: 'ko', targetBcp: 'en', displayName: 'Korean → English', useFp16: true)),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-th-en', sourceBcp: 'th', targetBcp: 'en', displayName: 'Thai → English', useFp16: true)),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-vi-en', sourceBcp: 'vi', targetBcp: 'en', displayName: 'Vietnamese → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-id-en', sourceBcp: 'id', targetBcp: 'en', displayName: 'Indonesian → English', useFp16: true)),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-de-en', sourceBcp: 'de', targetBcp: 'en', displayName: 'German → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-es-en', sourceBcp: 'es', targetBcp: 'en', displayName: 'Spanish → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-fr-en', sourceBcp: 'fr', targetBcp: 'en', displayName: 'French → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-ru-en', sourceBcp: 'ru', targetBcp: 'en', displayName: 'Russian → English')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-ja-es', sourceBcp: 'ja', targetBcp: 'es', displayName: 'Japanese → Spanish', customRepo: 'fuji246/small-translation')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-en-es', sourceBcp: 'en', targetBcp: 'es', displayName: 'English → Spanish', customRepo: 'fuji246/small-translation')),
-  _LanguagePack.pivot(
-    pivot: OnnxPivotPair(
-      sourceBcp: 'zh',
-      targetBcp: 'es',
-      displayName: 'Chinese → Spanish',
-      firstHopKey: 'opus-mt-zh-en',
-      secondHopKey: 'opus-mt-en-es',
-    ),
-  ),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-ja-pt', sourceBcp: 'ja', targetBcp: 'pt', displayName: 'Japanese → Portuguese', customRepo: 'fuji246/small-translation')),
-  _LanguagePack(pair: OnnxLangPair(key: 'opus-mt-tc-big-en-pt', sourceBcp: 'en', targetBcp: 'pt', displayName: 'English → Portuguese', customRepo: 'fuji246/small-translation')),
-  _LanguagePack.pivot(
-    pivot: OnnxPivotPair(
-      sourceBcp: 'zh',
-      targetBcp: 'pt',
-      displayName: 'Chinese → Portuguese',
-      firstHopKey: 'opus-mt-zh-en',
-      secondHopKey: 'opus-mt-tc-big-en-pt',
-    ),
-  ),
-  _LanguagePack(
-    pair: OnnxLangPair(
-      key: 'quickmt-en-th',
-      sourceBcp: 'en',
-      targetBcp: 'th',
-      displayName: 'English → Thai',
-      customRepo: 'fuji246/small-translation',
-      hasTargetVocab: true,
-      hasConfigJson: true,
-    ),
-  ),
-  _LanguagePack.pivot(
-    pivot: OnnxPivotPair(
-      sourceBcp: 'ko',
-      targetBcp: 'th',
-      displayName: 'Korean → Thai',
-      firstHopKey: 'quickmt-ko-en',
-      secondHopKey: 'quickmt-en-th',
-    ),
-  ),
+/// Derived from the canonical lists in `onnx_translation_service.dart` rather
+/// than hand-copied, so this screen cannot drift from what the app actually
+/// supports. Every pair used to be written out twice — adding a pivot there
+/// and forgetting it here left the pack impossible to download from Settings,
+/// and the duplicated `useFp16`/`customRepo`/`hasTargetVocab` flags could
+/// disagree with the real pack definition.
+///
+/// Direct packs come first (in the order they are declared), then the chained
+/// pivot pairs. `pivotOnly` packs are left out: they have no pair of their own
+/// to offer, they are only a hop inside a pivot, and the pivot's own tile
+/// downloads them.
+final List<_LanguagePack> _kLanguagePacks = [
+  for (final pair in kSupportedOnnxPairs)
+    if (!pair.pivotOnly) _LanguagePack(pair: pair),
+  for (final pivot in kSupportedOnnxPivotPairs) _LanguagePack.pivot(pivot: pivot),
 ];
 
 // ─── Screen ───────────────────────────────────────────────────────────────────

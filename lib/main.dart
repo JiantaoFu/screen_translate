@@ -39,6 +39,10 @@ Future<void> main() async {
       ['QuickMT (quickmt-en-th, quickmt-ko-en)'],
       kQuickMtAttributionText,
     );
+    yield const LicenseEntryWithLineBreaks(
+      ['OPUS-MT (Helsinki-NLP / onnx-community)'],
+      kOpusMtAttributionText,
+    );
   });
   // paid or lite (a local method call, no network).
   await AppFlavorConfig.resolve();

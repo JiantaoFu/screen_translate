@@ -72,4 +72,23 @@ void main() {
     // the CC-BY QuickMT notice keeps covering Thai alone.
     expect(kQuickMtAttributionText, isNot(contains('Spanish')));
   });
+
+  test('Italian reaches English directly and Spanish via pivot', () {
+    final direct = findOnnxPair('it', 'en');
+    expect(direct, isNotNull);
+    expect(direct!.key, 'opus-mt-it-en');
+    // fp16: the quantized onnx-community pack is larger than fp16 here.
+    expect(direct.useFp16, isTrue);
+    expect(kOnnxPackDownloadMb['opus-mt-it-en'], 385);
+    final pivot = findOnnxPivotPair('it', 'es');
+    expect(pivot, isNotNull);
+    expect(pivot!.firstHopKey, 'opus-mt-it-en');
+    expect(pivot.secondHopKey, 'opus-mt-en-es');
+  });
+
+  test('OPUS-MT attribution names Helsinki-NLP and CC BY 4.0', () {
+    expect(kOpusMtAttributionText, contains('Helsinki-NLP'));
+    expect(kOpusMtAttributionText, contains('onnx-community'));
+    expect(kOpusMtAttributionText, contains('CC BY 4.0'));
+  });
 }

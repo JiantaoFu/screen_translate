@@ -136,6 +136,17 @@ const List<OnnxLangPair> kSupportedOnnxPairs = [
     targetBcp: 'en',
     displayName: 'Russian → English',
   ),
+  // fp16: onnx-community's quantized it→en leaves the 80k-vocab embedding
+  // unquantized and is larger (525 MB) than fp16 (385 MB). Play feedback
+  // (2026-12-28) asked for Italian → Spanish; this pack plus en→es serves
+  // it as a pivot and adds direct Italian → English.
+  OnnxLangPair(
+    key: 'opus-mt-it-en',
+    sourceBcp: 'it',
+    targetBcp: 'en',
+    displayName: 'Italian → English',
+    useFp16: true,
+  ),
   // ── Self-hosted (not on onnx-community) ─────────────────────────────────
   OnnxLangPair(
     key: 'opus-mt-ja-es',
@@ -201,6 +212,16 @@ const String kQuickMtAttributionText =
     'with KV cache for on-device inference, licensed under CC BY 4.0 '
     '(https://creativecommons.org/licenses/by/4.0/).';
 
+/// In-app attribution for the OPUS-MT offline packs. The base models are
+/// Helsinki-NLP (University of Helsinki); the onnx-community ONNX
+/// conversions the app downloads are licensed CC BY 4.0.
+const String kOpusMtAttributionText =
+    'Most offline translation packs use OPUS-MT models by Helsinki-NLP '
+    '(University of Helsinki, https://huggingface.co/Helsinki-NLP), in '
+    'ONNX conversions by onnx-community '
+    '(https://huggingface.co/onnx-community), licensed under CC BY 4.0 '
+    '(https://creativecommons.org/licenses/by/4.0/).';
+
 OnnxLangPair? findOnnxPair(String source, String target) {
   try {
     return kSupportedOnnxPairs.firstWhere(
@@ -232,6 +253,7 @@ const Map<String, int> kOnnxPackDownloadMb = {
   'opus-mt-es-en': 438,
   'opus-mt-fr-en': 407,
   'opus-mt-ru-en': 425,
+  'opus-mt-it-en': 385,
   'opus-mt-ja-es': 230,
   'opus-mt-en-es': 238,
   'opus-mt-ja-pt': 237,
@@ -327,6 +349,13 @@ const List<OnnxPivotPair> kSupportedOnnxPivotPairs = [
     targetBcp: 'es',
     displayName: 'Russian → Spanish',
     firstHopKey: 'opus-mt-ru-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'it',
+    targetBcp: 'es',
+    displayName: 'Italian → Spanish',
+    firstHopKey: 'opus-mt-it-en',
     secondHopKey: 'opus-mt-en-es',
   ),
   // ── Other targets ────────────────────────────────────────────────────────

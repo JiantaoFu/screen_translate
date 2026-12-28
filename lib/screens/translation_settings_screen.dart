@@ -606,6 +606,15 @@ class _TranslationSettingsScreenState extends State<TranslationSettingsScreen>
                     height: 1.35,
                   ),
                 ),
+                const SizedBox(height: 4),
+                Text(
+                  kOpusMtAttributionText,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: Colors.grey[700],
+                    height: 1.35,
+                  ),
+                ),
               ],
             ),
           ),

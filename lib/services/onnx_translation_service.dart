@@ -136,16 +136,17 @@ const List<OnnxLangPair> kSupportedOnnxPairs = [
     targetBcp: 'en',
     displayName: 'Russian → English',
   ),
-  // fp16: onnx-community's quantized it→en leaves the 80k-vocab embedding
-  // unquantized and is larger (525 MB) than fp16 (385 MB). Play feedback
-  // (2026-12-28) asked for Italian → Spanish; this pack plus en→es serves
-  // it as a pivot and adds direct Italian → English.
+  // Self-hosted mirror of Xenova's quantized it→en (196 MB): onnx-community's
+  // quantized pack leaves the 80k-vocab embedding unquantized (525 MB) and
+  // even its fp16 is 385 MB. Play feedback (2026-12-28) asked for
+  // Italian → Spanish; this pack plus en→es serves it as a pivot and adds
+  // direct Italian → English.
   OnnxLangPair(
     key: 'opus-mt-it-en',
     sourceBcp: 'it',
     targetBcp: 'en',
     displayName: 'Italian → English',
-    useFp16: true,
+    customRepo: 'fuji246/small-translation',
   ),
   // ── Self-hosted (not on onnx-community) ─────────────────────────────────
   OnnxLangPair(
@@ -253,7 +254,7 @@ const Map<String, int> kOnnxPackDownloadMb = {
   'opus-mt-es-en': 438,
   'opus-mt-fr-en': 407,
   'opus-mt-ru-en': 425,
-  'opus-mt-it-en': 385,
+  'opus-mt-it-en': 196,
   'opus-mt-ja-es': 230,
   'opus-mt-en-es': 238,
   'opus-mt-ja-pt': 237,

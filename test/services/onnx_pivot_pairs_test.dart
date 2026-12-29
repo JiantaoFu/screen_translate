@@ -77,9 +77,10 @@ void main() {
     final direct = findOnnxPair('it', 'en');
     expect(direct, isNotNull);
     expect(direct!.key, 'opus-mt-it-en');
-    // fp16: the quantized onnx-community pack is larger than fp16 here.
-    expect(direct.useFp16, isTrue);
-    expect(kOnnxPackDownloadMb['opus-mt-it-en'], 385);
+    // Self-hosted Xenova quantized mirror (196 MB), not onnx-community fp16.
+    expect(direct.useFp16, isFalse);
+    expect(direct.customRepo, 'fuji246/small-translation');
+    expect(kOnnxPackDownloadMb['opus-mt-it-en'], 196);
     final pivot = findOnnxPivotPair('it', 'es');
     expect(pivot, isNotNull);
     expect(pivot!.firstHopKey, 'opus-mt-it-en');

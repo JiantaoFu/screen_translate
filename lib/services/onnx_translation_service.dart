@@ -118,11 +118,29 @@ const List<OnnxLangPair> kSupportedOnnxPairs = [
     targetBcp: 'en',
     displayName: 'German → English',
   ),
+  // Self-hosted mirror of Xenova's quantized es→en (172 MB): the
+  // onnx-community quantized pack leaves the embedding unquantized
+  // (438 MB). Spanish → English is the top Cloud pair (2026-12-22..30),
+  // so its offline pack should not be the joint-largest download.
+  // Existing downloads keep working; only new downloads shrink.
   OnnxLangPair(
     key: 'opus-mt-es-en',
     sourceBcp: 'es',
     targetBcp: 'en',
     displayName: 'Spanish → English',
+    customRepo: 'fuji246/small-translation',
+  ),
+  // Portuguese → English was the only top-5 Cloud pair with no offline
+  // pack. No dedicated opus-mt-pt-en exists; Helsinki's ROMANCE→en model
+  // covers pt (and es/fr/it/ro) with no source-language token. Mirrored
+  // from Xenova's quantized export (172 MB), quality spot-checked
+  // 2027-01-01 (5/5 pt sentences correct, greedy).
+  OnnxLangPair(
+    key: 'opus-mt-pt-en',
+    sourceBcp: 'pt',
+    targetBcp: 'en',
+    displayName: 'Portuguese → English',
+    customRepo: 'fuji246/small-translation',
   ),
   OnnxLangPair(
     key: 'opus-mt-fr-en',
@@ -251,7 +269,8 @@ const Map<String, int> kOnnxPackDownloadMb = {
   'opus-mt-vi-en': 374,
   'opus-mt-id-en': 305,
   'opus-mt-de-en': 399,
-  'opus-mt-es-en': 438,
+  'opus-mt-es-en': 172,
+  'opus-mt-pt-en': 172,
   'opus-mt-fr-en': 407,
   'opus-mt-ru-en': 425,
   'opus-mt-it-en': 196,
@@ -357,6 +376,13 @@ const List<OnnxPivotPair> kSupportedOnnxPivotPairs = [
     targetBcp: 'es',
     displayName: 'Italian → Spanish',
     firstHopKey: 'opus-mt-it-en',
+    secondHopKey: 'opus-mt-en-es',
+  ),
+  OnnxPivotPair(
+    sourceBcp: 'pt',
+    targetBcp: 'es',
+    displayName: 'Portuguese → Spanish',
+    firstHopKey: 'opus-mt-pt-en',
     secondHopKey: 'opus-mt-en-es',
   ),
   // ── Other targets ────────────────────────────────────────────────────────

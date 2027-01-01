@@ -87,6 +87,28 @@ void main() {
     expect(pivot.secondHopKey, 'opus-mt-en-es');
   });
 
+  test('Portuguese reaches English directly and Spanish via pivot', () {
+    // pt→en was the only top-5 Cloud pair (2026-12-22..30) with no
+    // offline pack; served by the ROMANCE→en model mirrored from Xenova.
+    final direct = findOnnxPair('pt', 'en');
+    expect(direct, isNotNull);
+    expect(direct!.key, 'opus-mt-pt-en');
+    expect(direct.customRepo, 'fuji246/small-translation');
+    expect(kOnnxPackDownloadMb['opus-mt-pt-en'], 172);
+    final pivot = findOnnxPivotPair('pt', 'es');
+    expect(pivot, isNotNull);
+    expect(pivot!.firstHopKey, 'opus-mt-pt-en');
+    expect(pivot.secondHopKey, 'opus-mt-en-es');
+  });
+
+  test('Spanish to English uses the small self-hosted mirror', () {
+    final direct = findOnnxPair('es', 'en');
+    expect(direct, isNotNull);
+    expect(direct!.customRepo, 'fuji246/small-translation');
+    // 172 MB Xenova quantized, not the 438 MB onnx-community pack.
+    expect(kOnnxPackDownloadMb['opus-mt-es-en'], 172);
+  });
+
   test('OPUS-MT attribution names Helsinki-NLP and CC BY 4.0', () {
     expect(kOpusMtAttributionText, contains('Helsinki-NLP'));
     expect(kOpusMtAttributionText, contains('onnx-community'));
